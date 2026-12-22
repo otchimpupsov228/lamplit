@@ -61,7 +61,7 @@ export async function privacyPage(): Promise<Page> {
         'Deleting it',
         h('p', null, 'With an account: open ', h('a', { href: '/account' }, 'your account'), ' and choose “Delete my account and data”.'),
         'Without one: open the result and choose “Delete this test” at the bottom. You need the browser you took the test in.',
-        'If a teacher could see the test, they lose it too. Cloudflare keeps database backups for up to 30 days, so deleted data leaves those a little later.',
+        'If a teacher could see the test, they lose it too. Cloudflare keeps database backups for 7 days, so deleted data leaves those a week later.',
       ),
       part(
         'Questions',

@@ -12,11 +12,20 @@ Teachers can send a class one link. Students open it with an account or just a
 nickname, and the teacher sees who has finished, every score and essay, and which
 questions most of the class missed.
 
+**Try it: https://lamplit.huseynr-mecidov.workers.dev** (no account needed)
+
+![The home page: "Find out why you missed question 14", next to an example question being answered](docs/home.jpg)
+
+| The test | The result |
+| --- | --- |
+| ![The test screen: the passage on paper at the left, questions at the right, the timer on top](docs/test.jpg) | ![The result: 31 out of 40, with scores for each passage and question type](docs/result.jpg) |
+
+![A wrong answer explained, with the paragraph that proves it lit up in the passage](docs/explanation.jpg)
+
 Lamplit is not affiliated with any exam provider.
 
-> **Status: Milestone 5 of 6.** All ten tests, accounts, progress, teacher links, the
-> focus report, the privacy page and deleting your data are built. Still to come: the
-> online version.
+> **Status: Milestone 6 of 6.** Everything is built and practising is online. Accounts,
+> and with them the teacher pages, are not switched on in the online version yet.
 
 ## Run it
 
@@ -49,8 +58,24 @@ guest, and nothing about them is sent to Clerk.
 | `npm test` | Runs the unit and API tests |
 | `npm run build` | Checks the types and builds the app |
 | `npm run preview` | Runs the built version on http://localhost:5181 |
+| `npm run deploy` | Runs the tests, builds, updates the online database and publishes |
 
 The design system is at `/design`.
+
+### Put your own copy online
+
+Lamplit runs on Cloudflare's free plan.
+
+1. `npx wrangler login`
+2. `npx wrangler d1 create lamplit`, then put the id it prints into `wrangler.jsonc`.
+3. `npm run deploy`
+4. For accounts, run `npx wrangler secret put CLERK_PUBLISHABLE_KEY` and
+   `npx wrangler secret put CLERK_JWT_KEY`, and paste in the values from Clerk.
+
+Clerk's free test keys (`pk_test_`) allow 100 users and are meant for trying things
+out. For real classes, Clerk needs its production version and a domain you own. The
+domain's Clerk address then also has to be added to `connect-src` in
+`public/_headers`.
 
 ## How it works
 

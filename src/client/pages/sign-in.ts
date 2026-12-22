@@ -43,6 +43,8 @@ function emailStep(clerk: Clerk, box: HTMLElement, mode: Mode): HTMLElement {
   const email = h('input.field', { type: 'email', id: 'email', autocomplete: 'email', autocapitalize: 'none' });
   const oldEnough = h('input', { type: 'checkbox' });
   const swap = button(isNew ? 'Sign in' : 'Create an account', { kind: 'secondary', onclick: () => box.replaceChildren(emailStep(clerk, box, isNew ? 'sign-in' : 'sign-up')) });
+  // Clerk's free test version: fine for trying things out, not for a real class.
+  const isDemo = clerk.publishableKey.startsWith('pk_test_');
   return h(
     'div',
     null,
@@ -50,6 +52,7 @@ function emailStep(clerk: Clerk, box: HTMLElement, mode: Mode): HTMLElement {
       isNew ? 'Create an account' : 'Sign in',
       [
         h('p.quiet', null, isNew ? 'It keeps your scores and essays together on any device.' : 'We’ll email you a code. No password needed.'),
+        isNew && isDemo && h('p.quiet', null, 'Accounts are a demo for now. Try them out, but don’t run a real class on them yet.'),
         h('label', { for: 'email' }, 'Email'),
         email,
         isNew && h('label.check', null, oldEnough, h('span', null, 'I’m 16 or older')),
