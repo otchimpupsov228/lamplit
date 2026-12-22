@@ -5,6 +5,7 @@ import type { MarkedQuestion, TestResult } from '../../shared/types';
 import { api, ApiError } from '../api';
 import { go, type Page } from '../router';
 import { store } from '../store';
+import { sendWaiting } from '../ui/away';
 import { bars, byWeakness } from '../ui/bars';
 import { button, messageState, progressRing, tabs } from '../ui/components';
 import { h } from '../ui/h';
@@ -20,6 +21,8 @@ export async function resultPage(id: string): Promise<Page> {
   });
   let result: TestResult;
   try {
+    // Absences noted while offline go first: asking for the result closes the report.
+    await sendWaiting(id, (list) => api.absences(saved, list));
     result = await api.result(saved);
   } catch (error) {
     if (error instanceof ApiError && error.code === 'not_found') return missing();

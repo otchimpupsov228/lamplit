@@ -6,6 +6,7 @@ import { api, ApiError, type AttemptKey } from '../api';
 import { go, type Page } from '../router';
 import { store } from '../store';
 import { createAutosave } from '../ui/autosave';
+import { createFocusRecorder, sendWaiting } from '../ui/away';
 import { chartView } from '../ui/charts';
 import { createClock } from '../ui/clock';
 import { button, messageState, openModal, tabs, toast } from '../ui/components';
@@ -21,6 +22,7 @@ export async function writingPage(id: string): Promise<Page> {
   const saved = store.keyFor(id);
   let state: EssayState;
   try {
+    await sendWaiting(id, (list) => api.essayAbsences(saved, list));
     state = await api.essay(saved);
   } catch (error) {
     if (!(error instanceof ApiError && error.code === 'not_found')) throw error;
@@ -102,6 +104,8 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
     onEnd: () => void finish(),
   });
 
+  const recorder = createFocusRecorder({ id: saved.id, focus: state.focus, now: clock.now, send: (list) => api.essayAbsences(saved, list) });
+
   const views = TASKS.map((task) => {
     const counter = h('span.numbers');
     const area = h('textarea.sheet-input', {
@@ -142,6 +146,7 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
       h('a.logo.wide-only', { href: '/tests', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
       h('h1.wide-only', null, `Test ${state.testId} writing`),
       clock.node,
+      recorder.label,
       h('span.bar-space'),
       savedText,
       h('span.wide-only', null, themeButton()),
@@ -167,6 +172,7 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
     if (ending) return;
     ending = true;
     try {
+      await recorder.flush();
       await api.submitEssay(saved, text);
       stop();
       store.finishAttempt(saved.id);
@@ -187,6 +193,7 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
   function stop(): void {
     clock.stop();
     autosave.stop();
+    recorder.stop();
   }
 
   showTask(0);
@@ -196,7 +203,9 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
     node,
     leave() {
       stop();
-      if (!ending) void autosave.save(true);
+      if (ending) return;
+      void autosave.save(true);
+      recorder.leftPage();
     },
   };
 }

@@ -6,6 +6,7 @@ import { store } from '../../store';
 import { button, messageState, openModal, progressRing, tabs, toast } from '../../ui/components';
 import { h } from '../../ui/h';
 import { createAutosave } from '../../ui/autosave';
+import { createFocusRecorder } from '../../ui/away';
 import { createClock } from '../../ui/clock';
 import { icon, lamp } from '../../ui/icons';
 import { replay } from '../../ui/motion';
@@ -61,6 +62,7 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
 
   // ---------- Top bar ----------
   const clock = createClock({ deadline: state.deadline, serverNow: state.serverNow, onTick: drawSaved, onEnd: () => void finish() });
+  const recorder = createFocusRecorder({ id: saved.id, focus: state.focus, now: clock.now, send: (list) => api.absences(saved, list) });
   const ringLabel = h('span.ring-label');
   const ring = progressRing(44, 4, total, ringLabel);
   const savedText = h('span.saved');
@@ -75,6 +77,7 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
     h('h1.wide-only', null, `Test ${test.id}`),
     clock.node,
     ring.node,
+    recorder.label,
     h('span.bar-space'),
     savedText,
     flagButton,
@@ -296,6 +299,7 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
     if (ending) return;
     ending = true;
     try {
+      await recorder.flush();
       await api.submit(saved, progress());
       store.finishAttempt(saved.id);
       document.querySelector('dialog')?.remove();
@@ -316,6 +320,7 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
   function stop(): void {
     clock.stop();
     autosave.stop();
+    recorder.stop();
     document.removeEventListener('keydown', onKey);
   }
 
@@ -330,7 +335,9 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
     node,
     leave() {
       stop();
-      if (!ending) void autosave.save(true);
+      if (ending) return;
+      void autosave.save(true);
+      recorder.leftPage();
     },
   };
 }

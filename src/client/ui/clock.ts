@@ -38,6 +38,8 @@ export function createClock({ deadline, serverNow, onTick, onEnd }: Options) {
   return {
     node,
     left,
+    /** What time it is on the server. */
+    now: () => Date.now() + offset,
     sync: (now: number) => void (offset = now - Date.now()),
     start() {
       ticking = setInterval(tick, 500);

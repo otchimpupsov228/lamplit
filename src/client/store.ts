@@ -1,5 +1,5 @@
 import type { Mark } from '../shared/highlights';
-import type { Essay, Kind } from '../shared/types';
+import type { Absence, Essay, Kind } from '../shared/types';
 import type { AttemptKey, Progress } from './api';
 
 // What this browser remembers between visits: the keys to the attempts made
@@ -35,6 +35,7 @@ function write(key: string, value: unknown): void {
 
 const ATTEMPTS = 'lamplit:attempts';
 const backupKey = (id: string) => `lamplit:backup:${id}`;
+const awayKey = (id: string) => `lamplit:away:${id}`;
 const marksKey = (id: string) => `lamplit:marks:${id}`;
 
 export const store = {
@@ -52,6 +53,10 @@ export const store = {
   backup: <T extends Progress | Essay = Progress>(id: string) => read<T | null>(backupKey(id), null),
   setBackup: (id: string, work: Progress | Essay) => write(backupKey(id), work),
   clearBackup: (id: string) => localStorage.removeItem(backupKey(id)),
+
+  /** Absences for the focus report that haven't reached the server yet. */
+  waitingAbsences: (id: string) => read<Absence[]>(awayKey(id), []),
+  setWaitingAbsences: (id: string, list: Absence[]) => (list.length > 0 ? write(awayKey(id), list) : localStorage.removeItem(awayKey(id))),
 
   marks: (id: string) => read<Marks>(marksKey(id), {}),
   setMarks: (id: string, marks: Marks) => write(marksKey(id), marks),

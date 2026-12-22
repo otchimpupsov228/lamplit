@@ -1,4 +1,4 @@
-import type { Answers, Assignment, AssignmentDetail, AttemptState, Essay, EssayState, History, LinkInfo, NewAssignment, Started, StudentWork, TestResult, TestSummary, User } from '../shared/types';
+import type { Absence, Answers, Assignment, AssignmentDetail, AttemptState, Essay, EssayState, History, LinkInfo, NewAssignment, Started, StudentWork, TestResult, TestSummary, User } from '../shared/types';
 import { signInToken } from './clerk';
 
 // The only file that talks to the server.
@@ -48,6 +48,7 @@ export const api = {
   state: (a: AttemptKey) => request<AttemptState>('GET', `/attempts/${a.id}/state`, a.key),
   save: (a: AttemptKey, progress: Progress, keepalive: boolean) =>
     request<{ savedAt: number }>('PUT', `/attempts/${a.id}/answers`, a.key, progress, keepalive),
+  absences: (a: AttemptKey, absences: Absence[]) => request<{ ok: true }>('POST', `/attempts/${a.id}/absences`, a.key, { absences }, true),
   submit: (a: AttemptKey, progress: Progress) => request<{ ok: true }>('POST', `/attempts/${a.id}/submit`, a.key, progress),
   result: (a: AttemptKey) => request<TestResult>('GET', `/attempts/${a.id}/result`, a.key),
 
@@ -55,6 +56,7 @@ export const api = {
   essay: (e: AttemptKey) => request<EssayState>('GET', `/essays/${e.id}/state`, e.key),
   saveEssay: (e: AttemptKey, text: Essay, keepalive: boolean) =>
     request<{ savedAt: number }>('PUT', `/essays/${e.id}/text`, e.key, text, keepalive),
+  essayAbsences: (e: AttemptKey, absences: Absence[]) => request<{ ok: true }>('POST', `/essays/${e.id}/absences`, e.key, { absences }, true),
   submitEssay: (e: AttemptKey, text: Essay) => request<{ ok: true }>('POST', `/essays/${e.id}/submit`, e.key, text),
 
   link: (token: string) => request<LinkInfo>('GET', `/links/${token}/info`),
