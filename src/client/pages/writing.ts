@@ -25,7 +25,7 @@ export async function writingPage(id: string): Promise<Page> {
   } catch (error) {
     if (!(error instanceof ApiError && error.code === 'not_found')) throw error;
     const text = 'It was started in another browser, or it belongs to an account you aren’t signed in to.';
-    return { title: 'Essay not found', node: messageState('We can’t open this essay', text, button('Go to the tests', { href: '/' })) };
+    return { title: 'Essay not found', node: messageState('We can’t open this essay', text, button('Go to the tests', { href: '/tests' })) };
   }
   if (state.finished) {
     store.finishAttempt(id);
@@ -139,7 +139,7 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
     h(
       'header.test-bar',
       null,
-      h('a.logo.wide-only', { href: '/', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
+      h('a.logo.wide-only', { href: '/tests', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
       h('h1.wide-only', null, `Test ${state.testId} writing`),
       clock.node,
       h('span.bar-space'),

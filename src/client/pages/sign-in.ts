@@ -31,7 +31,7 @@ export async function signInPage(): Promise<Page> {
   const clerk = await loadClerk();
   if (!clerk) {
     const text = 'This copy of Lamplit runs without accounts. You can still take every test.';
-    return { title, node: messageState('Accounts aren’t set up here', text, button('Go to the tests', { href: '/' })) };
+    return { title, node: messageState('Accounts aren’t set up here', text, button('Go to the tests', { href: '/tests' })) };
   }
   box.replaceChildren(emailStep(clerk, box, 'sign-in'));
   return { title, node };

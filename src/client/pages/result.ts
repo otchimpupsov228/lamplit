@@ -16,7 +16,7 @@ export async function resultPage(id: string): Promise<Page> {
   const saved = store.keyFor(id);
   const missing = (): Page => ({
     title: 'Result not found',
-    node: messageState('This result isn’t on this device', 'It was made in another browser, or it belongs to an account you aren’t signed in to.', button('Go to the tests', { href: '/' })),
+    node: messageState('This result isn’t on this device', 'It was made in another browser, or it belongs to an account you aren’t signed in to.', button('Go to the tests', { href: '/tests' })),
   });
   let result: TestResult;
   try {
@@ -91,7 +91,7 @@ function summaryView(result: TestResult, { firstLook, teacher }: ViewOptions): H
         button(teacher ? 'See the answers' : weakest ? 'Review your mistakes' : 'Review your answers', {
           onclick: () => document.getElementById('review')!.scrollIntoView({ behavior: lessMotion() ? 'auto' : 'smooth' }),
         }),
-        !teacher && button('Choose another test', { kind: 'secondary', href: '/' }),
+        !teacher && button('Choose another test', { kind: 'secondary', href: '/tests' }),
       ),
     ),
   );

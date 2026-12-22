@@ -97,7 +97,7 @@ export async function designPage(): Promise<Page> {
       'Page states',
       'Every page has a loading, an error and an empty state.',
       h('div.card', null, loadingState()),
-      h('div.card', null, messageState('Nothing here yet', 'One sentence and one clear next step.', button('Go to the tests', { href: '/' }))),
+      h('div.card', null, messageState('Nothing here yet', 'One sentence and one clear next step.', button('Go to the tests', { href: '/tests' }))),
     ),
   );
   return { title: 'Design system', node };

@@ -31,7 +31,7 @@ export async function testPage(id: string): Promise<Page> {
 
 function missing(): Page {
   const text = 'It was started in another browser, or it belongs to an account you aren’t signed in to.';
-  return { title: 'Test not found', node: messageState('This test isn’t on this device', text, button('Go to the tests', { href: '/' })) };
+  return { title: 'Test not found', node: messageState('This test isn’t on this device', text, button('Go to the tests', { href: '/tests' })) };
 }
 
 function testScreen(saved: AttemptKey, state: AttemptState): Page {
@@ -71,7 +71,7 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
   const bar = h(
     'header.test-bar',
     null,
-    h('a.logo.wide-only', { href: '/', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
+    h('a.logo.wide-only', { href: '/tests', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
     h('h1.wide-only', null, `Test ${test.id}`),
     clock.node,
     ring.node,

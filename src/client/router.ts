@@ -64,7 +64,7 @@ async function open(path: string): Promise<void> {
 }
 
 function notFound(): Page {
-  const node = messageState('Nothing here', "This page doesn't exist, or the link is incomplete.", button('Go to the tests', { href: '/' }));
+  const node = messageState('Nothing here', "This page doesn't exist, or the link is incomplete.", button('Go to the tests', { href: '/tests' }));
   return { title: 'Not found', node };
 }
 

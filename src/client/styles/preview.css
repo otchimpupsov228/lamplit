@@ -1,0 +1,227 @@
+/* The steps: 0 reading, 1 answered, 2 time's up, 3 the lamp shows why. */
+.preview {
+  display: grid;
+  justify-items: end;
+}
+
+.mini {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  width: 100%;
+  margin-top: 64px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* The lamp hangs over the paper. Its light widens until it covers the sheet,
+   and the sheet itself gets brighter when the lamp is on. */
+.mini-lamp {
+  position: absolute;
+  top: -64px;
+  left: 0;
+  width: 53.5%;
+  height: 134px; /* from the lamp down to the top of the paper */
+  pointer-events: none;
+}
+
+.mini-lamp svg {
+  position: absolute;
+  left: calc(50% - 44px);
+  top: -18px;
+  width: 88px;
+}
+
+.mini-lamp .lamp-light {
+  opacity: 0;
+}
+
+.mini-lamp::after {
+  content: '';
+  position: absolute;
+  inset: 24px 0 0;
+  background: linear-gradient(var(--lamp), color-mix(in srgb, var(--lamp), transparent 55%));
+  clip-path: polygon(41% 0, 59% 0, 99% 100%, 6% 100%);
+  opacity: 0.3;
+  transition: opacity 600ms var(--ease);
+}
+
+.mini[data-step='3'] .mini-lamp::after {
+  opacity: 1;
+}
+
+.mini-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-clock {
+  color: var(--time);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-chips {
+  display: flex;
+  gap: 4px;
+}
+
+.mini-chip {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-s);
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--medium),
+    color var(--medium);
+}
+
+.mini-chip.is-lit,
+.mini:not([data-step='0']) .mini-chip.is-now {
+  border-color: var(--paper-line);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.mini-chip.is-now {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}
+
+.mini-paper {
+  position: relative;
+  margin: var(--s4) 0 var(--s4) var(--s4);
+  padding: var(--s5) var(--s4);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font: 400 1.0625rem/1.55 var(--serif);
+  filter: brightness(0.88);
+  transition: filter 600ms var(--ease);
+}
+
+.mini[data-step='3'] .mini-paper {
+  filter: none;
+}
+
+.mini-paper strong {
+  font-size: 1.1875rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.mini-paper p {
+  margin-top: var(--s3);
+}
+
+/* The light runs along the sentence, from its first word to its last. */
+.mini-paper mark {
+  background: linear-gradient(var(--hl-yellow), var(--hl-yellow)) no-repeat 0 0 / 0% 100%;
+  color: inherit;
+}
+
+.mini[data-step='3'] .mini-paper mark {
+  background-size: 100% 100%;
+  transition: background-size 900ms var(--ease) 250ms;
+}
+
+.mini-question {
+  display: grid;
+  align-content: start;
+  gap: var(--s2);
+  padding: var(--s5) var(--s4);
+  font-size: var(--size-m);
+}
+
+.mini-question > p:first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.mini-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-m);
+  font-weight: 500;
+  transition:
+    border-color var(--medium),
+    color var(--medium),
+    background-color var(--medium);
+}
+
+.mini-option .icon {
+  opacity: 0;
+  transition: opacity var(--medium);
+}
+
+.mini[data-step='1'] .is-picked {
+  border-color: var(--accent-text);
+  background: var(--raised);
+}
+
+.mini:is([data-step='2'], [data-step='3']) .is-picked {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.mini[data-step='3'] .is-answer {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.mini:is([data-step='2'], [data-step='3']) .is-picked .icon,
+.mini[data-step='3'] .is-answer .icon {
+  opacity: 1;
+}
+
+/* Its space is kept from the start, so nothing jumps when it appears. */
+.mini-why {
+  margin-top: var(--s2);
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.mini[data-step='3'] .mini-why {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms var(--ease) 700ms,
+    transform 400ms var(--ease) 700ms;
+}
+
+@media (max-width: 640px) {
+  .mini {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mini-lamp {
+    width: 100%;
+  }
+
+  .mini-paper {
+    margin-right: var(--s4);
+  }
+
+  .mini-question {
+    padding-top: var(--s2);
+  }
+}

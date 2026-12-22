@@ -1,0 +1,136 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: var(--s7);
+  padding: var(--s6) 0 var(--s8);
+}
+
+.hero-words {
+  display: grid;
+  gap: var(--s5);
+}
+
+.hero h1 {
+  font-size: var(--size-3xl);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero-words > p:first-of-type {
+  max-width: 28rem;
+  font-size: 1.1875rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.hero-note {
+  font-size: var(--size-m);
+}
+
+/* ---------- Features ---------- */
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s4);
+}
+
+.feature {
+  display: grid;
+  align-content: space-between;
+  gap: var(--s5);
+  padding: var(--s6);
+}
+
+.feature :is(h2, .feature-title) + p {
+  max-width: 34rem;
+  margin-top: var(--s3);
+}
+
+.feature-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+
+.soon {
+  padding: 3px 10px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-full);
+  color: var(--quiet);
+  font-size: var(--size-s);
+  font-weight: 550;
+}
+
+.feature-wide {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--s6);
+}
+
+.feature-wide .feature-example {
+  display: grid;
+  gap: var(--s3);
+}
+
+.feature-wide .seat svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* An hour as a line. The gaps are the times the student was away. */
+.hour {
+  position: relative;
+  height: 36px;
+  border-radius: var(--r-s);
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.hour span {
+  position: absolute;
+  inset-block: 0;
+  background: var(--time);
+}
+
+.hour-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s2);
+  color: var(--quiet);
+  font-size: var(--size-s);
+}
+
+.landing-foot {
+  margin-top: var(--s6);
+  font-size: var(--size-m);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+    padding: var(--s4) 0 var(--s7);
+  }
+
+  .features,
+  .feature-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .feature {
+    padding: var(--s5);
+  }
+}

@@ -23,9 +23,10 @@ interface Past {
   score: number | null;
 }
 
-/** The address "/" is a different page for each kind of person. */
+/** The address "/" is a different page for each kind of person: visitors get the landing page. */
 export async function startPage(): Promise<Page> {
   const account = await getAccount();
+  if (account.status === 'guest') return (await import('./landing')).landingPage();
   if (account.status === 'ready' && account.user.role === 'teacher') return (await import('./teacher')).teacherPage(account.user);
   return homePage();
 }
@@ -50,7 +51,7 @@ export async function homePage(): Promise<Page> {
       : messageState('No tests yet', 'The test file is empty.'),
     user && past.some((p) => p.finished) ? historyView(past.filter((p) => p.finished)) : null,
   );
-  return { title: 'Lamplit', node };
+  return { title: 'Tests', node };
 }
 
 function fromServer(history: History): Past[] {
@@ -178,7 +179,7 @@ function guestTestsNote(): HTMLElement | null {
       const { claimed } = await api.claim(keys('reading'), keys('writing'));
       store.forgetAttempts();
       toast(claimed === 1 ? 'Added 1 test to your account' : `Added ${claimed} tests to your account`);
-      go('/', true);
+      go(location.pathname, true);
     } catch {
       toast('Couldn’t add them. Check your connection and try again.');
     }
