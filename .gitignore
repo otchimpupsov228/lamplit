@@ -1,0 +1,16 @@
+# Installed packages and build output
+node_modules
+dist
+
+# Secrets: never commit these. .env.example (placeholders only) is allowed.
+.env*
+!.env.example
+.dev.vars*
+
+# Local Cloudflare state, including the local test database
+.wrangler
+
+# Editor and system files
+.DS_Store
+*.log
+*.local
