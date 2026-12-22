@@ -1,4 +1,5 @@
 import '../styles/dashboard.css';
+import { GUEST_DAYS } from '../../shared/keep';
 import type { Assignment, AssignmentDetail, StudentRow } from '../../shared/types';
 import { api, ApiError } from '../api';
 import { go, type Page } from '../router';
@@ -142,6 +143,7 @@ function studentTable(a: Assignment, students: StudentRow[]): HTMLElement {
     h('h2', null, 'Students'),
     a.kind === 'reading' && a.finished > 0 && h('p.quiet.numbers', null, averages(students)),
     h('table.students', null, h('thead', null, h('tr', null, heads)), body),
+    h('p.quiet.students-note', null, `Tests from guests are deleted ${GUEST_DAYS} days after they start. Students can delete their own work earlier.`),
   );
 }
 

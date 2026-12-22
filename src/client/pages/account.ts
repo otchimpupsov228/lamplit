@@ -26,6 +26,12 @@ export async function accountPage(): Promise<Page> {
       h('h1', null, account.user.name),
       h('p.quiet', null, account.user.role === 'teacher' ? 'Teacher account' : 'Student account'),
       button('Sign out', { kind: 'secondary', onclick: () => void leave() }),
+      h(
+        'div.account-swap',
+        null,
+        h('p.quiet', null, 'See ', h('a', { href: '/privacy' }, 'what Lamplit stores'), ' about you.'),
+        button('Delete my account and data', { kind: 'secondary', href: '/account/delete' }),
+      ),
     ),
   );
   return { title: 'Your account', node };

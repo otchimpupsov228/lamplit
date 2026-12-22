@@ -25,6 +25,7 @@ const routes: [RegExp, PageLoader][] = [
   [/^\/assignments\/([\w-]+)\/([\w-]+)$/, async (id, work) => (await import('./pages/student-work')).studentWorkPage(id!, work!)],
   [/^\/sign-in$/, async () => (await import('./pages/sign-in')).signInPage()],
   [/^\/account$/, async () => (await import('./pages/account')).accountPage()],
+  [/^\/account\/delete$/, async () => (await import('./pages/delete-account')).deleteAccountPage()],
   [/^\/design$/, async () => (await import('./pages/design')).designPage()],
 ];
 

@@ -52,12 +52,15 @@ export const api = {
   submit: (a: AttemptKey, progress: Progress) => request<{ ok: true }>('POST', `/attempts/${a.id}/submit`, a.key, progress),
   result: (a: AttemptKey) => request<TestResult>('GET', `/attempts/${a.id}/result`, a.key),
 
+  deleteTest: (a: AttemptKey) => request<{ ok: true }>('POST', `/attempts/${a.id}/delete`, a.key),
+
   startEssay: (testId: number, focus: boolean) => request<AttemptKey>('POST', '/essays', undefined, { testId, focus }),
   essay: (e: AttemptKey) => request<EssayState>('GET', `/essays/${e.id}/state`, e.key),
   saveEssay: (e: AttemptKey, text: Essay, keepalive: boolean) =>
     request<{ savedAt: number }>('PUT', `/essays/${e.id}/text`, e.key, text, keepalive),
   essayAbsences: (e: AttemptKey, absences: Absence[]) => request<{ ok: true }>('POST', `/essays/${e.id}/absences`, e.key, { absences }, true),
   submitEssay: (e: AttemptKey, text: Essay) => request<{ ok: true }>('POST', `/essays/${e.id}/submit`, e.key, text),
+  deleteEssay: (e: AttemptKey) => request<{ ok: true }>('POST', `/essays/${e.id}/delete`, e.key),
 
   link: (token: string) => request<LinkInfo>('GET', `/links/${token}/info`),
   startLink: (token: string, nickname: string, focus: boolean) => request<Started>('POST', `/links/${token}/start`, undefined, { nickname, focus }),
@@ -71,5 +74,6 @@ export const api = {
   me: () => request<{ user: User | null }>('GET', '/me'),
   createProfile: (user: User) => request<{ user: User }>('POST', '/me', undefined, user),
   history: () => request<History>('GET', '/me/history'),
+  deleteAccount: () => request<{ ok: true }>('POST', '/me/delete'),
   claim: (attempts: AttemptKey[], essays: AttemptKey[]) => request<{ claimed: number }>('POST', '/me/claim', undefined, { attempts, essays }),
 };

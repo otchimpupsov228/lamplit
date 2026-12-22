@@ -8,6 +8,7 @@ import { store } from '../store';
 import { sendWaiting } from '../ui/away';
 import { bars, byWeakness } from '../ui/bars';
 import { button, messageState, progressRing, tabs } from '../ui/components';
+import { deleteTestView } from '../ui/delete-test';
 import { focusReportView } from '../ui/focus-report';
 import { h } from '../ui/h';
 import { icon } from '../ui/icons';
@@ -38,7 +39,7 @@ export async function resultPage(id: string): Promise<Page> {
   const firstLook = sessionStorage.getItem(seenKey) === null;
   sessionStorage.setItem(seenKey, '1');
   store.finishAttempt(id);
-  return { title: `Test ${result.testId} result`, node: resultView(result, { firstLook }) };
+  return { title: `Test ${result.testId} result`, node: resultView(result, { firstLook, remove: deleteTestView(id) }) };
 }
 
 interface ViewOptions {
@@ -46,6 +47,8 @@ interface ViewOptions {
   firstLook?: boolean;
   /** Set when a teacher is reading a student's result, instead of the student. */
   teacher?: { student: string; back: HTMLElement };
+  /** The button for guests to delete this test. */
+  remove?: HTMLElement | null;
 }
 
 export function resultView(result: TestResult, options: ViewOptions): HTMLElement {
@@ -60,6 +63,7 @@ export function resultView(result: TestResult, options: ViewOptions): HTMLElemen
     ),
     focusReportView(result.focus, options.teacher !== undefined),
     reviewView(result, options.teacher !== undefined),
+    options.remove ?? null,
   );
 }
 

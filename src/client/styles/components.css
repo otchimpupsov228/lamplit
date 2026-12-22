@@ -417,3 +417,15 @@ kbd {
     opacity: 0;
   }
 }
+
+/* ---------- The end of a guest's result ---------- */
+.delete-test {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s7);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}

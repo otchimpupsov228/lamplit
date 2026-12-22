@@ -1,4 +1,5 @@
 import '../styles/link.css';
+import { GUEST_DAYS } from '../../shared/keep';
 import type { LinkInfo } from '../../shared/types';
 import { getAccount, returnAfterSignIn, type Account } from '../account';
 import { api, ApiError } from '../api';
@@ -131,7 +132,7 @@ function action(token: string, info: LinkInfo, account: Account, earlier: LinkIn
     consent.node,
     trouble,
     start,
-    isGuest && h('p.link-sign-in', null, h('span.quiet', null, 'Want to keep the result in your account?'), button('Sign in instead', { kind: 'secondary', onclick: signIn })),
+    isGuest && h('p.link-sign-in', null, h('span.quiet', null, `Guest tests are deleted after ${GUEST_DAYS} days. An account keeps them longer.`), button('Sign in instead', { kind: 'secondary', onclick: signIn })),
   );
 }
 

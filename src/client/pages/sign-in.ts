@@ -5,6 +5,7 @@ import { api } from '../api';
 import { loadClerk } from '../clerk';
 import { go, type Page } from '../router';
 import { button, messageState } from '../ui/components';
+import { codeField, form, FormError } from '../ui/form';
 import { h } from '../ui/h';
 import { shell } from '../ui/shell';
 
@@ -35,54 +36,6 @@ export async function signInPage(): Promise<Page> {
   }
   box.replaceChildren(emailStep(clerk, box, 'sign-in'));
   return { title, node };
-}
-
-/** A form with one job: it blocks double clicks and shows what went wrong. */
-function form(title: string, fields: (Node | false)[], action: string, onSubmit: () => Promise<void>): HTMLFormElement {
-  const problem = h('p.form-problem', { role: 'alert' });
-  const submit = h('button.btn.btn-primary.btn-big', { type: 'submit' }, action);
-  const node = h(
-    'form.account-form',
-    {
-      novalidate: true,
-      onsubmit: async (e: SubmitEvent) => {
-        e.preventDefault();
-        submit.disabled = true;
-        problem.replaceChildren();
-        try {
-          await onSubmit();
-        } catch (error) {
-          problem.replaceChildren(explain(error));
-        }
-        submit.disabled = false;
-      },
-    },
-    h('h1', null, title),
-    fields,
-    problem,
-    submit,
-  );
-  return node;
-}
-
-/** A problem we can explain ourselves. */
-class FormError extends Error {}
-
-const CLERK_PROBLEMS: Record<string, string> = {
-  form_identifier_not_found: 'There’s no account with this email yet. Choose “Create an account” below.',
-  form_identifier_exists: 'This email already has an account. Choose “Sign in” below.',
-  form_param_format_invalid: 'That doesn’t look like an email address.',
-  form_code_incorrect: 'That code isn’t right. Check the email and try again.',
-  verification_expired: 'That code has expired. Go back and ask for a new one.',
-  verification_failed: 'Too many wrong codes. Go back and ask for a new one.',
-  too_many_requests: 'Too many tries. Wait a minute, then try again.',
-};
-
-function explain(error: unknown): string {
-  if (error instanceof FormError) return error.message;
-  const code = (error as { errors?: { code?: string }[] }).errors?.[0]?.code;
-  console.warn('Sign-in problem:', code ?? error);
-  return CLERK_PROBLEMS[code ?? ''] ?? 'That didn’t work. Check your connection and try again.';
 }
 
 function emailStep(clerk: Clerk, box: HTMLElement, mode: Mode): HTMLElement {
@@ -131,20 +84,18 @@ async function sendSignUpCode(clerk: Clerk, email: string): Promise<void> {
 }
 
 function codeStep(clerk: Clerk, box: HTMLElement, mode: Mode, address: string): HTMLElement {
-  const input = h('input.field.code-field', { type: 'text', id: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6 });
+  const code = codeField();
   return h(
     'div',
     null,
     form(
       'Check your email',
-      [h('p.quiet', null, `We sent a 6-digit code to ${address}.`), h('label', { for: 'code' }, 'Code'), input],
+      [h('p.quiet', null, `We sent a 6-digit code to ${address}.`), code.node],
       'Continue',
       async () => {
-        const code = input.value.replace(/\s/g, '');
-        if (!/^\d{6}$/.test(code)) throw new FormError('The code has 6 digits.');
         const { signIn, signUp } = clerk.client!;
         const done =
-          mode === 'sign-in' ? await signIn.attemptFirstFactor({ strategy: 'email_code', code }) : await signUp.attemptEmailAddressVerification({ code });
+          mode === 'sign-in' ? await signIn.attemptFirstFactor({ strategy: 'email_code', code: code.read() }) : await signUp.attemptEmailAddressVerification({ code: code.read() });
         if (done.status !== 'complete') throw new FormError('This account needs another step that Lamplit doesn’t support.');
         await clerk.setActive({ session: done.createdSessionId });
         setSignedIn();
@@ -163,7 +114,7 @@ export function profileStep(): HTMLElement {
     ['teacher', 'I’m a teacher', 'Give tests to your students.'],
   ];
   const picks = roles.map(([value]) => h('input', { type: 'radio', name: 'role', value }));
-  return form(
+  const node = form(
     'One last thing',
     [
       h('label', { for: 'name' }, 'Name to show'),
@@ -187,4 +138,5 @@ export function profileStep(): HTMLElement {
       go(placeAfterSignIn());
     },
   );
+  return h('div', null, node, h('div.account-swap', null, h('span.quiet', null, 'Changed your mind?'), button('Delete my sign-in', { kind: 'secondary', href: '/account/delete' })));
 }

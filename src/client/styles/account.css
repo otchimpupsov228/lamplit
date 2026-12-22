@@ -87,3 +87,10 @@
   outline: 3px solid var(--accent-text);
   outline-offset: 2px;
 }
+
+.delete-list {
+  display: grid;
+  gap: var(--s2);
+  padding-left: var(--s5);
+  list-style: disc;
+}

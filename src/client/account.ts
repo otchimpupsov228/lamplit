@@ -1,6 +1,7 @@
 import type { User } from '../shared/types';
 import { api } from './api';
 import { loadClerk, rememberSignIn, wasSignedIn } from './clerk';
+import { store } from './store';
 
 // Who is using the app right now.
 //   guest:  not signed in
@@ -38,6 +39,13 @@ export async function signOut(): Promise<void> {
   await (await loadClerk())?.signOut();
   rememberSignIn(false);
   known = null;
+}
+
+/** After the account is deleted: this device forgets it too. */
+export function forgetAccount(): void {
+  rememberSignIn(false);
+  known = null;
+  store.forgetAccountWork();
 }
 
 // Someone who signs in halfway through something comes back to it afterwards.
