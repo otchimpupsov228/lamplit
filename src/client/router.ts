@@ -69,7 +69,7 @@ async function open(path: string): Promise<void> {
     page = match ? await match.load(...match.found!.slice(1)) : notFound();
   } catch (error) {
     console.error(error);
-    page = error instanceof ApiError && error.code.startsWith('sign_in') ? signInAgain() : failed(path);
+    page = error instanceof ApiError && error.code.startsWith('sign_in') ? signInAgain() : failed(path, error);
   }
   clearTimeout(slow);
   if (thisVisit === visit) show(page);
@@ -86,8 +86,11 @@ function signInAgain(): Page {
   return { title: 'Sign in again', node };
 }
 
-function failed(path: string): Page {
-  const retry = button('Try again', { onclick: () => void open(path) });
+function failed(path: string, error: unknown): Page {
+  // Not an API problem? Then part of the app didn't load, for example because Lamplit
+  // was updated while this tab was open. Reloading gets the new version.
+  const again = () => (error instanceof ApiError ? void open(path) : location.reload());
+  const retry = button('Try again', { onclick: again });
   return { title: 'Problem', node: messageState("Couldn't load this", 'Check your internet connection and try again.', retry) };
 }
 

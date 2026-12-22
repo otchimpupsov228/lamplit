@@ -8,5 +8,6 @@
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=()
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# There is no long cache time for /assets/* on purpose. Right after an update, a new
+# file can be missing for a few seconds, and the home page is sent in its place.
+# Browsers must ask again next time instead of keeping that wrong answer.
