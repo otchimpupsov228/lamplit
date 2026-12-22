@@ -46,25 +46,9 @@
   padding: var(--s6);
 }
 
-.feature :is(h2, .feature-title) + p {
+.feature h2 + p {
   max-width: 34rem;
   margin-top: var(--s3);
-}
-
-.feature-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-}
-
-.soon {
-  padding: 3px 10px;
-  border: 1px solid var(--control-line);
-  border-radius: var(--r-full);
-  color: var(--quiet);
-  font-size: var(--size-s);
-  font-weight: 550;
 }
 
 .feature-wide {
@@ -82,29 +66,6 @@
 .feature-wide .seat svg {
   width: 28px;
   height: 28px;
-}
-
-/* An hour as a line. The gaps are the times the student was away. */
-.hour {
-  position: relative;
-  height: 36px;
-  border-radius: var(--r-s);
-  background: var(--raised);
-  overflow: hidden;
-}
-
-.hour span {
-  position: absolute;
-  inset-block: 0;
-  background: var(--time);
-}
-
-.hour-labels {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--s2);
-  color: var(--quiet);
-  font-size: var(--size-s);
 }
 
 .landing-foot {

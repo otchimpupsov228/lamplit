@@ -118,6 +118,16 @@
   text-decoration-color: var(--control-line);
 }
 
+.left-cell {
+  display: grid;
+  padding-block: 4px;
+  line-height: 1.3;
+}
+
+.left-cell .quiet {
+  font-size: var(--size-s);
+}
+
 .started-small {
   display: none;
 }
@@ -150,9 +160,13 @@
 
 /* On phones the start time moves under the name. */
 @media (max-width: 640px) {
-  .students :is(th, td):nth-child(4),
+  .students :is(th, td):nth-child(5),
   .students td:nth-child(3):last-child {
     display: none;
+  }
+
+  .students :is(th, td):not(:first-child) {
+    padding-left: var(--s3);
   }
 
   .students tbody th {

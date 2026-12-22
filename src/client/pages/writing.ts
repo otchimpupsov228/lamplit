@@ -10,6 +10,7 @@ import { createFocusRecorder, sendWaiting } from '../ui/away';
 import { chartView } from '../ui/charts';
 import { createClock } from '../ui/clock';
 import { button, messageState, openModal, tabs, toast } from '../ui/components';
+import { focusReportView } from '../ui/focus-report';
 import { h } from '../ui/h';
 import { lamp } from '../ui/icons';
 import { shell } from '../ui/shell';
@@ -55,11 +56,12 @@ function finishedView(state: EssayState): Page {
     h('h1', null, `Your writing for Test ${state.testId}`),
     h('p.quiet', null, 'Saved as you wrote it. Lamplit doesn’t grade essays: ask a teacher or a friend to read them.'),
   ];
-  return { title: `Test ${state.testId} writing`, node: essayView(state, intro, 'You didn’t write anything here.') };
+  return { title: `Test ${state.testId} writing`, node: essayView(state, intro) };
 }
 
 /** Both tasks with the finished text beside them. Teachers see the same page as the student. */
-export function essayView(state: EssayState, intro: HTMLElement[], nothing: string): HTMLElement {
+export function essayView(state: EssayState, intro: HTMLElement[], forTeacher = false): HTMLElement {
+  const nothing = forTeacher ? 'Nothing written here.' : 'You didn’t write anything here.';
   return shell(
     ...intro,
     ...TASKS.map((task) =>
@@ -75,6 +77,7 @@ export function essayView(state: EssayState, intro: HTMLElement[], nothing: stri
         ),
       ),
     ),
+    focusReportView(state.report, forTeacher),
   );
 }
 

@@ -40,3 +40,83 @@
     clip-path: inset(50%);
   }
 }
+
+/* ---------- The report ---------- */
+.focus-report {
+  display: grid;
+  gap: var(--s4);
+  margin-block: var(--s4) var(--s6);
+}
+
+.focus-report > p {
+  max-width: 44rem;
+}
+
+.focus-report > p.quiet {
+  font-size: var(--size-m);
+}
+
+.focus-report dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s7);
+}
+
+.focus-report dl div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.focus-report dt {
+  color: var(--quiet);
+  font-size: var(--size-m);
+}
+
+.focus-report dd {
+  font-size: var(--size-xl);
+  font-weight: 600;
+}
+
+.focus-report summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.focus-report li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  max-width: 24rem;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--size-m);
+}
+
+/* ---------- The test as a line ---------- */
+.line {
+  position: relative;
+  height: 36px;
+  border-radius: var(--r-s);
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.line span {
+  position: absolute;
+  inset-block: 0;
+  min-width: 3px; /* a few seconds in an hour would be too thin to see */
+  background: var(--time);
+}
+
+.line-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s2);
+  color: var(--quiet);
+  font-size: var(--size-s);
+}

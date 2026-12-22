@@ -8,6 +8,7 @@ import { store } from '../store';
 import { sendWaiting } from '../ui/away';
 import { bars, byWeakness } from '../ui/bars';
 import { button, messageState, progressRing, tabs } from '../ui/components';
+import { focusReportView } from '../ui/focus-report';
 import { h } from '../ui/h';
 import { icon } from '../ui/icons';
 import { countUp, lessMotion } from '../ui/motion';
@@ -57,6 +58,7 @@ export function resultView(result: TestResult, options: ViewOptions): HTMLElemen
       h('section.card', null, h('h2', null, 'By passage'), bars(result.passages.map((p) => ({ ...p, label: p.title })))),
       h('section.card', null, h('h2', null, 'By question type'), bars(byWeakness(result.types).map((t) => ({ ...t, label: TYPE_LABELS[t.type] })))),
     ),
+    focusReportView(result.focus, options.teacher !== undefined),
     reviewView(result, options.teacher !== undefined),
   );
 }

@@ -26,6 +26,6 @@ export async function studentWorkPage(id: string, workId: string): Promise<Page>
   const back = backLink(work.assignment, path);
   const node = work.result
     ? resultView(work.result, { teacher: { student: work.name, back } })
-    : essayView(work.essay!, [back, h('h1', null, work.name), h('p.quiet', null, `Test ${work.essay!.testId} writing. Exactly as they wrote it, not graded.`)], 'Nothing written here.');
+    : essayView(work.essay!, [back, h('h1', null, work.name), h('p.quiet', null, `Test ${work.essay!.testId} writing. Exactly as they wrote it, not graded.`)], true);
   return { title: work.name, node };
 }

@@ -2,6 +2,7 @@ import '../styles/landing.css';
 import type { Page } from '../router';
 import { bars } from '../ui/bars';
 import { button } from '../ui/components';
+import { testLine } from '../ui/focus-report';
 import { h } from '../ui/h';
 import { preview } from '../ui/preview';
 import { progressText, seats } from '../ui/seats';
@@ -54,22 +55,20 @@ function mistakes(): HTMLElement {
   );
 }
 
-// Remove the "Coming soon" label when the focus report ships.
 function focus(): HTMLElement {
-  const away: [number, number][] = [[31, 2.5], [68, 6]]; // where the gaps start and how long they are, in % of the hour
+  const away = [{ start: 1120, seconds: 90 }, { start: 2450, seconds: 215 }];
   return h(
     'section.card.feature',
     null,
     h(
       'div',
       null,
-      h('div.feature-title', null, h('h2', null, 'Focus report'), h('span.soon', null, 'Coming soon')),
+      h('h2', null, 'Focus report'),
       h('p.quiet', null, 'How often you left the test and for how long. No camera, no microphone. It’s a hint, not proof of cheating.'),
     ),
     example(
       'a 60-minute test, left twice.',
-      h('div.hour', null, away.map(([left, width]) => h('span', { style: { left: `${left}%`, width: `${width}%` } }))),
-      h('div.hour-labels.numbers', null, h('span', null, '0 min'), h('span', null, 'Left twice'), h('span', null, '60 min')),
+      testLine({ away, testSeconds: 3600, times: away.length }),
     ),
   );
 }
