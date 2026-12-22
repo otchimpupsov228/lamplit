@@ -2,7 +2,7 @@ import '../styles/dashboard.css';
 import type { Assignment, AssignmentDetail, StudentRow } from '../../shared/types';
 import { api, ApiError } from '../api';
 import { go, type Page } from '../router';
-import { button, messageState, openModal, tabs, toast } from '../ui/components';
+import { backLink, button, messageState, openModal, tabs, toast } from '../ui/components';
 import { copyButton, linkFor } from '../ui/copy';
 import { dayAndTime, minutes } from '../ui/dates';
 import { h } from '../ui/h';
@@ -49,10 +49,10 @@ function head(a: Assignment): HTMLElement {
   return h(
     'div.dash-head',
     null,
-    h('a.back-link', { href: '/' }, icon('back'), 'Assignments'),
+    backLink('Assignments', '/'),
     h('h1', null, a.name),
     h('p.quiet', null, describe(a)),
-    h('div.dash-seats', null, seats(a), h('p.numbers', null, progressText(a))),
+    a.started > 0 && h('div.dash-seats', null, seats(a), h('p.numbers', null, progressText(a))),
     a.closed
       ? h('div.link-row', null, h('p', null, 'This link is closed. Nobody new can start.'), button('Open it again', { kind: 'secondary', onclick: () => void change('open') }), remove)
       : h('div.link-row', null, link, copyButton(a.token, 'primary'), button('Close link', { kind: 'secondary', onclick: () => void change('close') }), remove),

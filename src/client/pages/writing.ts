@@ -49,9 +49,17 @@ function taskView(state: EssayState, task: TaskName): HTMLElement {
 const wordsText = (n: number) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
 function finishedView(state: EssayState): Page {
-  const node = shell(
+  const intro = [
     h('h1', null, `Your writing for Test ${state.testId}`),
     h('p.quiet', null, 'Saved as you wrote it. Lamplit doesn’t grade essays: ask a teacher or a friend to read them.'),
+  ];
+  return { title: `Test ${state.testId} writing`, node: essayView(state, intro, 'You didn’t write anything here.') };
+}
+
+/** Both tasks with the finished text beside them. Teachers see the same page as the student. */
+export function essayView(state: EssayState, intro: HTMLElement[], nothing: string): HTMLElement {
+  return shell(
+    ...intro,
     ...TASKS.map((task) =>
       h(
         'section.written',
@@ -59,14 +67,13 @@ function finishedView(state: EssayState): Page {
         taskView(state, task),
         h(
           'article.paper.written-sheet',
-          { 'aria-label': `Your answer to ${task === 'task1' ? 'Task 1' : 'Task 2'}` },
+          { 'aria-label': `Answer to ${task === 'task1' ? 'Task 1' : 'Task 2'}` },
           h('p.written-count', null, wordsText(countWords(state.text[task]))),
-          h('p.written-text', null, state.text[task].trim() || 'You didn’t write anything here.'),
+          h('p.written-text', null, state.text[task].trim() || nothing),
         ),
       ),
     ),
   );
-  return { title: `Test ${state.testId} writing`, node };
 }
 
 function writingScreen(saved: AttemptKey, state: EssayState): Page {

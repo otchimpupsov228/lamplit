@@ -34,24 +34,32 @@ export async function resultPage(id: string): Promise<Page> {
   const firstLook = sessionStorage.getItem(seenKey) === null;
   sessionStorage.setItem(seenKey, '1');
   store.finishAttempt(id);
-  return { title: `Test ${result.testId} result`, node: resultView(result, firstLook) };
+  return { title: `Test ${result.testId} result`, node: resultView(result, { firstLook }) };
 }
 
-function resultView(result: TestResult, firstLook: boolean): HTMLElement {
+interface ViewOptions {
+  /** Counts the score up. */
+  firstLook?: boolean;
+  /** Set when a teacher is reading a student's result, instead of the student. */
+  teacher?: { student: string; back: HTMLElement };
+}
+
+export function resultView(result: TestResult, options: ViewOptions): HTMLElement {
   return shell(
-    summaryView(result, firstLook),
+    options.teacher?.back ?? null,
+    summaryView(result, options),
     h(
       'div.breakdowns',
       null,
       h('section.card', null, h('h2', null, 'By passage'), bars(result.passages.map((p) => ({ ...p, label: p.title })))),
       h('section.card', null, h('h2', null, 'By question type'), bars(byWeakness(result.types).map((t) => ({ ...t, label: TYPE_LABELS[t.type] })))),
     ),
-    reviewView(result),
+    reviewView(result, options.teacher !== undefined),
   );
 }
 
 // ---------- Score ----------
-function summaryView(result: TestResult, firstLook: boolean): HTMLElement {
+function summaryView(result: TestResult, { firstLook, teacher }: ViewOptions): HTMLElement {
   const number = h('span.score-number', { 'aria-hidden': 'true' }, result.score);
   const ring = progressRing(
     208,
@@ -75,15 +83,15 @@ function summaryView(result: TestResult, firstLook: boolean): HTMLElement {
       'div.score-text',
       null,
       h('p.quiet', null, `Test ${result.testId} · ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} · ${answered} of ${result.total} answered`),
-      h('h1', null, headline(result, weakest, answered)),
-      h('p.quiet', null, advice(result, weakest, answered)),
+      h('h1', null, teacher ? teacher.student : headline(result, weakest, answered)),
+      h('p.quiet', null, teacher ? forTeacher(result, weakest, answered) : advice(result, weakest, answered)),
       h(
         'div.score-actions',
         null,
-        button(weakest ? 'Review your mistakes' : 'Review your answers', {
+        button(teacher ? 'See the answers' : weakest ? 'Review your mistakes' : 'Review your answers', {
           onclick: () => document.getElementById('review')!.scrollIntoView({ behavior: lessMotion() ? 'auto' : 'smooth' }),
         }),
-        button('Choose another test', { kind: 'secondary', href: '/' }),
+        !teacher && button('Choose another test', { kind: 'secondary', href: '/' }),
       ),
     ),
   );
@@ -106,12 +114,19 @@ function advice(result: TestResult, weakest: TypeTally | null, answered: number)
   return `${weakest.correct} of ${weakest.total} right. Start with those explanations below.`;
 }
 
+function forTeacher(result: TestResult, weakest: TypeTally | null, answered: number): string {
+  if (answered === 0) return 'Didn’t answer any questions.';
+  if (!weakest) return `All ${result.total} right.`;
+  if (answered < result.total / 2) return `Left ${result.total - answered} questions blank.`;
+  return `Weakest at ${TYPE_LABELS[weakest.type]}: ${weakest.correct} of ${weakest.total} right.`;
+}
+
 // ---------- Review list, with the lamp ----------
-function reviewView(result: TestResult): HTMLElement {
+function reviewView(result: TestResult, forTeacher: boolean): HTMLElement {
   const filters: [string, (q: MarkedQuestion) => boolean][] = [
     ['All', () => true],
     ['Mistakes', (q) => !q.isCorrect],
-    ['Flagged', (q) => q.flagged],
+    ...(forTeacher ? [] : [['Flagged', (q) => q.flagged] as [string, (q: MarkedQuestion) => boolean]]),
   ];
   const sheet = h('div.paper.review-sheet', { tabindex: '0', role: 'region', 'aria-label': 'Passage' });
   const list = h('div.review-list');
@@ -143,7 +158,7 @@ function reviewView(result: TestResult): HTMLElement {
             const questions = shown.filter((q) => q.passage === i);
             return questions.length === 0
               ? []
-              : [h('section', null, h('h3', null, `Passage ${i + 1}: ${p.title}`), questions.map((q) => reviewItem(q, p.paras, light)))];
+              : [h('section', null, h('h3', null, `Passage ${i + 1}: ${p.title}`), questions.map((q) => reviewItem(q, p.paras, light, forTeacher)))];
           })),
     );
   }
@@ -154,13 +169,13 @@ function reviewView(result: TestResult): HTMLElement {
   draw(start);
   light(null);
 
-  return h('section.review', { id: 'review' }, h('div.review-head', null, h('h2', null, 'Your answers'), filterTabs.node), h('div.review-body', null, list, sheet));
+  return h('section.review', { id: 'review' }, h('div.review-head', null, h('h2', null, forTeacher ? 'Answers' : 'Your answers'), filterTabs.node), h('div.review-body', null, list, sheet));
 }
 
 const paragraph = ([letter, text]: [string, string]) =>
   h('div.para', { 'data-letter': letter }, h('span.para-letter', null, letter), h('p.para-text', null, text));
 
-function reviewItem(q: MarkedQuestion, paras: [string, string][], light: (q: MarkedQuestion) => void): HTMLElement {
+function reviewItem(q: MarkedQuestion, paras: [string, string][], light: (q: MarkedQuestion) => void, forTeacher: boolean): HTMLElement {
   const status = q.isCorrect ? 'Correct' : q.yours === '' ? 'Not answered' : 'Wrong';
   const evidence = paras.filter(([letter]) => q.paras.includes(letter));
   const item: HTMLDetailsElement = h(
@@ -179,7 +194,7 @@ function reviewItem(q: MarkedQuestion, paras: [string, string][], light: (q: Mar
       h(
         'dl.answers',
         null,
-        h('div', null, h('dt', null, 'Your answer'), h('dd', null, q.yoursLabel || 'None')),
+        h('div', null, h('dt', null, forTeacher ? 'Their answer' : 'Your answer'), h('dd', null, q.yoursLabel || 'None')),
         !q.isCorrect && h('div', null, h('dt', null, 'Correct answer'), h('dd.answer-correct', null, q.correctLabel)),
         q.also.length > 0 && h('div', null, h('dt', null, 'Also accepted'), h('dd', null, q.also.join(', '))),
       ),

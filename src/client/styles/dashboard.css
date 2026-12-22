@@ -11,16 +11,6 @@
   overflow-wrap: anywhere;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--quiet);
-  font-size: var(--size-m);
-  text-decoration: none;
-}
-
 .dash-seats {
   display: grid;
   gap: var(--s2);

@@ -23,6 +23,8 @@ export function button(label: string, options: ButtonOptions = {}): HTMLElement 
   );
 }
 
+export const backLink = (label: string, href: string) => h('a.back-link', { href }, icon('back'), label);
+
 /** A circle that fills up. `set` moves it to a new value. */
 export function progressRing(size: number, stroke: number, total: number, label: HTMLElement) {
   const r = (size - stroke) / 2;
