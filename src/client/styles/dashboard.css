@@ -174,8 +174,8 @@
   }
 
   .students tbody :is(a, .no-link) {
-    min-height: 32px;
-    padding-top: 6px;
+    align-items: end;
+    min-height: 44px;
   }
 
   .started-small {

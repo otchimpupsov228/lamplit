@@ -74,7 +74,7 @@ function testScreen(saved: AttemptKey, state: AttemptState): Page {
     'header.test-bar',
     null,
     h('a.logo.wide-only', { href: '/tests', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
-    h('h1.wide-only', null, `Test ${test.id}`),
+    h('h1.bar-title', null, `Test ${test.id}`),
     clock.node,
     ring.node,
     recorder.label,

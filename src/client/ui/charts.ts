@@ -181,7 +181,7 @@ function body(chart: Chart): HTMLElement[] {
         'div.chart-pies',
         null,
         chart.charts.map(({ title, labels, values }) =>
-          h('div', null, h('h4', null, title), pie(labels, values), h('ul.chart-key', null, labels.map((text, i) => h('li', null, swatch(i), h('span', null, text), h('strong', null, values[i]))))),
+          h('div', null, h('h3', null, title), pie(labels, values), h('ul.chart-key', null, labels.map((text, i) => h('li', null, swatch(i), h('span', null, text), h('strong', null, values[i]))))),
         ),
       ),
     ];

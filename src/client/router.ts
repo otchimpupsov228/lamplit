@@ -1,5 +1,6 @@
 import { ApiError } from './api';
 import { button, loadingState, messageState } from './ui/components';
+import { h } from './ui/h';
 import { lessMotion } from './ui/motion';
 
 // A small router: each address has a page function that returns what to show.
@@ -34,9 +35,19 @@ let current: Page | null = null;
 let visit = 0;
 
 function show(page: Page): void {
+  // Every page has one <main>, so the skip link and screen readers can find the content.
+  const main = page.node.querySelector('main') ?? h('main', null, page.node);
+  main.id = 'content';
+  main.tabIndex = -1;
+  const isFirst = current === null && visit === 1;
   const update = () => {
-    document.getElementById('app')!.replaceChildren(page.node);
+    document.getElementById('app')!.replaceChildren(main.contains(page.node) ? main : page.node);
     window.scrollTo(0, 0);
+    if (isFirst) return;
+    // Like a normal page load: the keyboard starts at the top, and screen readers say where you are.
+    const heading = main.querySelector('h1') ?? main;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
   };
   document.title = page.title === 'Lamplit' ? page.title : `${page.title} · Lamplit`;
   if (document.startViewTransition && !lessMotion()) {
@@ -91,8 +102,9 @@ export function startRouter(): void {
   document.addEventListener('click', (e) => {
     const link = (e.target as Element).closest('a');
     if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || link.target) return;
-    if (link.origin !== location.origin || link.getAttribute('href')?.startsWith('#')) return;
+    if (link.origin !== location.origin) return;
     e.preventDefault();
+    if (link.hash) return document.querySelector<HTMLElement>(link.hash)?.focus(); // "Skip to the content"
     go(link.pathname);
   });
   void open(location.pathname);

@@ -109,6 +109,22 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
+/* The first thing the Tab key reaches. Hidden until then. */
+.skip-link {
+  position: fixed;
+  top: var(--s2);
+  left: var(--s2);
+  z-index: 20;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-m);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
 /* Only read by screen readers. */
 .sr-only {
   position: absolute;

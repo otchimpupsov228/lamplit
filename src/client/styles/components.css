@@ -257,6 +257,11 @@
   margin-bottom: var(--s3);
 }
 
+.modal p + p,
+.modal p + div {
+  margin-top: var(--s2);
+}
+
 .modal-actions {
   display: flex;
   flex-wrap: wrap;

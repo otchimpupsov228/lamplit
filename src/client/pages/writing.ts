@@ -149,7 +149,7 @@ function writingScreen(saved: AttemptKey, state: EssayState): Page {
       'header.test-bar',
       null,
       h('a.logo.wide-only', { href: '/tests', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
-      h('h1.wide-only', null, `Test ${state.testId} writing`),
+      h('h1.bar-title', null, `Test ${state.testId} writing`),
       clock.node,
       recorder.label,
       h('span.bar-space'),

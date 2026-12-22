@@ -454,13 +454,8 @@ mark {
   gap: var(--s1);
 }
 
-.modal p + p,
-.modal p + div {
-  margin-top: var(--s2);
-}
-
 /* ---------- Tablets and phones: one half at a time ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1080px), (pointer: coarse) {
   .chip {
     width: 44px;
   }
@@ -469,6 +464,12 @@ mark {
 @media (max-width: 860px) {
   .wide-only {
     display: none;
+  }
+
+  /* No room for the title here, but screen readers still need it. */
+  .bar-title {
+    position: absolute;
+    clip-path: inset(50%);
   }
 
   .test-bar {
