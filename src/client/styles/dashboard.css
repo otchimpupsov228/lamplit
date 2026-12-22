@@ -26,7 +26,8 @@
 }
 
 .link-field {
-  flex: 0 1 26rem;
+  flex: 1 1 14rem;
+  max-width: 26rem;
   min-width: 0;
   color: var(--quiet);
   font-size: var(--size-m);
@@ -171,5 +172,6 @@
 
   .link-field {
     flex-basis: 100%;
+    max-width: none;
   }
 }
