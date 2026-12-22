@@ -1,0 +1,66 @@
+import type { Context, MiddlewareHandler } from 'hono';
+import type { Mock, Role } from '../shared/types';
+import { hashKey } from './keys';
+
+// Things every group of routes needs: the types, and who may open what.
+
+export interface Env {
+  DB: D1Database;
+  /** Both are public values, but they differ per copy of the app, so they're settings. */
+  CLERK_PUBLISHABLE_KEY?: string;
+  CLERK_JWT_KEY?: string;
+}
+
+export interface UserRow {
+  id: string;
+  name: string;
+  role: Role;
+}
+
+/** The part that attempts and essays have in common. */
+export interface OwnedRow {
+  id: string;
+  key_hash: string;
+  user_id: string | null;
+  test_id: number;
+  started_at: number;
+  deadline: number;
+  submitted_at: number | null;
+}
+
+export interface AppEnv {
+  Bindings: Env;
+  Variables: {
+    /** The signed-in person's id, already checked. Null for guests. */
+    userId: string | null;
+    /** Their profile. Null for guests and for people who haven't chosen a role yet. */
+    user: UserRow | null;
+  };
+}
+
+export interface Deps {
+  mocks: Mock[];
+  now: () => number;
+}
+
+/** Who may open an attempt or essay: its owner, or, if it has none, whoever has its key. */
+async function mayOpen(c: Pick<Context<AppEnv>, 'req' | 'get'>, row: OwnedRow): Promise<boolean> {
+  if (row.user_id !== null) return row.user_id === c.get('userId');
+  return row.key_hash === (await hashKey(c.req.header('X-Key') ?? ''));
+}
+
+/**
+ * Finds a row for the address `/something/:id/...`. A row that doesn't exist
+ * and a row that belongs to someone else give the same answer, so the API
+ * doesn't reveal which ones exist.
+ */
+export async function findOwned<Row extends OwnedRow>(c: Pick<Context<AppEnv>, 'env' | 'req' | 'get'>, table: 'attempts' | 'essays'): Promise<Row | null> {
+  const row = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE id = ?`).bind(c.req.param('id')).first<Row>();
+  return row && (await mayOpen(c, row)) ? row : null;
+}
+
+/** For routes that only make sense with a finished account. */
+export const needsAccount: MiddlewareHandler<AppEnv> = async (c, next) => {
+  if (!c.get('user')) return c.json({ error: 'sign_in_first' }, 401);
+  await next();
+};

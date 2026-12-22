@@ -1,4 +1,4 @@
-import type { Group, Mock, PublicTest, Question, QuestionType, TestSummary } from './types';
+import type { Chart, Group, Mock, PublicTest, Question, QuestionType, TestSummary } from './types';
 
 // Checks the test file once when it's loaded, so a typo in the content shows a
 // clear message ("Test 3, question 14: ...") instead of a strange bug later.
@@ -39,6 +39,28 @@ function questionProblem(group: Group, q: Question, letters: string[]): string |
   return null;
 }
 
+/** Checks that a chart has a number for every place on it. */
+function chartProblem(chart: Chart | undefined): string | null {
+  if (!chart || !isText(chart.title)) return 'has no title';
+  const numbers = (values: unknown[], length: number) => values.length === length && values.every((v) => typeof v === 'number');
+  switch (chart.kind) {
+    case 'bar':
+    case 'stacked':
+    case 'line': {
+      const places = chart.kind === 'line' ? chart.x : chart.categories;
+      return Object.values(chart.series).every((s) => numbers(s, places.length)) ? null : 'has a series with missing numbers';
+    }
+    case 'pie':
+      return chart.charts.every((c) => numbers(c.values, c.labels.length)) ? null : 'has a pie with missing numbers';
+    case 'table':
+      return chart.rows.every((row) => row.length === chart.headers.length) ? null : 'has a row with missing cells';
+    case 'process':
+      return chart.steps.length > 1 ? null : 'needs at least two steps';
+    default:
+      return 'has an unknown kind';
+  }
+}
+
 /** Reads the content file. Throws an Error that lists every problem it finds. */
 export function loadMocks(raw: unknown): Mock[] {
   const mocks = (raw as { mocks?: unknown })?.mocks;
@@ -54,6 +76,9 @@ export function loadMocks(raw: unknown): Mock[] {
       problems.push(`${where}: needs exactly 3 passages`);
       continue;
     }
+    if (!isText(mock.task1?.prompt) || !isText(mock.task2?.prompt)) problems.push(`${where}: a writing task has no prompt`);
+    const chart = chartProblem(mock.task1?.chart);
+    if (chart) problems.push(`${where}: the chart ${chart}`);
     let expected = 1;
     for (const passage of mock.passages) {
       if (!isText(passage.title) || !passage.paras?.length) problems.push(`${where}: a passage has no title or no paragraphs`);

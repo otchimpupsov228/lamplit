@@ -1,5 +1,6 @@
 import { allQuestions } from '../shared/content';
-import type { Answers, Mock } from '../shared/types';
+import type { Answers, Essay, Mock, User } from '../shared/types';
+import { MAX_ESSAY_CHARS } from '../shared/words';
 
 // Never trust what a browser sends: anyone can send anything to an API.
 
@@ -24,4 +25,26 @@ export function readProgress(body: unknown, mock: Mock): Progress | null {
   }
   if (!flags.every((n) => typeof n === 'number' && numbers.has(n))) return null;
   return { answers: clean, flags: [...new Set(flags as number[])] };
+}
+
+export function readEssay(body: unknown): Essay | null {
+  if (typeof body !== 'object' || body === null) return null;
+  const { task1, task2 } = body as Record<string, unknown>;
+  if (typeof task1 !== 'string' || typeof task2 !== 'string') return null;
+  return task1.length <= MAX_ESSAY_CHARS && task2.length <= MAX_ESSAY_CHARS ? { task1, task2 } : null;
+}
+
+export function readUser(body: unknown): User | null {
+  if (typeof body !== 'object' || body === null) return null;
+  const { name, role } = body as Record<string, unknown>;
+  if (typeof name !== 'string' || (role !== 'student' && role !== 'teacher')) return null;
+  const clean = name.replace(/\s+/g, ' ').trim();
+  return clean.length >= 1 && clean.length <= 40 ? { name: clean, role } : null;
+}
+
+/** A list of up to 50 { id, key } pairs. */
+export function readKeys(list: unknown): { id: string; key: string }[] | null {
+  if (!Array.isArray(list) || list.length > 50) return null;
+  const ok = list.every((x) => typeof x?.id === 'string' && typeof x?.key === 'string' && x.id.length <= 64 && x.key.length <= 64);
+  return ok ? list.map(({ id, key }) => ({ id, key })) : null;
 }

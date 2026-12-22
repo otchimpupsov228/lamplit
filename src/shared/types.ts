@@ -31,7 +31,7 @@ export interface Passage {
 export interface Mock {
   id: number;
   passages: Passage[];
-  task1: { prompt: string; chart: Record<string, unknown> };
+  task1: { prompt: string; chart: Chart };
   task2: { prompt: string };
 }
 
@@ -98,4 +98,51 @@ export interface TestResult {
   passages: (Tally & { title: string; paras: Passage['paras'] })[];
   types: (Tally & { type: QuestionType })[];
   questions: MarkedQuestion[];
+}
+
+// ---------- Writing ----------
+export type Chart =
+  | { kind: 'bar' | 'stacked'; title: string; ylabel: string; categories: string[]; series: Record<string, number[]> }
+  | { kind: 'line'; title: string; ylabel: string; x: string[]; series: Record<string, number[]> }
+  | { kind: 'pie'; title: string; charts: { title: string; labels: string[]; values: number[] }[] }
+  | { kind: 'table'; title: string; headers: string[]; rows: (string | number)[][] }
+  | { kind: 'process'; title: string; steps: string[] };
+
+export interface Essay {
+  task1: string;
+  task2: string;
+}
+
+export interface EssayState {
+  id: string;
+  testId: number;
+  task1: Mock['task1'];
+  task2: Mock['task2'];
+  text: Essay;
+  deadline: number;
+  serverNow: number;
+  finished: boolean;
+}
+
+// ---------- Accounts ----------
+export type Role = 'student' | 'teacher';
+
+export interface User {
+  name: string;
+  role: Role;
+}
+
+export interface HistoryItem {
+  id: string;
+  testId: number;
+  startedAt: number;
+  finished: boolean;
+}
+
+export interface History {
+  /** Newest first. The score is there once the test is finished. */
+  attempts: (HistoryItem & { score: number | null })[];
+  essays: HistoryItem[];
+  /** Right answers per question type, over the latest finished tests. */
+  types: (Tally & { type: QuestionType })[];
 }

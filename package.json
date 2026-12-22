@@ -17,6 +17,8 @@
     "db:local": "wrangler d1 migrations apply lamplit --local"
   },
   "dependencies": {
+    "@clerk/backend": "^3.41.0",
+    "@clerk/clerk-js": "^6.50.6",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "hono": "^5.0.4"
