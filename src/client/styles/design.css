@@ -1,0 +1,52 @@
+.ds-section {
+  margin-top: var(--s7);
+}
+
+.ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.ds-colour {
+  display: grid;
+  align-self: start;
+  width: 150px;
+  font-size: var(--size-s);
+}
+
+.ds-colour > span:first-child {
+  height: 64px;
+  margin-bottom: var(--s2);
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-m);
+}
+
+.ds-type {
+  display: grid;
+  flex: 1 1 320px;
+  gap: var(--s3);
+}
+
+.ds-paper {
+  flex: 1 1 320px;
+  padding: var(--s5);
+}
+
+.ds-icon {
+  display: grid;
+  justify-items: center;
+  width: 64px;
+  gap: var(--s1);
+  font-size: var(--size-s);
+}
+
+.ds-row > .card {
+  flex: 1 1 280px;
+}
+
+.ds-row .state {
+  margin-top: 0;
+}

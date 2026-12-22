@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "npm run db:local && vite",
     "build": "npm run typecheck && vite build",
+    "preview": "vite preview --port 5181 --strictPort",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "test": "vitest run",
     "db:local": "wrangler d1 migrations apply lamplit --local"
@@ -21,7 +22,7 @@
     "hono": "^5.0.4"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.2.2",
+    "@cloudflare/vite-plugin": "^1.72.3",
     "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2",

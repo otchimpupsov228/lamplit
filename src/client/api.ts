@@ -1,0 +1,50 @@
+import type { Answers, AttemptState, TestResult, TestSummary } from '../shared/types';
+
+// The only file that talks to the server.
+
+/** `code` is the server's reason, or "offline" if we never got an answer. */
+export class ApiError extends Error {
+  constructor(readonly code: string) {
+    super(code);
+  }
+}
+
+export interface AttemptKey {
+  id: string;
+  key: string;
+}
+
+export interface Progress {
+  answers: Answers;
+  flags: number[];
+}
+
+async function request<T>(method: string, path: string, key?: string, body?: unknown, keepalive = false): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
+      method,
+      keepalive, // lets a last save finish even while the page is closing
+      headers: {
+        ...(key ? { Authorization: `Bearer ${key}` } : {}),
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError('offline');
+  }
+  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
+  if (!res.ok) throw new ApiError(data.error ?? 'server_error');
+  return data;
+}
+
+export const api = {
+  tests: () => request<TestSummary[]>('GET', '/tests'),
+  start: (testId: number) => request<AttemptKey>('POST', '/attempts', undefined, { testId }),
+  state: (a: AttemptKey) => request<AttemptState>('GET', `/attempts/${a.id}/state`, a.key),
+  save: (a: AttemptKey, progress: Progress, keepalive: boolean) =>
+    request<{ savedAt: number }>('PUT', `/attempts/${a.id}/answers`, a.key, progress, keepalive),
+  submit: (a: AttemptKey, progress: Progress) => request<{ ok: true }>('POST', `/attempts/${a.id}/submit`, a.key, progress),
+  result: (a: AttemptKey) => request<TestResult>('GET', `/attempts/${a.id}/result`, a.key),
+};

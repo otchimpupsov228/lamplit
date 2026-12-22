@@ -1,0 +1,85 @@
+/* ---------- Design tokens ----------
+   "Quiet exam hall at night": ink-navy room, a lit sheet of paper, one lime
+   accent. Amber is only ever used for time. Every text colour here was
+   measured at 4.5:1 or more on the background it's used on (WCAG AA). */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b1020;
+  --surface: #141b30;
+  --raised: #1d2640;
+  --line: rgb(163 172 196 / 0.16);
+  --control-line: #66718f;
+  --text: #eef0f6;
+  --quiet: #a3acc4;
+
+  --accent: #c8f24b; /* fills */
+  --accent-hover: #d6fa66;
+  --accent-ink: #0b1020; /* text on a lime fill */
+  --accent-text: #c8f24b; /* lime used as text */
+  --good: #5fd6a8;
+  --bad: #ff8a80;
+  --time: #ffb84d;
+
+  /* The sheet of paper looks the same in both themes. */
+  --paper: #f7f2e7;
+  --paper-ink: #23201a;
+  --paper-quiet: #665f50;
+  --paper-line: #ddd3bf;
+  --paper-lit: #fdf0b8; /* the paragraph the lamp is on */
+  --hl-yellow: #f6e08a;
+  --hl-green: #cbe8b5;
+  --hl-blue: #c5ddf2;
+  --hl-pink: #f5ceda;
+
+  --lamp: rgb(255 214 140 / 0.13);
+  --beam: #f7f2e7; /* the light in the logo */
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.35);
+
+  --sans: 'Geist', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --size-s: 0.8125rem;
+  --size-m: 0.9375rem;
+  --size-l: 1.125rem;
+  --size-xl: 1.5rem;
+  --size-2xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  --size-3xl: clamp(2.25rem, 1.4rem + 3.8vw, 3.75rem);
+
+  /* 4px steps */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 80px;
+
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 18px;
+  --r-full: 999px;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --fast: 140ms;
+  --medium: 280ms;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f1eee6;
+  --surface: #ffffff;
+  --raised: #eae6db;
+  --line: rgb(20 27 48 / 0.13);
+  --control-line: #7d8599;
+  --text: #141b30;
+  --quiet: #565f78;
+  --accent-hover: #b9e436;
+  --accent-text: #4a6300;
+  --good: #0b6b4a;
+  --bad: #b3261e;
+  --time: #8a4b00;
+  --lamp: rgb(255 226 160 / 0.5);
+  --beam: #e0b93f;
+  --shadow: 0 1px 2px rgb(20 27 48 / 0.08), 0 12px 32px rgb(20 27 48 / 0.1);
+}

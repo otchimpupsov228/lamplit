@@ -1,0 +1,53 @@
+import type { Mark } from '../shared/highlights';
+import type { AttemptKey, Progress } from './api';
+
+// What this browser remembers between visits: the keys to the attempts made
+// here, a backup of answers that haven't reached the server yet, and highlights.
+
+export interface SavedAttempt extends AttemptKey {
+  testId: number;
+  startedAt: number;
+  done: boolean;
+}
+
+export type Marks = Record<string, Mark[]>;
+
+function read<T>(key: string, fallback: T): T {
+  try {
+    return (JSON.parse(localStorage.getItem(key) ?? 'null') as T | null) ?? fallback;
+  } catch {
+    return fallback; // damaged data: act as if there was none
+  }
+}
+
+function write(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage is full or blocked. The server still gets every autosave.
+  }
+}
+
+const ATTEMPTS = 'lamplit:attempts';
+const backupKey = (id: string) => `lamplit:backup:${id}`;
+const marksKey = (id: string) => `lamplit:marks:${id}`;
+
+export const store = {
+  attempts: () => read<SavedAttempt[]>(ATTEMPTS, []),
+  attempt: (id: string) => store.attempts().find((a) => a.id === id),
+  addAttempt: (a: SavedAttempt) => write(ATTEMPTS, [...store.attempts(), a]),
+  finishAttempt(id: string) {
+    write(ATTEMPTS, store.attempts().map((a) => (a.id === id ? { ...a, done: true } : a)));
+    store.clearBackup(id);
+  },
+
+  backup: (id: string) => read<Progress | null>(backupKey(id), null),
+  setBackup: (id: string, progress: Progress) => write(backupKey(id), progress),
+  clearBackup: (id: string) => localStorage.removeItem(backupKey(id)),
+
+  marks: (id: string) => read<Marks>(marksKey(id), {}),
+  setMarks: (id: string, marks: Marks) => write(marksKey(id), marks),
+
+  shortcutsOn: () => read('lamplit:shortcuts', true),
+  setShortcutsOn: (on: boolean) => write('lamplit:shortcuts', on),
+};
