@@ -8,10 +8,14 @@ each answer, why it was right or wrong, with the paragraph that proves it lit up
 Writing tests have a chart to describe and an essay to write. They are saved, not
 graded.
 
+Teachers can send a class one link. Students open it with an account or just a
+nickname, and the teacher sees who has finished, every score and essay, and which
+questions most of the class missed.
+
 Lamplit is not affiliated with any exam provider.
 
-> **Status: Milestone 2 of 6.** Reading, writing, accounts and progress are built.
-> Still to come: teacher links, the focus report, and the online version.
+> **Status: Milestone 3 of 6.** Reading, writing, accounts, progress and teacher
+> links are built. Still to come: the focus report and the online version.
 
 ## Run it
 
@@ -63,6 +67,13 @@ src/client                               src/worker                     migratio
 - **Attempts and essays are private.** A guest's attempt has a random 32-byte key
   that stays in the browser; the database only stores a hash of it. An attempt that
   belongs to an account opens only for that account.
+- **Teacher links can't be guessed.** Each has 256 random bits, and one internet
+  address can only try 300 links a minute (a whole school may share one address).
+  Wrong, closed and deleted links all get the same answer, so nobody can find out
+  which ones existed.
+- **Teachers see names, never email addresses.** The link page lists exactly what
+  the teacher can see before the student starts. If the teacher deletes the
+  assignment, the students keep their work.
 - **No passwords.** [Clerk](https://clerk.com) emails a sign-in code. The Worker
   checks the signature on Clerk's token for every request that needs an account.
   The database stores a Clerk ID, a name and a role, but no email address.
@@ -70,6 +81,10 @@ src/client                               src/worker                     migratio
   strict Content Security Policy blocks inline scripts and other websites, except
   the ones Clerk needs for signing in.
 - **No trackers.** Even the fonts come from our own site.
+
+Limits: 50 assignments per teacher, 200 students per link, one try per student on
+each link. A guest's one try is only remembered by their browser, so a guest could
+start again in another one.
 
 The tests themselves are in `data/mocks.json`. Because this repository is public,
 the answers can be looked up there. That's fine for practice, but it means a

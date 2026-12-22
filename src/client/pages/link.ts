@@ -63,7 +63,7 @@ function notice(info: LinkInfo): HTMLElement {
     list('check', ['The name you use here', 'When you started, and how long you took', ...work]),
     h('h3', null, 'What they can’t see'),
     list('cross', ['Your email address', 'Tests you take without this link']),
-    h('p', null, 'They see your work once you hand it in or the time runs out.'),
+    h('p', null, 'They see your name as soon as you start, and your work once you hand it in or the time runs out.'),
   );
 }
 
