@@ -14,7 +14,9 @@
     "preview": "vite preview --port 5181 --strictPort",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "test": "vitest run",
-    "db:local": "wrangler d1 migrations apply lamplit --local"
+    "db:local": "wrangler d1 migrations apply lamplit --local",
+    "db:online": "wrangler d1 migrations apply lamplit --remote",
+    "deploy": "npm test && npm run build && npm run db:online && wrangler deploy"
   },
   "dependencies": {
     "@clerk/backend": "^3.41.0",

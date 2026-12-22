@@ -18,9 +18,9 @@
     {
       "binding": "DB",
       "database_name": "lamplit",
-      // Placeholder: local development doesn't need a real id. It's replaced
-      // when the online database is created (an id is not a secret).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Which online database to use. An id is not a secret: it only works for
+      // someone signed in to our Cloudflare account.
+      "database_id": "d9c6fa37-f043-452d-8a7e-8460628b8535",
       "migrations_dir": "migrations"
     }
   ]
