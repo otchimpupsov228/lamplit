@@ -69,8 +69,8 @@ Lamplit runs on Cloudflare's free plan.
 1. `npx wrangler login`
 2. `npx wrangler d1 create lamplit`, then put the id it prints into `wrangler.jsonc`.
 3. `npm run deploy`
-4. For accounts, run `npx wrangler secret put CLERK_PUBLISHABLE_KEY` and
-   `npx wrangler secret put CLERK_JWT_KEY`, and paste in the values from Clerk.
+4. For accounts, fill in `.dev.vars` as described above, then run
+   `npx wrangler secret bulk .dev.vars`.
 
 Clerk's free test keys (`pk_test_`) allow 100 users and are meant for trying things
 out. For real classes, Clerk needs its production version and a domain you own. The
