@@ -11,14 +11,15 @@ export interface Page {
   leave?: () => void;
 }
 
-type PageLoader = (param: string) => Promise<Page>;
+type PageLoader = (...params: string[]) => Promise<Page>;
 
 // Pages load only when they're opened, which keeps the first visit small.
 const routes: [RegExp, PageLoader][] = [
   [/^\/$/, async () => (await import('./pages/home')).homePage()],
-  [/^\/test\/([\w-]+)$/, async (id) => (await import('./pages/test')).testPage(id)],
-  [/^\/result\/([\w-]+)$/, async (id) => (await import('./pages/result')).resultPage(id)],
-  [/^\/writing\/([\w-]+)$/, async (id) => (await import('./pages/writing')).writingPage(id)],
+  [/^\/test\/([\w-]+)$/, async (id) => (await import('./pages/test')).testPage(id!)],
+  [/^\/result\/([\w-]+)$/, async (id) => (await import('./pages/result')).resultPage(id!)],
+  [/^\/writing\/([\w-]+)$/, async (id) => (await import('./pages/writing')).writingPage(id!)],
+  [/^\/a\/([\w-]+)$/, async (token) => (await import('./pages/link')).linkPage(token!)],
   [/^\/sign-in$/, async () => (await import('./pages/sign-in')).signInPage()],
   [/^\/account$/, async () => (await import('./pages/account')).accountPage()],
   [/^\/design$/, async () => (await import('./pages/design')).designPage()],
@@ -49,7 +50,7 @@ async function open(path: string): Promise<void> {
   let page: Page;
   try {
     const match = routes.map(([pattern, load]) => ({ found: path.match(pattern), load })).find((r) => r.found);
-    page = match ? await match.load(match.found![1] ?? '') : notFound();
+    page = match ? await match.load(...match.found!.slice(1)) : notFound();
   } catch (error) {
     console.error(error);
     page = error instanceof ApiError && error.code.startsWith('sign_in') ? signInAgain() : failed(path);

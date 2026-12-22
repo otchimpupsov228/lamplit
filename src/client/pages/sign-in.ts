@@ -1,6 +1,6 @@
 import '../styles/account.css';
 import type { Role } from '../../shared/types';
-import { getAccount, setSignedIn, setUser } from '../account';
+import { getAccount, placeAfterSignIn, setSignedIn, setUser } from '../account';
 import { api } from '../api';
 import { loadClerk } from '../clerk';
 import { go, type Page } from '../router';
@@ -149,7 +149,7 @@ function codeStep(clerk: Clerk, box: HTMLElement, mode: Mode, address: string): 
         await clerk.setActive({ session: done.createdSessionId });
         setSignedIn();
         if ((await getAccount()).status === 'new') box.replaceChildren(profileStep());
-        else go('/');
+        else go(placeAfterSignIn());
       },
     ),
     h('div.account-swap', null, button('Use another email', { kind: 'secondary', onclick: () => box.replaceChildren(emailStep(clerk, box, mode)) })),
@@ -184,7 +184,7 @@ export function profileStep(): HTMLElement {
       if (!role) throw new FormError('Choose student or teacher.');
       const { user } = await api.createProfile({ name: name.value, role });
       setUser(user);
-      go('/');
+      go(placeAfterSignIn());
     },
   );
 }

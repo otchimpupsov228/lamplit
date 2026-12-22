@@ -11,6 +11,8 @@ export interface SavedAttempt extends AttemptKey {
   testId: number;
   startedAt: number;
   done: boolean;
+  /** The teacher's link it came from, if any. */
+  link?: string;
 }
 
 export type Marks = Record<string, Mark[]>;

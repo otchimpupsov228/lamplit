@@ -1,0 +1,127 @@
+.link-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s7);
+  max-width: 980px;
+  margin: 4vh auto 0;
+}
+
+.link-start,
+.link-intro,
+.link-action {
+  display: grid;
+  gap: var(--s3);
+}
+
+.link-start {
+  gap: var(--s6);
+}
+
+.link-intro h1 {
+  overflow-wrap: anywhere;
+}
+
+.link-time {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 500;
+}
+
+.link-action {
+  max-width: 400px;
+}
+
+.link-action label {
+  font-weight: 550;
+}
+
+.link-action .btn-big {
+  margin-top: var(--s2);
+}
+
+.link-sign-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: var(--size-m);
+}
+
+/* The lamp hangs over the notice: it's the thing to read before starting. */
+.link-notice {
+  position: relative;
+  padding: var(--s6);
+  font: 400 1.125rem/1.5 var(--serif);
+}
+
+.link-notice::before {
+  content: '';
+  position: absolute;
+  inset: -90px -60px 30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--lamp), transparent);
+  pointer-events: none;
+}
+
+.link-notice h2 {
+  margin-bottom: var(--s4);
+  overflow-wrap: anywhere;
+}
+
+.link-notice h3 {
+  margin: var(--s5) 0 var(--s3);
+  font: 500 1.25rem/1.3 var(--serif);
+}
+
+.link-notice ul {
+  display: grid;
+  gap: var(--s2);
+}
+
+.link-notice li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.link-notice .icon {
+  margin-top: 3px;
+}
+
+.link-notice > p {
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--paper-line);
+  color: var(--paper-quiet);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 860px) {
+  .link-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+    margin-top: 0;
+  }
+
+  /* On a phone the notice comes between the title and the start button. */
+  .link-start {
+    display: contents;
+  }
+
+  .link-notice {
+    order: 1;
+    padding: var(--s5) var(--s4);
+  }
+
+  .link-notice::before {
+    inset-inline: 0;
+  }
+
+  .link-action {
+    order: 2;
+    max-width: none;
+  }
+}

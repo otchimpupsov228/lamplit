@@ -39,3 +39,12 @@ export async function signOut(): Promise<void> {
   rememberSignIn(false);
   known = null;
 }
+
+// Someone who signs in halfway through something comes back to it afterwards.
+const NEXT = 'lamplit:after-sign-in';
+export const returnAfterSignIn = (path: string) => sessionStorage.setItem(NEXT, path);
+export function placeAfterSignIn(): string {
+  const path = sessionStorage.getItem(NEXT) ?? '/';
+  sessionStorage.removeItem(NEXT);
+  return path;
+}

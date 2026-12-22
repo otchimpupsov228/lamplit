@@ -1,4 +1,4 @@
-import type { Answers, AttemptState, Essay, EssayState, History, TestResult, TestSummary, User } from '../shared/types';
+import type { Answers, AttemptState, Essay, EssayState, History, LinkInfo, Started, TestResult, TestSummary, User } from '../shared/types';
 import { signInToken } from './clerk';
 
 // The only file that talks to the server.
@@ -56,6 +56,9 @@ export const api = {
   saveEssay: (e: AttemptKey, text: Essay, keepalive: boolean) =>
     request<{ savedAt: number }>('PUT', `/essays/${e.id}/text`, e.key, text, keepalive),
   submitEssay: (e: AttemptKey, text: Essay) => request<{ ok: true }>('POST', `/essays/${e.id}/submit`, e.key, text),
+
+  link: (token: string) => request<LinkInfo>('GET', `/links/${token}/info`),
+  startLink: (token: string, nickname: string) => request<Started>('POST', `/links/${token}/start`, undefined, { nickname }),
 
   me: () => request<{ user: User | null }>('GET', '/me'),
   createProfile: (user: User) => request<{ user: User }>('POST', '/me', undefined, user),
