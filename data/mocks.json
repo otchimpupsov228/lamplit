@@ -225,23 +225,23 @@
          "text": "What problem do street trees face in crowded districts?",
          "opts": {
           "A": "They need less water than expected.",
-          "B": "There may not be enough space for them.",
-          "C": "They block the breeze.",
-          "D": "They reflect too much sunlight."
+          "B": "They block the breeze.",
+          "C": "They reflect too much sunlight.",
+          "D": "There may not be enough space for them."
          },
-         "answer": "B",
+         "answer": "D",
          "exp": "Paragraph B: narrow pavements may have no room for them."
         },
         {
          "n": 21,
          "text": "According to the writer, a disadvantage of light-coloured roofs is that they",
          "opts": {
-          "A": "are expensive to repair.",
-          "B": "cool the building but not the street.",
+          "A": "cool the building but not the street.",
+          "B": "are expensive to repair.",
           "C": "make rooms inside too dark.",
           "D": "release heat after sunset."
          },
-         "answer": "B",
+         "answer": "A",
          "exp": "Paragraph C: they cool the building but do little for people at street level."
         },
         {
@@ -250,22 +250,22 @@
          "opts": {
           "A": "Water evaporates too quickly.",
           "B": "Ponds attract insects.",
-          "C": "Evaporation is weaker, so cooling may be small.",
-          "D": "Old rivers flood more easily."
+          "C": "Old rivers flood more easily.",
+          "D": "Evaporation is weaker, so cooling may be small."
          },
-         "answer": "C",
+         "answer": "D",
          "exp": "Paragraph D: evaporation is weaker in very humid climates."
         },
         {
          "n": 23,
          "text": "What does the writer say about changing the layout of established districts?",
          "opts": {
-          "A": "It usually involves demolishing buildings.",
-          "B": "It works only with new technology.",
-          "C": "It has been tried in most cities.",
+          "A": "It works only with new technology.",
+          "B": "It has been tried in most cities.",
+          "C": "It usually involves demolishing buildings.",
           "D": "It lowers temperatures more than any other method."
          },
-         "answer": "A",
+         "answer": "C",
          "exp": "Paragraph E: it usually means demolishing buildings, which few cities can afford."
         }
        ]
@@ -291,7 +291,7 @@
          "alt": [
           "20 years"
          ],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “A programme of tree planting may take twenty years to show its full effect, while a council's budget is decided every year.”"
         },
         {
          "n": 26,
@@ -396,35 +396,35 @@
          "text": "What is the writer's view of automatic translation in hospitals?",
          "opts": {
           "A": "It should be banned.",
-          "B": "It is acceptable for simple questions but risky if unchecked.",
-          "C": "It is accurate enough for all medical documents.",
+          "B": "It is accurate enough for all medical documents.",
+          "C": "It is acceptable for simple questions but risky if unchecked.",
           "D": "It should replace human interpreters."
          },
-         "answer": "B",
+         "answer": "C",
          "exp": "Paragraph B: adequate for simple questions, unreliable for long or technical ones, risky without checking."
         },
         {
          "n": 35,
          "text": "What does the writer predict about professional translators?",
          "opts": {
-          "A": "Literary translators will be replaced first.",
-          "B": "Routine work will mostly be done by machines, with humans correcting it.",
+          "A": "Routine work will mostly be done by machines, with humans correcting it.",
+          "B": "Literary translators will be replaced first.",
           "C": "Their pay will rise sharply.",
           "D": "Most will move into writing product manuals."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "A",
+         "exp": "Paragraph D: “What is more probable is that routine work, such as translating product manuals, will be done mostly by machines, and that human translators will be paid to correct and improve the output.”"
         },
         {
          "n": 36,
          "text": "What is the writer's attitude to students' use of translation tools?",
          "opts": {
-          "A": "strongly opposed",
-          "B": "enthusiastic",
-          "C": "cautious about drawing conclusions",
+          "A": "cautious about drawing conclusions",
+          "B": "strongly opposed",
+          "C": "enthusiastic",
           "D": "indifferent"
          },
-         "answer": "C",
+         "answer": "A",
          "exp": "Paragraph F: evidence is too limited; caution against both panic and celebration."
         }
        ]
@@ -579,7 +579,7 @@
          "n": 7,
          "text": "One study found fewer and smaller wild bees near crowded honeybee hives.",
          "answer": "TRUE",
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Where flowers are scarce, this may leave less for wild bees: one study found fewer and smaller wild bees near crowded apiaries.”"
         }
        ]
       },
@@ -593,7 +593,7 @@
          "text": "A solitary female provisions each chamber with _____.",
          "answer": "pollen",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “A solitary female builds her own nest, often a tunnel in bare ground or a hollow stem, lays eggs in small chambers and provisions each one with pollen.”"
         },
         {
          "n": 9,
@@ -607,28 +607,28 @@
          "text": "Gardeners who tidy away hollow _____ each autumn may remove nesting sites.",
          "answer": "stems",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Gardeners who tidy away hollow stems each autumn may be removing nesting sites without realising it.”"
         },
         {
          "n": 11,
          "text": "Some councils leave small patches of ground _____.",
          "answer": "uncut",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Some councils have responded by leaving small patches of ground uncut and installing bee hotels, which are blocks of wood drilled with holes of different sizes.”"
         },
         {
          "n": 12,
          "text": "Bee hotels are wooden blocks drilled with holes of different _____.",
          "answer": "sizes",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Some councils have responded by leaving small patches of ground uncut and installing bee hotels, which are blocks of wood drilled with holes of different sizes.”"
         },
         {
          "n": 13,
          "text": "The best help is varied planting that flowers from early spring until late _____.",
          "answer": "autumn",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Specialists therefore advise that a bee hotel is a modest aid rather than a solution, and that the best help is varied planting that flowers from early spring until late autumn.”"
         }
        ]
       }
@@ -729,11 +729,11 @@
          "text": "According to paragraph A, why did local time cause no problems in the past?",
          "opts": {
           "A": "Clocks were not accurate.",
-          "B": "People rarely travelled far.",
-          "C": "Towns agreed on one time.",
-          "D": "Noon was at the same moment everywhere."
+          "B": "Towns agreed on one time.",
+          "C": "Noon was at the same moment everywhere.",
+          "D": "People rarely travelled far."
          },
-         "answer": "B",
+         "answer": "D",
          "exp": "Paragraph A: journeys were slow and few people travelled far."
         },
         {
@@ -741,12 +741,12 @@
          "text": "What did many railway companies do first?",
          "opts": {
           "A": "Ask towns to change their clocks.",
-          "B": "Use the time of their head office.",
-          "C": "Remove clocks from stations.",
-          "D": "Hire scientists to set the time."
+          "B": "Remove clocks from stations.",
+          "C": "Hire scientists to set the time.",
+          "D": "Use the time of their head office."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "D",
+         "exp": "Paragraph C: “Many railways adopted the time of their head office and published timetables that used it, even though the clocks in the towns they served showed something else.”"
         },
         {
          "n": 22,
@@ -758,19 +758,19 @@
           "D": "They disliked the telegraph."
          },
          "answer": "B",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Merchants wanted to know exactly when a message had been sent, and astronomers wanted a shared system for recording the position of stars.”"
         },
         {
          "n": 23,
          "text": "What does the writer say about the adoption of time zones?",
          "opts": {
           "A": "Every country accepted the plan immediately.",
-          "B": "Some countries took decades, but most major trading nations adopted zones within a generation.",
-          "C": "Only scientists accepted the plan.",
+          "B": "Only scientists accepted the plan.",
+          "C": "Some countries took decades, but most major trading nations adopted zones within a generation.",
           "D": "It was abandoned in several countries."
          },
-         "answer": "B",
-         "exp": "Paragraph F."
+         "answer": "C",
+         "exp": "Paragraph F: “Not every country accepted the plan at once, and some took decades to adopt zones, but within a generation most major trading nations had done so.”"
         }
        ]
       },
@@ -784,14 +784,14 @@
          "text": "What did station masters keep on the wall?",
          "answer": "several clocks",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Passengers missed connections, and station masters kept several clocks on the wall.”"
         },
         {
          "n": 25,
          "text": "What could carry signals instantly across great distances?",
          "answer": "telegraph wires",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Telegraph wires could now carry signals instantly across great distances, and observatories began to broadcast accurate time signals.”"
         },
         {
          "n": 26,
@@ -800,7 +800,7 @@
          "alt": [
           "own time"
          ],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “In several countries, opponents said the change was an unnatural imposition from distant officials, and some towns kept their own time long after the law had changed.”"
         }
        ]
       }
@@ -898,24 +898,24 @@
          "text": "What does the writer say about interruptions?",
          "opts": {
           "A": "They help workers return to tasks faster.",
-          "B": "Workers may need several minutes to recover from them.",
-          "C": "They are rare in open rooms.",
-          "D": "They affect only senior staff."
+          "B": "They are rare in open rooms.",
+          "C": "They affect only senior staff.",
+          "D": "Workers may need several minutes to recover from them."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "D",
+         "exp": "Paragraph C: “After an interruption, workers may need several minutes to return to a demanding task, and in a busy open room these breaks happen many times a day.”"
         },
         {
          "n": 35,
          "text": "What do defenders of open plans argue?",
          "opts": {
-          "A": "Walls should be rebuilt.",
-          "B": "The problem is careless use of the design, not the design itself.",
+          "A": "The problem is careless use of the design, not the design itself.",
+          "B": "Walls should be rebuilt.",
           "C": "Noise helps creativity.",
           "D": "Quiet zones are too costly."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "A",
+         "exp": "Paragraph D: “Defenders of open plans reply that the design is not the problem; its careless use is.”"
         },
         {
          "n": 36,
@@ -927,7 +927,7 @@
           "D": "Permanent desks for everyone."
          },
          "answer": "C",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Whatever the design, the evidence suggests that the ability to choose between quiet and sociable space matters more than the number of walls.”"
         }
        ]
       },
@@ -947,13 +947,13 @@
          "n": 38,
          "answer": "belongings",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Workers must be willing to clear their belongings each evening, and managers must resist the temptation to fill the quiet rooms with extra desks.”"
         },
         {
          "n": 39,
          "answer": "desks",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Workers must be willing to clear their belongings each evening, and managers must resist the temptation to fill the quiet rooms with extra desks.”"
         },
         {
          "n": 40,
@@ -1065,7 +1065,7 @@
          "n": 3,
          "text": "Waves lose energy because of friction with marsh plants.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “A marsh acts like a natural cushion: as waves cross the plants, their energy is reduced by friction with the stems, so that a wave reaching the far side is much smaller than the one that arrived.”"
         },
         {
          "n": 4,
@@ -1077,19 +1077,19 @@
          "n": 5,
          "text": "Sediment settling among marsh plants can raise the level of the marsh.",
          "answer": "TRUE",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Sediment carried in by the tide settles among the plants and slowly raises the surface, which allows a healthy marsh to keep pace with rising sea levels, at least up to a point.”"
         },
         {
          "n": 6,
-         "text": "Restoring marsh generally costs less per kilometre than building a conventional sea wall.",
-         "answer": "TRUE",
-         "exp": "Paragraph D."
-        },
-        {
-         "n": 7,
          "text": "Restored marshes attract tourists from other countries.",
          "answer": "NOT GIVEN",
          "exp": "Only local walking and grazing are mentioned."
+        },
+        {
+         "n": 7,
+         "text": "Restoring marsh generally costs less per kilometre than building a conventional sea wall.",
+         "answer": "TRUE",
+         "exp": "Paragraph D: “Building a conventional sea wall may cost many times more per kilometre than restoring marsh, and the marsh needs little maintenance once the plants are established.”"
         }
        ]
       },
@@ -1103,14 +1103,14 @@
          "text": "Salt marshes are flooded at _____.",
          "answer": "high tide",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “These areas of grass and mud, flooded at high tide, were long regarded as wasteland.”"
         },
         {
          "n": 9,
          "text": "Waves lose energy through _____ with the stems.",
          "answer": "friction",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “A marsh acts like a natural cushion: as waves cross the plants, their energy is reduced by friction with the stems, so that a wave reaching the far side is much smaller than the one that arrived.”"
         },
         {
          "n": 10,
@@ -1119,28 +1119,28 @@
          "alt": [
           "sea level"
          ],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Sediment carried in by the tide settles among the plants and slowly raises the surface, which allows a healthy marsh to keep pace with rising sea levels, at least up to a point.”"
         },
         {
          "n": 11,
          "text": "Once plants are established, a marsh needs little _____.",
          "answer": "maintenance",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Building a conventional sea wall may cost many times more per kilometre than restoring marsh, and the marsh needs little maintenance once the plants are established.”"
         },
         {
          "n": 12,
          "text": "In the most violent storm surges, water may _____ a marsh.",
          "answer": "overtop",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “They also work best against everyday waves and moderate storms; during the most violent storm surges, the water may overtop them.”"
         },
         {
          "n": 13,
          "text": "Engineers often recommend a marsh in front of a smaller, cheaper _____.",
          "answer": "wall",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “For this reason, many coastal engineers recommend a combination, with a marsh in front of a smaller, cheaper wall.”"
         }
        ]
       }
@@ -1200,7 +1200,7 @@
          "n": 16,
          "text": "a description of how fuel shortages affected demand for cycle routes",
          "answer": "C",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “In certain flat, densely populated countries, cycling remained a normal way to travel, and during fuel shortages in the 1970s the demand for safe routes increased sharply.”"
         },
         {
          "n": 17,
@@ -1231,13 +1231,13 @@
          "n": 20,
          "text": "Why did cycling clubs campaign for paths in the 1890s?",
          "opts": {
-          "A": "The roads were rutted and muddy.",
-          "B": "Cars were too fast.",
-          "C": "Bicycles had been banned.",
-          "D": "They wanted more parks."
+          "A": "Cars were too fast.",
+          "B": "Bicycles had been banned.",
+          "C": "They wanted more parks.",
+          "D": "The roads were rutted and muddy."
          },
-         "answer": "A",
-         "exp": "Paragraph A."
+         "answer": "D",
+         "exp": "Paragraph A: “In the 1890s, when bicycles were new and fashionable, cycling clubs in several countries campaigned for smooth paths, since the roads of the time were rutted and muddy.”"
         },
         {
          "n": 21,
@@ -1249,19 +1249,19 @@
           "D": "Painted lanes were removed."
          },
          "answer": "B",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “In certain flat, densely populated countries, cycling remained a normal way to travel, and during fuel shortages in the 1970s the demand for safe routes increased sharply.”"
         },
         {
          "n": 22,
          "text": "What problem did cyclists find with painted lanes?",
          "opts": {
-          "A": "They were too narrow to see.",
-          "B": "Drivers often parked across them or drove through them.",
+          "A": "Drivers often parked across them or drove through them.",
+          "B": "They were too narrow to see.",
           "C": "They were too expensive to repaint.",
           "D": "They ended at parks."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "A",
+         "exp": "Paragraph D: “Cyclists complained that these offered little protection, since drivers regularly parked across them or drove through them.”"
         },
         {
          "n": 23,
@@ -1273,7 +1273,7 @@
           "D": "Routes should avoid schools."
          },
          "answer": "B",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Research suggests that connection matters more than length.”"
         }
        ]
       },
@@ -1287,14 +1287,14 @@
          "text": "What were early twentieth-century bicycle paths treated as?",
          "answer": "recreational facilities",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Bicycle paths that did exist were treated as recreational facilities in parks rather than as part of the transport system.”"
         },
         {
          "n": 25,
          "text": "Besides kerbs and hedges, what protected some separated paths from motor traffic?",
          "answer": "parked cars",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Some cities responded by creating networks of separated paths, protected from motor traffic by kerbs, hedges or parked cars.”"
         },
         {
          "n": 26,
@@ -1303,7 +1303,7 @@
          "alt": [
           "trade"
          ],
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Some shopkeepers worry that removing parking to make room for lanes will reduce their trade, although several studies suggest that cyclists and pedestrians often spend as much in total as drivers.”"
         }
        ]
       }
@@ -1387,7 +1387,7 @@
          "n": 33,
          "text": "Children should still learn some basic facts by heart.",
          "answer": "YES",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Children, in particular, should still learn basic facts by heart, since a mind with a rich store of knowledge finds new information easier to understand.”"
         }
        ]
       },
@@ -1406,31 +1406,31 @@
           "D": "Facts are remembered best by children."
          },
          "answer": "B",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “In experiments, people who expect to have access to a fact later tend to recall it less well than people who expect it to be deleted.”"
         },
         {
          "n": 35,
          "text": "What explanation is given for the museum findings?",
          "opts": {
           "A": "Visitors were tired.",
-          "B": "Taking a picture gives the impression that the remembering has been done.",
-          "C": "The exhibits were too small to see.",
+          "B": "The exhibits were too small to see.",
+          "C": "Taking a picture gives the impression that the remembering has been done.",
           "D": "Visitors disliked museums."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "C",
+         "exp": "Paragraph C: “The explanation offered is that taking a picture leaves the brain with the impression that the job of remembering has been done.”"
         },
         {
          "n": 36,
          "text": "What does the writer recommend?",
          "opts": {
-          "A": "Keeping deliberate memory training for what truly matters.",
-          "B": "Giving up memory training altogether.",
-          "C": "Removing phones from every school.",
+          "A": "Giving up memory training altogether.",
+          "B": "Removing phones from every school.",
+          "C": "Keeping deliberate memory training for what truly matters.",
           "D": "Avoiding the use of notes."
          },
-         "answer": "A",
-         "exp": "Paragraph F."
+         "answer": "C",
+         "exp": "Paragraph F: “A more sensible course, in my opinion, is to keep deliberate memory training for what truly matters, such as the knowledge needed for one's profession, while accepting that everyday details can safely be stored elsewhere.”"
         }
        ]
       },
@@ -1444,7 +1444,7 @@
          "n": 37,
          "answer": "remember",
          "alt": [],
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Writing did not end the human capacity to remember; it changed what we chose to remember.”"
         },
         {
          "n": 38,
@@ -1452,19 +1452,19 @@
          "alt": [
           "mental effort"
          ],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Some studies suggest that offloading routine facts to a device leaves more mental effort available for complex problems.”"
         },
         {
          "n": 39,
          "answer": "thin",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “The question is whether people actually use the saved effort in this way, and the evidence is thin.”"
         },
         {
          "n": 40,
          "answer": "alert",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Even a silent phone on a desk may distract its owner, because part of the mind remains alert for possible messages.”"
         }
        ]
       }
@@ -1569,13 +1569,13 @@
          "n": 2,
          "text": "Adults are able to understand grammar rules explicitly.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Adults can understand grammar rules explicitly, and they have larger vocabularies in their first language to build on.”"
         },
         {
          "n": 3,
          "text": "In some classroom studies, adult beginners did better than young children in the first months.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “In classroom studies, adult beginners have often outperformed young children over the first few months, because they can use reasoning and strategies that children have not yet developed.”"
         },
         {
          "n": 4,
@@ -1585,21 +1585,21 @@
         },
         {
          "n": 5,
-         "text": "Successful adult learners often change the language of their phone.",
-         "answer": "TRUE",
-         "exp": "Paragraph C."
-        },
-        {
-         "n": 6,
-         "text": "Learners who start with great enthusiasm are more likely to continue than those who set small goals.",
-         "answer": "FALSE",
-         "exp": "Paragraph D says the opposite."
-        },
-        {
-         "n": 7,
          "text": "Adults who study online improve faster than adults who attend classes.",
          "answer": "NOT GIVEN",
          "exp": "No comparison between online and classroom study is made."
+        },
+        {
+         "n": 6,
+         "text": "Successful adult learners often change the language of their phone.",
+         "answer": "TRUE",
+         "exp": "Paragraph C: “Surveys of successful adult learners show that they tend to create their own immersion, by changing the language of their phone, watching programmes without subtitles, or finding conversation partners online.”"
+        },
+        {
+         "n": 7,
+         "text": "Learners who start with great enthusiasm are more likely to continue than those who set small goals.",
+         "answer": "FALSE",
+         "exp": "Paragraph D says the opposite."
         }
        ]
       },
@@ -1613,42 +1613,42 @@
          "text": "Adults have larger _____ in their first language to build on.",
          "answer": "vocabularies",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Adults can understand grammar rules explicitly, and they have larger vocabularies in their first language to build on.”"
         },
         {
          "n": 9,
          "text": "Children's advantage appears mainly after years of _____.",
          "answer": "immersion",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Children's advantage appears mainly after years of immersion rather than in the early stages.”"
         },
         {
          "n": 10,
          "text": "The greatest obstacle for adults is usually _____ rather than ability.",
          "answer": "time",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “The greatest obstacle for adults is usually time rather than ability.”"
         },
         {
          "n": 11,
          "text": "Many teachers advise adults to measure progress by what they can _____.",
          "answer": "do",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Many teachers advise adults to measure progress by what they can do rather than by the number of words learned.”"
         },
         {
          "n": 12,
          "text": "Adults dislike appearing _____ and may stay silent in class.",
          "answer": "foolish",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Adults, more than children, dislike appearing foolish, and may stay silent in class rather than risk an error.”"
         },
         {
          "n": 13,
          "text": "Speakers of more than one language may be better at switching _____ between tasks.",
          "answer": "attention",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some research suggests that people who speak more than one language are better at switching attention between tasks, and may show signs of age-related memory decline later than others, although scientists disagree about how large these effects are.”"
         }
        ]
       }
@@ -1748,49 +1748,49 @@
          "n": 20,
          "text": "According to paragraph A, why are companies interested in the seabed?",
          "opts": {
-          "A": "Demand is rising for metals used in batteries and turbines.",
-          "B": "The nodules contain rare gemstones.",
+          "A": "The nodules contain rare gemstones.",
+          "B": "Demand is rising for metals used in batteries and turbines.",
           "C": "Land mines have all closed.",
           "D": "Governments are paying them to explore."
          },
-         "answer": "A",
-         "exp": "Paragraph A."
+         "answer": "B",
+         "exp": "Paragraph A: “These nodules contain nickel, cobalt, copper and manganese, metals that are used in batteries, electric vehicles and wind turbines. As demand for such metals rises, companies have begun to ask whether the seabed could become a new source.”"
         },
         {
          "n": 21,
          "text": "What do some advocates say about the nodules?",
          "opts": {
           "A": "They are hard to find.",
-          "B": "They lie loose on the seabed.",
-          "C": "They are buried in solid rock.",
+          "B": "They are buried in solid rock.",
+          "C": "They lie loose on the seabed.",
           "D": "They grow back quickly."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "C",
+         "exp": "Paragraph B: “Some advocates also argue that the nodules are easy to collect, as they lie loose on the seabed and do not require the removal of vast amounts of rock.”"
         },
         {
          "n": 22,
          "text": "What worries scientists about removing the nodules?",
          "opts": {
-          "A": "It would pollute rivers.",
-          "B": "It could destroy habitats that took millions of years to form.",
+          "A": "It could destroy habitats that took millions of years to form.",
+          "B": "It would pollute rivers.",
           "C": "The nodules are poisonous.",
           "D": "It would change ocean currents."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "A",
+         "exp": "Paragraph C: “Many animals live directly on the nodules, and removing them could eliminate habitats that took millions of years to form.”"
         },
         {
          "n": 23,
          "text": "What criticism is made of the international body?",
          "opts": {
           "A": "It has no legal powers.",
-          "B": "It both licenses mining and is meant to supervise it.",
-          "C": "It protects only coastal areas.",
-          "D": "It is controlled by one country."
+          "B": "It protects only coastal areas.",
+          "C": "It is controlled by one country.",
+          "D": "It both licenses mining and is meant to supervise it."
          },
-         "answer": "B",
-         "exp": "Paragraph E."
+         "answer": "D",
+         "exp": "Paragraph E: “Critics say the body has a conflict of interest, since it both licenses mining and is meant to supervise it.”"
         }
        ]
       },
@@ -1804,7 +1804,7 @@
          "text": "The nodules are about the size of what?",
          "answer": "potatoes",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “On the floor of some oceans, at depths of several kilometres, lie scattered lumps of metal-rich rock about the size of potatoes.”"
         },
         {
          "n": 25,
@@ -1813,7 +1813,7 @@
          "alt": [
           "sediment"
          ],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Collecting machines stir up fine sediment, which may spread through the water far from the mining site, settling on creatures that filter food from the water.”"
         },
         {
          "n": 26,
@@ -1822,7 +1822,7 @@
          "alt": [
           "new battery designs"
          ],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Others look at the issue differently, suggesting that better recycling and battery designs that use fewer rare metals could reduce the need to mine at all.”"
         }
        ]
       }
@@ -1870,7 +1870,7 @@
          "n": 27,
          "text": "Some towns have offered free travel only to particular groups of people.",
          "answer": "YES",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Several cities and even a few countries have tried the idea, and a longer list of towns has experimented with free travel for particular groups such as students and older people.”"
         },
         {
          "n": 28,
@@ -1880,7 +1880,7 @@
         },
         {
          "n": 29,
-         "text": "It is uncomfortable for fairness that taxpayers who rarely use buses would pay.",
+         "text": "Making taxpayers who rarely use buses pay for free transport raises an uncomfortable question of fairness.",
          "answer": "YES",
          "exp": "Paragraph C: the writer finds this uncomfortable."
         },
@@ -1888,7 +1888,7 @@
          "n": 30,
          "text": "Free transport could harm the people it is meant to help if it lacks stable funding.",
          "answer": "YES",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Without those conditions, I suspect the policy would damage the very people it is meant to help.”"
         },
         {
          "n": 31,
@@ -1906,7 +1906,7 @@
          "n": 33,
          "text": "Cities should try free transport on a limited scale before spending large sums.",
          "answer": "YES",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “My own view is that cities should test the idea on a limited scale before committing large sums, and that any trial should be judged by whether people actually leave their cars at home.”"
         }
        ]
       },
@@ -1920,36 +1920,36 @@
          "text": "What does the writer say about the extra passengers on free services?",
          "opts": {
           "A": "Most were former drivers.",
-          "B": "Many had previously walked or cycled.",
-          "C": "They were mainly tourists.",
+          "B": "They were mainly tourists.",
+          "C": "Many had previously walked or cycled.",
           "D": "They soon stopped using the service."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "C",
+         "exp": "Paragraph B: “In several cases, many of them were people who had previously walked or cycled, which means the benefit for the environment was smaller than hoped.”"
         },
         {
          "n": 35,
          "text": "What makes the examples of free travel more convincing?",
          "opts": {
-          "A": "The extra money came from a clear, stable source.",
-          "B": "Drivers were paid less.",
+          "A": "Drivers were paid less.",
+          "B": "The extra money came from a clear, stable source.",
           "C": "There were fewer routes.",
           "D": "Journeys were shorter."
          },
-         "answer": "A",
-         "exp": "Paragraph D."
+         "answer": "B",
+         "exp": "Paragraph D: “The most convincing examples of free travel come from cities where the extra money came from a clear, stable source, such as a local tax, and where the service had room to expand.”"
         },
         {
          "n": 36,
          "text": "What is the writer's overall attitude to free public transport?",
          "opts": {
-          "A": "Completely opposed",
-          "B": "Cautiously supportive of limited trials",
+          "A": "Cautiously supportive of limited trials",
+          "B": "Completely opposed",
           "C": "Convinced it should be introduced everywhere",
           "D": "Uninterested"
          },
-         "answer": "B",
-         "exp": "Paragraph G."
+         "answer": "A",
+         "exp": "Paragraph G: “My own view is that cities should test the idea on a limited scale before committing large sums, and that any trial should be judged by whether people actually leave their cars at home.”"
         }
        ]
       },
@@ -1963,25 +1963,25 @@
          "n": 37,
          "answer": "young",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Reduced fares for young people, free travel for the unemployed during job searches, and cheap monthly passes for regular commuters all concentrate the benefit where the need is greatest.”"
         },
         {
          "n": 38,
          "answer": "searches",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Reduced fares for young people, free travel for the unemployed during job searches, and cheap monthly passes for regular commuters all concentrate the benefit where the need is greatest.”"
         },
         {
          "n": 39,
          "answer": "commuters",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Reduced fares for young people, free travel for the unemployed during job searches, and cheap monthly passes for regular commuters all concentrate the benefit where the need is greatest.”"
         },
         {
          "n": 40,
          "answer": "walkers",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Such measures cost less than a universal scheme, and they avoid the problem of replacing walkers and cyclists with bus passengers.”"
         }
        ]
       }
@@ -2077,7 +2077,7 @@
          "n": 1,
          "text": "Lighthouse keepers had to light the lamp every evening.",
          "answer": "TRUE",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Lighthouse keepers climbed spiral stairs each evening to light the lamp, and each morning to put it out.”"
         },
         {
          "n": 2,
@@ -2089,7 +2089,7 @@
          "n": 3,
          "text": "A lens could make a modest flame visible many kilometres out to sea.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “A lens could make a modest flame visible many kilometres out to sea, and lighthouses were given a characteristic pattern of flashes so that sailors could tell one from another.”"
         },
         {
          "n": 4,
@@ -2105,15 +2105,15 @@
         },
         {
          "n": 6,
-         "text": "By the end of the twentieth century, most countries had automated their lighthouses.",
-         "answer": "TRUE",
-         "exp": "Paragraph D."
-        },
-        {
-         "n": 7,
          "text": "Keepers were paid more than other government workers.",
          "answer": "NOT GIVEN",
          "exp": "Pay is mentioned only as a saving when keepers were removed."
+        },
+        {
+         "n": 7,
+         "text": "By the end of the twentieth century, most countries had automated their lighthouses.",
+         "answer": "TRUE",
+         "exp": "Paragraph D: “By the end of the twentieth century, most countries had automated their lighthouses, and the last keepers left their posts.”"
         }
        ]
       },
@@ -2127,42 +2127,42 @@
          "text": "A lamp that failed on a _____ night could mean a wrecked ship.",
          "answer": "stormy",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Their work was simple in principle but unforgiving in practice, since a lamp that failed on a stormy night could mean a wrecked ship.”"
         },
         {
          "n": 9,
          "text": "Later lamps burned oil behind _____.",
          "answer": "glass",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Early lights burned wood or coal on open platforms, and later oil lamps behind glass.”"
         },
         {
          "n": 10,
          "text": "Towers on isolated rocks could be cut off for weeks by bad _____.",
          "answer": "weather",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Towers built on isolated rocks could be cut off for weeks by bad weather, and supply boats sometimes could not land.”"
         },
         {
          "n": 11,
          "text": "Keepers were expected to keep detailed _____.",
          "answer": "logs",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Keepers were expected to keep detailed logs, polish the brass and glass, and repair damage with whatever they had.”"
         },
         {
          "n": 12,
          "text": "Governments welcomed the saving in _____.",
          "answer": "wages",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Some lamented the loss of the old watchfulness, while governments welcomed the saving in wages.”"
         },
         {
          "n": 13,
          "text": "Some old lighthouses are cared for by _____ groups.",
          "answer": "volunteer",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some have become museums, hotels or holiday cottages, while others are cared for by volunteer groups who raise money to repaint them.”"
         }
        ]
       }
@@ -2210,7 +2210,7 @@
          "n": 14,
          "text": "a description of computers monitoring and adjusting conditions inside the building",
          "answer": "B",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Computers monitor temperature, humidity and nutrients, and adjust them constantly.”"
         },
         {
          "n": 15,
@@ -2222,7 +2222,7 @@
          "n": 16,
          "text": "a comparison between water use indoors and in open fields",
          "answer": "C",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “A vertical farm recycles its water, and operators claim that it uses only a small fraction of the amount needed in an open field.”"
         },
         {
          "n": 17,
@@ -2240,7 +2240,7 @@
          "n": 19,
          "text": "a statement that investors are now more careful than before",
          "answer": "G",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Several companies are working on both fronts, and investors, though more cautious than a few years ago, remain interested in those that can show profits rather than promises.”"
         }
        ]
       },
@@ -2259,42 +2259,42 @@
           "D": "Compost"
          },
          "answer": "B",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Their roots are bathed in a nutrient-rich solution, and LED lamps provide light of the exact colours that the plants use.”"
         },
         {
          "n": 21,
          "text": "What does the writer say about pesticides?",
          "opts": {
           "A": "They are used heavily.",
-          "B": "They are largely unnecessary because the buildings are sealed.",
-          "C": "They are banned by law.",
+          "B": "They are banned by law.",
+          "C": "They are largely unnecessary because the buildings are sealed.",
           "D": "They cost more than lamps."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "C",
+         "exp": "Paragraph C: “Pesticides are also largely unnecessary, since the buildings are sealed and insects are kept out.”"
         },
         {
          "n": 22,
          "text": "According to paragraph D, when might an indoor lettuce have higher emissions than an outdoor one?",
          "opts": {
           "A": "When it is grown in soil.",
-          "B": "When the electricity does not come from renewable sources.",
-          "C": "When it is grown in winter.",
+          "B": "When it is grown in winter.",
+          "C": "When the electricity does not come from renewable sources.",
           "D": "When it is sold locally."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "C",
+         "exp": "Paragraph D: “Lamps and climate-control systems consume large amounts of electricity, and unless that electricity comes from renewable sources, the carbon emissions of a lettuce grown indoors may exceed those of one grown outdoors and trucked a long distance.”"
         },
         {
          "n": 23,
          "text": "What is the writer's view of vertical farms?",
          "opts": {
-          "A": "They will replace conventional farms.",
-          "B": "They can play a supporting role but cannot feed a city alone.",
+          "A": "They can play a supporting role but cannot feed a city alone.",
+          "B": "They will replace conventional farms.",
           "C": "They are a failed idea.",
           "D": "They should grow only rice."
          },
-         "answer": "B",
+         "answer": "A",
          "exp": "Paragraphs E and F."
         }
        ]
@@ -2311,14 +2311,14 @@
          "alt": [
           "LED"
          ],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Their roots are bathed in a nutrient-rich solution, and LED lamps provide light of the exact colours that the plants use.”"
         },
         {
          "n": 25,
          "text": "What resource do operators say vertical farms use only a small fraction of compared with open fields?",
          "answer": "water",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “A vertical farm recycles its water, and operators claim that it uses only a small fraction of the amount needed in an open field.”"
         },
         {
          "n": 26,
@@ -2327,7 +2327,7 @@
          "alt": [
           "high value crops"
          ],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “For this reason, most urban farms grow only high-value crops such as salad leaves and herbs, which are light, perishable and quick to grow.”"
         }
        ]
       }
@@ -2375,7 +2375,7 @@
          "n": 27,
          "text": "Chronotypes are partly inherited.",
          "answer": "YES",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Scientists call these preferences chronotypes, and they appear to be partly inherited.”"
         },
         {
          "n": 28,
@@ -2387,7 +2387,7 @@
          "n": 29,
          "text": "Teenagers who sleep late are simply lazy.",
          "answer": "NO",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “These changes are linked to hormones as well as to habits, which means that a teenager who sleeps late is not simply being lazy.”"
         },
         {
          "n": 30,
@@ -2411,7 +2411,7 @@
          "n": 33,
          "text": "More rigorous evidence is needed on flexible working hours.",
          "answer": "YES",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some companies that have experimented with flexible hours report higher satisfaction, but I would like to see more rigorous evidence before declaring the case closed.”"
         }
        ]
       },
@@ -2425,24 +2425,24 @@
          "text": "What happens to chronotype during adolescence?",
          "opts": {
           "A": "It moves earlier.",
-          "B": "It moves later.",
-          "C": "It stays the same.",
+          "B": "It stays the same.",
+          "C": "It moves later.",
           "D": "It disappears."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "C",
+         "exp": "Paragraph B: “Young children tend to wake early; during adolescence, the body clock moves later, so that many teenagers feel naturally sleepy only late at night; and from early adulthood, the clock gradually moves back towards earlier hours.”"
         },
         {
          "n": 35,
          "text": "What is meant by social jet lag?",
          "opts": {
           "A": "Tiredness caused by long flights.",
-          "B": "A mismatch between the body clock and fixed working hours.",
-          "C": "A medical condition affecting travellers.",
-          "D": "Difficulty sleeping in teenagers."
+          "B": "A medical condition affecting travellers.",
+          "C": "Difficulty sleeping in teenagers.",
+          "D": "A mismatch between the body clock and fixed working hours."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "D",
+         "exp": "Paragraph D: “Many workers whose body clocks run late must rise early for jobs that begin at fixed times, a pattern sometimes called social jet lag, because their bodies feel as though they have flown across time zones each Monday.”"
         },
         {
          "n": 36,
@@ -2454,7 +2454,7 @@
           "D": "Teenagers need more homework."
          },
          "answer": "B",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Institutions that recognise human differences are likely to get better results from the people in them, and individuals who understand their own rhythms can make better choices about when to study, work and rest.”"
         }
        ]
       },
@@ -2468,25 +2468,25 @@
          "n": 37,
          "answer": "morning",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Bright light in the morning helps shift the clock earlier, while bright light in the evening pushes it later.”"
         },
         {
          "n": 38,
          "answer": "evening",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Bright light in the morning helps shift the clock earlier, while bright light in the evening pushes it later.”"
         },
         {
          "n": 39,
          "answer": "small",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “However, the effect of a phone screen is small compared with that of bright indoor lighting, so I doubt that giving up screens alone will solve the problem.”"
         },
         {
          "n": 40,
          "answer": "screens",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “However, the effect of a phone screen is small compared with that of bright indoor lighting, so I doubt that giving up screens alone will solve the problem.”"
         }
        ]
       }
@@ -2573,7 +2573,7 @@
          "n": 1,
          "text": "Humans can detect five basic tastes.",
          "answer": "TRUE",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Humans have taste receptors on the tongue that detect five basic tastes: sweet, sour, salty, bitter and savoury.”"
         },
         {
          "n": 2,
@@ -2585,7 +2585,7 @@
          "n": 3,
          "text": "Supertasters are especially sensitive to certain bitter compounds.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Some people carry genes that make them especially sensitive to certain bitter compounds, found in vegetables such as sprouts and cabbage.”"
         },
         {
          "n": 4,
@@ -2597,7 +2597,7 @@
          "n": 5,
          "text": "Babies can detect flavours from foods their mothers eat.",
          "answer": "TRUE",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Babies can detect flavours from foods eaten by their mothers during pregnancy and breastfeeding, and some studies suggest that infants later show a liking for those flavours.”"
         },
         {
          "n": 6,
@@ -2623,42 +2623,42 @@
          "text": "Variation in the _____ that build taste receptors means people experience food differently.",
          "answer": "genes",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Variation in the genes that build these receptors means that two people eating the same food can have noticeably different experiences.”"
         },
         {
          "n": 9,
          "text": "Supertasters may reject vegetables such as sprouts from _____.",
          "answer": "childhood",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “These individuals, sometimes called supertasters, may reject such vegetables from childhood, and later in life they may find strong coffee or beer unpleasant.”"
         },
         {
          "n": 10,
          "text": "Repeated _____ may lead a child to accept a new vegetable.",
          "answer": "exposure",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Repeated exposure also matters: a child who rejects a new vegetable on first tasting may accept it after several attempts.”"
         },
         {
          "n": 11,
          "text": "The burning sensation of chilli is really a _____ signal.",
          "answer": "pain",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Spicy chilli peppers, for instance, cause a burning sensation that is really a pain signal, yet in many cuisines people deliberately seek it out.”"
         },
         {
          "n": 12,
          "text": "A food eaten shortly before an illness may be avoided for _____.",
          "answer": "years",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “A food associated with a happy event, such as a holiday or a family meal, tends to be remembered fondly, while a food eaten shortly before an illness may be avoided for years, even when the illness had nothing to do with it.”"
         },
         {
          "n": 13,
          "text": "Food companies test products on large _____ of tasters.",
          "answer": "panels",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “They test products on large panels of tasters, adjust sweetness and saltiness to a level that most people find appealing, and sometimes introduce a flavour in small amounts to build familiarity before a full launch.”"
         }
        ]
       }
@@ -2759,48 +2759,48 @@
          "text": "What do supporters of rewilding say about earlier conservation methods?",
          "opts": {
           "A": "They have been very cheap.",
-          "B": "Attempts to keep nature in a fixed condition have failed.",
-          "C": "They revived every damaged landscape.",
+          "B": "They revived every damaged landscape.",
+          "C": "Attempts to keep nature in a fixed condition have failed.",
           "D": "They should be continued unchanged."
          },
-         "answer": "B",
-         "exp": "Paragraph A."
+         "answer": "C",
+         "exp": "Paragraph A: “Its supporters argue that decades of attempts to preserve nature in a fixed condition have failed, and that a more hands-off approach could revive damaged landscapes at lower cost.”"
         },
         {
          "n": 21,
          "text": "What happened to the deer after wolves were reintroduced?",
          "opts": {
-          "A": "Their numbers fell and they changed their behaviour.",
-          "B": "They left the park altogether.",
+          "A": "They left the park altogether.",
+          "B": "Their numbers fell and they changed their behaviour.",
           "C": "They grew larger.",
           "D": "They were hunted by farmers."
          },
-         "answer": "A",
-         "exp": "Paragraph B."
+         "answer": "B",
+         "exp": "Paragraph B: “When wolves were reintroduced to one large national park, the number of deer fell and the survivors changed their behaviour, avoiding open valleys where they were easy to catch.”"
         },
         {
          "n": 22,
          "text": "What complaint do many farmers make?",
          "opts": {
           "A": "Compensation payments are too generous.",
-          "B": "They were not consulted.",
-          "C": "Wolves eat their crops.",
-          "D": "Tourism has increased."
+          "B": "Wolves eat their crops.",
+          "C": "Tourism has increased.",
+          "D": "They were not consulted."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "D",
+         "exp": "Paragraph C: “Farmers in areas near proposed reintroductions often fear for their livestock, and many say they were not consulted.”"
         },
         {
          "n": 23,
          "text": "What do supporters say about the costs of rewilding?",
          "opts": {
-          "A": "Benefits such as flood protection and tourism are rarely counted.",
-          "B": "It costs more than farming.",
-          "C": "Fencing is never needed.",
-          "D": "Monitoring is optional."
+          "A": "It costs more than farming.",
+          "B": "Fencing is never needed.",
+          "C": "Monitoring is optional.",
+          "D": "Benefits such as flood protection and tourism are rarely counted."
          },
-         "answer": "A",
-         "exp": "Paragraph E."
+         "answer": "D",
+         "exp": "Paragraph E: “Supporters reply that the benefits, from flood protection to tourism, are rarely counted and may outweigh the costs.”"
         }
        ]
       },
@@ -2817,7 +2817,7 @@
           "willows, aspens",
           "willows aspens"
          ],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Some researchers reported that willows and aspens grew back along the rivers, followed by birds and beavers, although others have since argued that the recovery was driven by several factors, not wolves alone.”"
         },
         {
          "n": 25,
@@ -2827,14 +2827,14 @@
           "fragmented areas",
           "small fragmented areas"
          ],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Others note that releasing animals into small, fragmented areas may produce results very different from those seen in large parks.”"
         },
         {
          "n": 26,
          "text": "What could be left in forests as a small rewilding step?",
          "answer": "dead wood",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Smaller steps, such as allowing rivers to flood naturally, leaving dead wood in forests or reducing grazing on hillsides, can be introduced gradually and without large predators, offering a compromise acceptable to farmers and conservationists alike.”"
         }
        ]
       }
@@ -2888,7 +2888,7 @@
          "n": 28,
          "text": "For goods meant to be identical, hand work is unlikely to be preferred.",
          "answer": "YES",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “For goods that are meant to be identical, it is hard to see why anyone would prefer hand work.”"
         },
         {
          "n": 29,
@@ -2900,7 +2900,7 @@
          "n": 30,
          "text": "Many customers will pay for an object made by a particular person.",
          "answer": "YES",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Many customers value the knowledge that an object was made by a particular person, and are willing to pay for it.”"
         },
         {
          "n": 31,
@@ -2912,7 +2912,7 @@
          "n": 32,
          "text": "More firms should combine hand work with technology in apprenticeships.",
          "answer": "YES",
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Some firms have responded by designing apprenticeships that deliberately include hand work alongside technology, a step I would like to see more widely copied.”"
         },
         {
          "n": 33,
@@ -2931,37 +2931,37 @@
          "n": 34,
          "text": "What advantage of machines does the writer mention?",
          "opts": {
-          "A": "They tire quickly.",
-          "B": "They can cut parts with great precision.",
+          "A": "They can cut parts with great precision.",
+          "B": "They tire quickly.",
           "C": "They cannot repeat tasks.",
           "D": "They are cheaper than hand tools."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "A",
+         "exp": "Paragraph B: “A computer-controlled saw can cut furniture parts to a fraction of a millimetre, and an industrial oven can bake thousands of identical loaves every hour.”"
         },
         {
          "n": 35,
          "text": "Why are small, unique jobs expensive for robots?",
          "opts": {
           "A": "Robots cannot lift wood.",
-          "B": "Each new case requires measurement and software.",
-          "C": "Robots need constant repairs.",
+          "B": "Robots need constant repairs.",
+          "C": "Each new case requires measurement and software.",
           "D": "The materials cost more."
          },
-         "answer": "B",
-         "exp": "Paragraph C."
+         "answer": "C",
+         "exp": "Paragraph C: “Robots can be programmed to cope with some variation, but each new case requires measurement and software, which makes small, unique jobs expensive.”"
         },
         {
          "n": 36,
          "text": "What concern does the writer have about training?",
          "opts": {
-          "A": "Machines are too complicated to learn.",
-          "B": "Young people may lack the chance to build skills gradually.",
+          "A": "Young people may lack the chance to build skills gradually.",
+          "B": "Machines are too complicated to learn.",
           "C": "Apprenticeships are too long.",
           "D": "Masters refuse to teach."
          },
-         "answer": "B",
-         "exp": "Paragraph E."
+         "answer": "A",
+         "exp": "Paragraph E: “If machines perform the simple tasks that apprentices once used to learn their trade, young people may lack the chance to build skills gradually.”"
         }
        ]
       },
@@ -2975,25 +2975,25 @@
          "n": 37,
          "answer": "machines",
          "alt": [],
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “The most likely outcome is a smaller group of highly skilled workers, supported by machines, producing goods that customers value for their individuality.”"
         },
         {
          "n": 38,
          "answer": "individuality",
          "alt": [],
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “The most likely outcome is a smaller group of highly skilled workers, supported by machines, producing goods that customers value for their individuality.”"
         },
         {
          "n": 39,
          "answer": "power",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Whether technology improves the lives of craftspeople therefore depends partly on laws and bargaining power, and not only on the machines themselves.”"
         },
         {
          "n": 40,
          "answer": "profits",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Where craft businesses use machines to save time, owners may enjoy higher profits while workers' wages stay the same.”"
         }
        ]
       }
@@ -3060,7 +3060,7 @@
          "n": 1,
          "text": "Glass is made mainly from sand.",
          "answer": "TRUE",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Windows, bottles, screens and spectacles all depend on a substance made mainly from sand.”"
         },
         {
          "n": 2,
@@ -3072,7 +3072,7 @@
          "n": 3,
          "text": "The blowpipe made it possible to produce hollow vessels quickly.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “The invention of the blowpipe, around two thousand years ago, changed everything, as it allowed hollow vessels to be made quickly and cheaply.”"
         },
         {
          "n": 4,
@@ -3088,15 +3088,15 @@
         },
         {
          "n": 6,
-         "text": "Venetian glassmakers were allowed to travel freely.",
-         "answer": "FALSE",
-         "exp": "Paragraph D: their movement was restricted."
-        },
-        {
-         "n": 7,
          "text": "Venetian glass was more expensive than Chinese glass.",
          "answer": "NOT GIVEN",
          "exp": "Chinese glass is not mentioned."
+        },
+        {
+         "n": 7,
+         "text": "Venetian glassmakers were allowed to travel freely.",
+         "answer": "FALSE",
+         "exp": "Paragraph D: their movement was restricted."
         }
        ]
       },
@@ -3112,14 +3112,14 @@
          "alt": [
           "craft"
          ],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Yet the production of clear glass was once among the most difficult crafts in the world, and the secrets of the best workshops were guarded closely.”"
         },
         {
          "n": 9,
          "text": "Early makers wound hot glass around a core of clay and _____.",
          "answer": "sand",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Makers did not blow glass at first; instead, they wound hot glass around a core of clay and sand, which was later scraped out.”"
         },
         {
          "n": 10,
@@ -3128,28 +3128,28 @@
          "alt": [
           "celsius"
          ],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Making glass requires very high temperatures, since sand melts only above about 1,700 degrees Celsius.”"
         },
         {
          "n": 11,
          "text": "The Venetian authorities moved the workshops to an _____.",
          "answer": "island",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Fearing that competitors would copy their methods, the authorities moved the workshops to an island and restricted the movement of the workers.”"
         },
         {
          "n": 12,
          "text": "Flat glass was later floated on a bath of molten _____.",
          "answer": "metal",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Large sheets of flat glass were hard to produce until the nineteenth century, when new methods allowed glass to be rolled and later floated on a bath of molten metal.”"
         },
         {
          "n": 13,
          "text": "Optical fibres form the _____ of the internet.",
          "answer": "backbone",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some are strong enough to cover the screens of mobile phones; others carry light over long distances in the form of optical fibres, forming the backbone of the internet.”"
         }
        ]
       }
@@ -3250,24 +3250,24 @@
          "text": "What does the writer say about research on screen time?",
          "opts": {
           "A": "It is clear and consistent.",
-          "B": "It is more mixed than either side admits.",
-          "C": "It is mostly funded by parents.",
-          "D": "It has been discredited."
+          "B": "It is mostly funded by parents.",
+          "C": "It has been discredited.",
+          "D": "It is more mixed than either side admits."
          },
-         "answer": "B",
-         "exp": "Paragraph A."
+         "answer": "D",
+         "exp": "Paragraph A: “Between these claims lies a body of research that is more mixed than either side admits.”"
         },
         {
          "n": 21,
          "text": "Why do correlational studies fail to show that screens cause problems?",
          "opts": {
           "A": "They involve too many children.",
-          "B": "Unhappy children might turn to screens, or a third factor might affect both.",
-          "C": "They are always badly designed.",
-          "D": "Screens are never harmful."
+          "B": "They are always badly designed.",
+          "C": "Screens are never harmful.",
+          "D": "Unhappy children might turn to screens, or a third factor might affect both."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "D",
+         "exp": "Paragraph B: “It is equally possible that unhappy children turn to screens for comfort, or that a third factor, such as a stressful home, affects both.”"
         },
         {
          "n": 22,
@@ -3279,19 +3279,19 @@
           "D": "Homework is the most harmful."
          },
          "answer": "B",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Researchers who separate activities often find that the content and the context matter more than the number of hours.”"
         },
         {
          "n": 23,
          "text": "Which type of video seems more beneficial for young children?",
          "opts": {
           "A": "Videos watched alone.",
-          "B": "Videos watched together with an adult who talks about the content.",
-          "C": "Videos with no sound.",
-          "D": "Videos shown at bedtime."
+          "B": "Videos with no sound.",
+          "C": "Videos shown at bedtime.",
+          "D": "Videos watched together with an adult who talks about the content."
          },
-         "answer": "B",
-         "exp": "Paragraph E."
+         "answer": "D",
+         "exp": "Paragraph E: “Videos designed with interactive features, or watched together with an adult who talks about the content, appear to be more beneficial than those watched alone.”"
         }
        ]
       },
@@ -3305,23 +3305,25 @@
          "text": "What may screen time replace when a parent is also looking at a phone?",
          "answer": "conversation",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Toddlers learn language from conversation, and time spent with a screen may replace conversation, especially if a parent is also looking at a phone.”"
         },
         {
          "n": 25,
          "text": "Which group is mentioned as showing more anxiety and low mood in some studies of social media?",
          "answer": "girls",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some studies link heavy use to anxiety and low mood, especially among girls, while others find only very small effects.”"
         },
         {
          "n": 26,
          "text": "What kind of rules may do more good than blanket bans?",
          "answer": "clear family rules",
          "alt": [
-          "family rules"
+          "family rules",
+          "clear family",
+          "family"
          ],
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Clear family rules, agreed with children, may do more good than blanket bans.”"
         }
        ]
       }
@@ -3381,7 +3383,7 @@
          "n": 29,
          "text": "The doses used in laboratory studies are sometimes higher than those found in rivers.",
          "answer": "YES",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “However, the doses used in laboratories are sometimes far higher than those found in rivers, so it is unclear how serious the problem is in the wild.”"
         },
         {
          "n": 30,
@@ -3405,7 +3407,7 @@
          "n": 33,
          "text": "Governments and industry should take the lead in solving the problem.",
          "answer": "YES",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Yet the problem is too large to be solved by personal choices alone, and I believe that governments and industry must take the lead.”"
         }
        ]
       },
@@ -3424,19 +3426,19 @@
           "D": "A type of synthetic clothing."
          },
          "answer": "A",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Microplastics, fragments less than five millimetres across, have been found in water samples from every continent, including remote mountain lakes far from any city.”"
         },
         {
          "n": 35,
          "text": "Which of the following is given as a source of microplastics?",
          "opts": {
           "A": "Glass bottles.",
-          "B": "Tyres as they wear.",
-          "C": "Natural cotton.",
-          "D": "Paper bags."
+          "B": "Natural cotton.",
+          "C": "Paper bags.",
+          "D": "Tyres as they wear."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "D",
+         "exp": "Paragraph B: “Synthetic clothing, for example, sheds fibres in every wash, and tyres release particles as they wear.”"
         },
         {
          "n": 36,
@@ -3448,7 +3450,7 @@
           "D": "Drinking only bottled water."
          },
          "answer": "B",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “In my view, the most effective step would be to reduce the production of single-use plastics at source.”"
         }
        ]
       },
@@ -3462,25 +3464,25 @@
          "n": 37,
          "answer": "fish",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Microplastics have been detected in drinking water, salt and fish.”"
         },
         {
          "n": 38,
          "answer": "low",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Experts say that the quantities are currently low, and the health effects remain uncertain, partly because it is hard to measure exposure.”"
         },
         {
          "n": 39,
          "answer": "measure",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Experts say that the quantities are currently low, and the health effects remain uncertain, partly because it is hard to measure exposure.”"
         },
         {
          "n": 40,
          "answer": "chemicals",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Some particles may also carry chemicals that stick to their surface, which could add to the risk.”"
         }
        ]
       }
@@ -3574,13 +3576,13 @@
          "n": 1,
          "text": "The shipping container has no moving parts.",
          "answer": "TRUE",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “A plain metal box of standard size, it has no moving parts and no obvious glamour.”"
         },
         {
          "n": 2,
          "text": "Before containers, cargo was handled piece by piece.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Before containers, cargo was handled piece by piece.”"
         },
         {
          "n": 3,
@@ -3592,7 +3594,7 @@
          "n": 4,
          "text": "The first container voyage took place in the 1950s.",
          "answer": "TRUE",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “The first container voyage took place in the 1950s, and the idea spread slowly at first, as ports needed expensive cranes and railways needed to change their equipment.”"
         },
         {
          "n": 5,
@@ -3624,42 +3626,42 @@
          "text": "Containers have made it possible for goods made in one continent to be sold _____ in another.",
          "answer": "cheaply",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Yet since its introduction in the middle of the twentieth century, it has cut the cost of moving goods so dramatically that products made in one continent can be sold cheaply in another.”"
         },
         {
          "n": 9,
          "text": "Dockworkers once carried sacks, crates and _____.",
          "answer": "barrels",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Dockworkers carried sacks, crates and barrels on and off ships, a process that could take days and led to frequent loss and theft.”"
         },
         {
          "n": 10,
          "text": "Ports needed expensive _____ to handle containers.",
          "answer": "cranes",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “The first container voyage took place in the 1950s, and the idea spread slowly at first, as ports needed expensive cranes and railways needed to change their equipment.”"
         },
         {
          "n": 11,
          "text": "The industry agreed on a few standard _____.",
          "answer": "sizes",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Once the industry agreed on a few standard sizes, a box packed in one country could be moved by any ship, train or truck in any other.”"
         },
         {
          "n": 12,
          "text": "Some ports are operated by workers controlling cranes by _____.",
          "answer": "computer",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Some of the biggest handle millions of boxes each year and are operated by a small number of workers controlling cranes and vehicles by computer.”"
         },
         {
          "n": 13,
          "text": "Ships burn large quantities of _____.",
          "answer": "fuel",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Environmental concerns are growing too, as ships burn large quantities of fuel.”"
         }
        ]
       }
@@ -3713,31 +3715,31 @@
          "n": 15,
          "text": "a description of how soil is trapped on slopes",
          "answer": "C",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Low stone walls, laid along the contours of a slope, trapped soil as well as water, creating small fields where crops could be grown in otherwise barren land.”"
         },
         {
          "n": 16,
          "text": "a reference to cities surviving long periods without rain or under attack",
          "answer": "D",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Some cities built entire networks of cisterns linked by pipes, allowing them to survive long dry seasons and even prolonged sieges.”"
         },
         {
          "n": 17,
          "text": "a mention of written records of water agreements",
          "answer": "E",
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “In several regions, community councils allocated time slots to each family for opening the channel to their fields, and records of these agreements, written on clay or stone, have survived.”"
         },
         {
          "n": 18,
          "text": "a warning that old methods cannot simply be copied",
          "answer": "F",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Researchers caution, however, that the old systems worked within local conditions and cannot simply be copied elsewhere.”"
         },
         {
          "n": 19,
          "text": "a suggestion that cooperation has long been important",
          "answer": "G",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “The lesson that many draw from these examples is that water scarcity is not new, and that communities have long managed it through cooperation as well as technology.”"
         }
        ]
       },
@@ -3751,24 +3753,24 @@
          "text": "What have archaeologists found about early water systems?",
          "opts": {
           "A": "They were simpler than expected.",
-          "B": "Many were more sophisticated than expected.",
-          "C": "None work today.",
+          "B": "None work today.",
+          "C": "Many were more sophisticated than expected.",
           "D": "They were all identical."
          },
-         "answer": "B",
-         "exp": "Paragraph A."
+         "answer": "C",
+         "exp": "Paragraph A: “Archaeologists studying these systems have found that many were more sophisticated than expected, and that some continue to work today.”"
         },
         {
          "n": 21,
          "text": "What was the purpose of vertical shafts?",
          "opts": {
           "A": "To store water.",
-          "B": "To allow workers to dig and maintain the tunnel.",
-          "C": "To filter the water.",
-          "D": "To collect rain."
+          "B": "To filter the water.",
+          "C": "To collect rain.",
+          "D": "To allow workers to dig and maintain the tunnel."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "D",
+         "exp": "Paragraph B: “Vertical shafts at regular intervals allowed workers to dig and maintain the tunnel.”"
         },
         {
          "n": 22,
@@ -3780,19 +3782,19 @@
           "D": "They were painted."
          },
          "answer": "A",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Large underground cisterns, often lined with waterproof plaster, collected rain from roofs and courtyards.”"
         },
         {
          "n": 23,
          "text": "What do researchers caution about modern interest in old methods?",
          "opts": {
-          "A": "The old systems are too expensive.",
-          "B": "The old systems worked within local conditions and cannot simply be copied elsewhere.",
+          "A": "The old systems worked within local conditions and cannot simply be copied elsewhere.",
+          "B": "The old systems are too expensive.",
           "C": "Only pumps are reliable.",
           "D": "Terraces damage crops."
          },
-         "answer": "B",
-         "exp": "Paragraph F."
+         "answer": "A",
+         "exp": "Paragraph F: “Researchers caution, however, that the old systems worked within local conditions and cannot simply be copied elsewhere.”"
         }
        ]
       },
@@ -3808,21 +3810,21 @@
          "alt": [
           "mountain aquifer"
          ],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “One of the oldest methods is the underground channel, a gently sloping tunnel that carries water from a mountain aquifer to a distant village.”"
         },
         {
          "n": 25,
          "text": "What did community councils allocate to each family?",
          "answer": "time slots",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “In several regions, community councils allocated time slots to each family for opening the channel to their fields, and records of these agreements, written on clay or stone, have survived.”"
         },
         {
          "n": 26,
          "text": "What are underground channels cheaper to run than?",
          "answer": "pumps",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Other projects aim to restore underground channels, which are cheaper to run than pumps.”"
         }
        ]
       }
@@ -3876,7 +3878,7 @@
          "n": 28,
          "text": "The writer thinks that wellbeing measures are free of problems.",
          "answer": "NO",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “I find this development welcome, though I do not believe it is without problems.”"
         },
         {
          "n": 29,
@@ -3886,15 +3888,15 @@
         },
         {
          "n": 30,
-         "text": "The writer is cautious about league tables that rank countries by a single number.",
-         "answer": "YES",
-         "exp": "Paragraph D."
-        },
-        {
-         "n": 31,
          "text": "People in northern countries report greater satisfaction than those in southern countries.",
          "answer": "NOT GIVEN",
          "exp": "Not discussed."
+        },
+        {
+         "n": 31,
+         "text": "The writer is cautious about league tables that rank countries by a single number.",
+         "answer": "YES",
+         "exp": "Paragraph D: “I am therefore cautious about league tables that rank countries by a single number.”"
         },
         {
          "n": 32,
@@ -3906,7 +3908,7 @@
          "n": 33,
          "text": "A rough measure of happiness is better than none.",
          "answer": "YES",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “In conclusion, happiness can be measured only roughly, but a rough measure is better than none.”"
         }
        ]
       },
@@ -3919,13 +3921,13 @@
          "n": 34,
          "text": "How do supporters respond to critics of satisfaction surveys?",
          "opts": {
-          "A": "They say the answers correlate with other measures such as health.",
-          "B": "They say the surveys are perfect.",
+          "A": "They say the surveys are perfect.",
+          "B": "They say the answers correlate with other measures such as health.",
           "C": "They say money is irrelevant.",
           "D": "They ignore the criticism."
          },
-         "answer": "A",
-         "exp": "Paragraph B."
+         "answer": "B",
+         "exp": "Paragraph B: “Supporters reply that the answers correlate with other measures, such as health, and that people usually know whether they are content.”"
         },
         {
          "n": 35,
@@ -3937,7 +3939,7 @@
           "D": "The colour of the form."
          },
          "answer": "B",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Answers can be influenced by the weather, by the questions that came earlier in a survey, and by cultural habits: in some societies people are reluctant to give extreme scores, while in others they are keen to report that life is excellent.”"
         },
         {
          "n": 36,
@@ -3949,7 +3951,7 @@
           "D": "A traveller on holiday."
          },
          "answer": "A",
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “A person raising young children may experience little leisure but a strong sense of purpose, and a simple satisfaction score may miss this distinction.”"
         }
        ]
       },
@@ -3963,25 +3965,25 @@
          "n": 37,
          "answer": "commutes",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “If surveys show that long commutes strongly reduce satisfaction, a city might invest in better transport.”"
         },
         {
          "n": 38,
          "answer": "transport",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “If surveys show that long commutes strongly reduce satisfaction, a city might invest in better transport.”"
         },
         {
          "n": 39,
          "answer": "loneliness",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “If loneliness is widespread among older people, a council might support community centres.”"
         },
         {
          "n": 40,
          "answer": "community",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “If loneliness is widespread among older people, a council might support community centres.”"
         }
        ]
       }
@@ -4064,43 +4066,43 @@
          "n": 1,
          "text": "Many small birds migrate at night.",
          "answer": "TRUE",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Many of them make the journey at night, flying alone in the dark, and arrive at the same wintering sites year after year.”"
         },
         {
          "n": 2,
+         "text": "Birds travel faster when they fly in large flocks.",
+         "answer": "NOT GIVEN",
+         "exp": "Speed and flocks are not discussed."
+        },
+        {
+         "n": 3,
          "text": "Scientists quickly explained how birds find their way.",
          "answer": "FALSE",
          "exp": "Paragraph A: it has puzzled naturalists for centuries."
         },
         {
-         "n": 3,
+         "n": 4,
          "text": "Caged birds became restless during the migration season.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Birds kept in cages during the migration season became restless and tended to hop in the direction in which they would have flown.”"
         },
         {
-         "n": 4,
+         "n": 5,
          "text": "Young birds memorise a single particular constellation.",
          "answer": "FALSE",
          "exp": "Paragraph C: they learn the centre of rotation of the sky."
         },
         {
-         "n": 5,
+         "n": 6,
          "text": "The centre of rotation of the sky lies close to the North Star.",
          "answer": "TRUE",
-         "exp": "Paragraph C."
-        },
-        {
-         "n": 6,
-         "text": "Birds are unable to navigate on cloudy nights.",
-         "answer": "FALSE",
-         "exp": "Paragraph D: cloudy nights may be less confusing than once thought."
+         "exp": "Paragraph C: “Because that point lies close to the North Star, it serves as a fixed reference even though individual stars move.”"
         },
         {
          "n": 7,
-         "text": "Birds travel faster when they fly in large flocks.",
-         "answer": "NOT GIVEN",
-         "exp": "Speed and flocks are not discussed."
+         "text": "Birds are unable to navigate on cloudy nights.",
+         "answer": "FALSE",
+         "exp": "Paragraph D: cloudy nights may be less confusing than once thought."
         }
        ]
       },
@@ -4114,42 +4116,42 @@
          "text": "Billions of small birds travel to _____ regions each autumn.",
          "answer": "warmer",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Every autumn, billions of small birds leave their breeding grounds and travel thousands of kilometres to warmer regions.”"
         },
         {
          "n": 9,
          "text": "In a planetarium, birds oriented themselves according to the artificial _____.",
          "answer": "stars",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “When the cages were placed in a planetarium, the birds oriented themselves according to the artificial stars, which suggested that they were reading the night sky.”"
         },
         {
          "n": 10,
          "text": "Young birds learn the centre of rotation of the sky during their first _____ of life.",
          "answer": "weeks",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Instead, they learn the centre of rotation of the sky, the point around which the stars appear to turn, during their first weeks of life.”"
         },
         {
          "n": 11,
          "text": "Some researchers believe special _____ in birds' eyes detect the magnetic field.",
          "answer": "molecules",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Birds also appear to sense the Earth's magnetic field, and some researchers believe that special molecules in their eyes allow them to detect it.”"
         },
         {
          "n": 12,
          "text": "The navigation system is flexible, which is important on a journey that can last for _____.",
          "answer": "weeks",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “The system is thus flexible, which is important on a journey that can last for weeks.”"
         },
         {
          "n": 13,
          "text": "Bright city lights can leave migrating birds _____.",
          "answer": "exhausted",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Bright city lights can attract migrating birds and draw them off course, leaving them exhausted.”"
         }
        ]
       }
@@ -4250,12 +4252,12 @@
          "text": "Why do many libraries provide free internet access?",
          "opts": {
           "A": "To compete with bookshops.",
-          "B": "It is essential for people who cannot afford a connection at home.",
-          "C": "Librarians dislike paper.",
+          "B": "Librarians dislike paper.",
+          "C": "It is essential for people who cannot afford a connection at home.",
           "D": "Governments require it."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "C",
+         "exp": "Paragraph B: “Many provide free internet access, which is essential for those who cannot afford a connection at home.”"
         },
         {
          "n": 21,
@@ -4267,19 +4269,19 @@
           "D": "They only admit children."
          },
          "answer": "A",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “In a time when many public spaces charge for entry, the library is one of the few places where anyone may sit for hours without being expected to buy anything.”"
         },
         {
          "n": 22,
          "text": "What do critics say is lost when a library closes?",
          "opts": {
           "A": "Only a collection of books.",
-          "B": "A place of trust that supports people at moments of need.",
-          "C": "A source of profit.",
-          "D": "A car park."
+          "B": "A source of profit.",
+          "C": "A car park.",
+          "D": "A place of trust that supports people at moments of need."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "D",
+         "exp": "Paragraph D: “Critics argue that when a library closes, the community loses more than a collection of books; it loses a place of trust that supports people at moments of need.”"
         },
         {
          "n": 23,
@@ -4291,7 +4293,7 @@
           "D": "Governments should close small libraries."
          },
          "answer": "B",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “The evidence so far suggests that when libraries are well funded and responsive to local needs, people continue to use them in large numbers.”"
         }
        ]
       },
@@ -4305,27 +4307,25 @@
          "text": "What can people learn to use with the help of library staff?",
          "answer": "new software",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Staff help people to complete job applications, fill in government forms and learn to use new software.”"
         },
         {
          "n": 25,
          "text": "What kind of reading sessions attract families?",
          "answer": "children's reading sessions",
          "alt": [
+          "children's",
+          "childrens",
           "children's reading",
           "childrens reading sessions"
          ],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Children's reading sessions, language classes and homework clubs attract families, and older people use libraries as places to meet others.”"
         },
         {
          "n": 26,
-         "text": "What can readers borrow from home in electronic form?",
-         "answer": "books and audiobooks",
-         "alt": [
-          "electronic books and audiobooks",
-          "audiobooks"
-         ],
-         "exp": "Paragraph F."
+         "text": "Besides electronic books, what can readers borrow from home?",
+         "answer": "audiobooks",
+         "exp": "Paragraph F: “Readers can borrow electronic books and audiobooks from home, and many libraries offer access to newspapers, courses and research databases that would be expensive for individuals to buy.”"
         }
        ]
       }
@@ -4379,25 +4379,25 @@
          "n": 28,
          "text": "Labels rarely make clear how long a material takes to degrade.",
          "answer": "YES",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Some materials degrade in a few weeks in a hot, industrial composting plant but remain almost unchanged for years in a cool garden heap or in the sea. The labels on packets rarely make this clear.”"
         },
         {
          "n": 29,
+         "text": "Biodegradable packaging is cheaper than plastic.",
+         "answer": "NOT GIVEN",
+         "exp": "Price is not discussed."
+        },
+        {
+         "n": 30,
          "text": "Using farmland for packaging materials is certainly wrong.",
          "answer": "NO",
          "exp": "Paragraph C: some sympathy but notes waste can be used."
         },
         {
-         "n": 30,
+         "n": 31,
          "text": "Compostable packaging sent to landfill may release a greenhouse gas.",
          "answer": "YES",
-         "exp": "Paragraph D."
-        },
-        {
-         "n": 31,
-         "text": "Biodegradable packaging is cheaper than plastic.",
-         "answer": "NOT GIVEN",
-         "exp": "Price is not discussed."
+         "exp": "Paragraph D: “Many towns do not have industrial composting plants, so packaging labelled compostable ends up in landfill, where it may release a greenhouse gas as it breaks down without air.”"
         },
         {
          "n": 32,
@@ -4409,7 +4409,7 @@
          "n": 33,
          "text": "The material should be matched to the setting.",
          "answer": "YES",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “In my opinion, the key is to match the material to the setting, and to demand honest labelling from producers.”"
         }
        ]
       },
@@ -4423,36 +4423,36 @@
          "text": "What does 'biodegradable' mean according to the writer?",
          "opts": {
           "A": "The material is harmless to animals.",
-          "B": "The material can be broken down by living organisms.",
-          "C": "The material disappears within a week.",
+          "B": "The material disappears within a week.",
+          "C": "The material can be broken down by living organisms.",
           "D": "The material is made from oil."
          },
-         "answer": "B",
-         "exp": "Paragraph B."
+         "answer": "C",
+         "exp": "Paragraph B: “Biodegradable means only that a material can be broken down by living organisms, but it says nothing about how long this takes or under what conditions.”"
         },
         {
          "n": 35,
          "text": "What is a possible effect of mixing compostable material with recycled plastic?",
          "opts": {
           "A": "It improves the recycled material.",
-          "B": "It can contaminate the recycled material.",
-          "C": "It makes recycling cheaper.",
-          "D": "It has no effect."
+          "B": "It makes recycling cheaper.",
+          "C": "It has no effect.",
+          "D": "It can contaminate the recycled material."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "D",
+         "exp": "Paragraph D: “If it is mixed with ordinary plastic for recycling, it can also contaminate the recycled material and reduce its value.”"
         },
         {
          "n": 36,
          "text": "Which of the following is an example where new materials may be valuable?",
          "opts": {
-          "A": "Fishing nets likely to be lost at sea.",
-          "B": "Glass bottles.",
+          "A": "Glass bottles.",
+          "B": "Fishing nets likely to be lost at sea.",
           "C": "Metal cans.",
           "D": "Office paper."
          },
-         "answer": "A",
-         "exp": "Paragraph F."
+         "answer": "B",
+         "exp": "Paragraph F: “Even so, there are cases where new materials are valuable, for instance in food packaging that would otherwise be too dirty to recycle, or in items such as fishing nets that are likely to be lost at sea.”"
         }
        ]
       },
@@ -4466,25 +4466,25 @@
          "n": 37,
          "answer": "deposit",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Refillable containers, deposit schemes for bottles and shops that sell goods without packaging all cut waste at its source.”"
         },
         {
          "n": 38,
          "answer": "packaging",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Refillable containers, deposit schemes for bottles and shops that sell goods without packaging all cut waste at its source.”"
         },
         {
          "n": 39,
          "answer": "source",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Refillable containers, deposit schemes for bottles and shops that sell goods without packaging all cut waste at its source.”"
         },
         {
          "n": 40,
          "answer": "footprint",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Studies suggest that a reusable container need only be used a few times before it has a smaller environmental footprint than a single-use alternative.”"
         }
        ]
       }
@@ -4579,7 +4579,7 @@
          "n": 1,
          "text": "Every map involves some compromise.",
          "answer": "TRUE",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “A map is a flat picture of a curved world, and every map therefore involves compromise.”"
         },
         {
          "n": 2,
@@ -4591,13 +4591,13 @@
          "n": 3,
          "text": "Early maps were sometimes used to settle disputes about land.",
          "answer": "TRUE",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “They showed local features, such as rivers, fields and paths, and were designed to help people find their way or settle disputes about land.”"
         },
         {
          "n": 4,
          "text": "Surveyors measured networks of triangles across whole countries.",
          "answer": "TRUE",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Surveyors working on foot, armed with chains and telescopes, measured networks of triangles across whole countries, and the resulting maps showed hills, roads and boundaries with a precision that earlier makers could not match.”"
         },
         {
          "n": 5,
@@ -4607,15 +4607,15 @@
         },
         {
          "n": 6,
-         "text": "A sphere can be flattened without any distortion.",
-         "answer": "FALSE",
-         "exp": "Paragraph D."
-        },
-        {
-         "n": 7,
          "text": "The famous navigation projection was invented by a sailor.",
          "answer": "NOT GIVEN",
          "exp": "The inventor is not mentioned."
+        },
+        {
+         "n": 7,
+         "text": "A sphere can be flattened without any distortion.",
+         "answer": "FALSE",
+         "exp": "Paragraph D: “One of the central problems is that a sphere cannot be flattened without distortion.”"
         }
        ]
       },
@@ -4629,42 +4629,42 @@
          "text": "A map is a flat picture of a _____ world.",
          "answer": "curved",
          "alt": [],
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “A map is a flat picture of a curved world, and every map therefore involves compromise.”"
         },
         {
          "n": 9,
          "text": "The earliest known maps were drawn on clay tablets and cave _____.",
          "answer": "walls",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “The earliest known maps were drawn on clay tablets and cave walls.”"
         },
         {
          "n": 10,
          "text": "Surveyors measured with chains and _____.",
          "answer": "telescopes",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Surveyors working on foot, armed with chains and telescopes, measured networks of triangles across whole countries, and the resulting maps showed hills, roads and boundaries with a precision that earlier makers could not match.”"
         },
         {
          "n": 11,
          "text": "A famous projection makes areas near the _____ look far larger than they really are.",
          "answer": "poles",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “A famous projection used for navigation shows lines of constant compass bearing as straight lines, but it makes areas near the poles look far larger than they really are.”"
         },
         {
          "n": 12,
          "text": "Most modern maps are produced from satellite _____ and data collected by sensors.",
          "answer": "images",
          "alt": [],
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “Today, most maps are produced from satellite images and data collected by sensors in vehicles and mobile phones.”"
         },
         {
          "n": 13,
          "text": "Colours, boundaries and labels can emphasise some facts and _____ others.",
          "answer": "hide",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Colours, boundaries and labels can emphasise some facts and hide others, and a map of the same region can tell different stories depending on who made it.”"
         }
        ]
       }
@@ -4712,7 +4712,7 @@
          "n": 14,
          "text": "an explanation of why corals lose their colour",
          "answer": "B",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “When the water becomes too warm, the partnership breaks down, the algae are expelled and the coral turns white.”"
         },
         {
          "n": 15,
@@ -4724,25 +4724,25 @@
          "n": 16,
          "text": "a statement that corals may return to health if the water cools quickly",
          "answer": "C",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “If temperatures fall quickly, the algae may return and the coral may recover.”"
         },
         {
          "n": 17,
          "text": "a reference to the effect of carbon dioxide on the sea",
          "answer": "E",
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “As the sea absorbs carbon dioxide from the air, its chemistry changes, making it harder for corals to build their hard skeletons.”"
         },
         {
          "n": 18,
          "text": "a description of breeding corals to resist heat",
          "answer": "F",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Corals in places where the water already varies strongly in temperature may be more tolerant of heat, and some researchers are breeding heat-resistant corals in tanks to plant on damaged reefs.”"
         },
         {
          "n": 19,
          "text": "a suggestion of why communities should act even without affecting the global climate",
          "answer": "G",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “Evidence suggests that reefs under little local pressure are more likely to bounce back, which gives communities a reason to act even if they cannot affect the global climate on their own.”"
         }
        ]
       },
@@ -4761,31 +4761,31 @@
           "D": "About three quarters"
          },
          "answer": "B",
-         "exp": "Paragraph A."
+         "exp": "Paragraph A: “Coral reefs cover less than one per cent of the ocean floor, yet they support about a quarter of all marine species.”"
         },
         {
          "n": 21,
          "text": "What do the algae do for the coral?",
          "opts": {
-          "A": "They use sunlight to make food and give it colour.",
-          "B": "They protect it from storms.",
+          "A": "They protect it from storms.",
+          "B": "They use sunlight to make food and give it colour.",
           "C": "They break down its skeleton.",
           "D": "They keep the water cool."
          },
-         "answer": "A",
-         "exp": "Paragraph B."
+         "answer": "B",
+         "exp": "Paragraph B: “The algae use sunlight to make food for the coral and give it its colour.”"
         },
         {
          "n": 22,
          "text": "How does run-off from farms harm reefs?",
          "opts": {
-          "A": "It makes the water too cold.",
-          "B": "It encourages algae to grow and block sunlight.",
+          "A": "It encourages algae to grow and block sunlight.",
+          "B": "It makes the water too cold.",
           "C": "It destroys the coral skeleton directly.",
           "D": "It attracts tourists."
          },
-         "answer": "B",
-         "exp": "Paragraph D."
+         "answer": "A",
+         "exp": "Paragraph D: “Run-off from farms carries fertiliser into coastal waters, which encourages algae to grow and block sunlight.”"
         },
         {
          "n": 23,
@@ -4797,7 +4797,7 @@
           "D": "It is too dangerous to try."
          },
          "answer": "B",
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “These projects are small in scale, and scientists stress that they cannot replace action to reduce emissions.”"
         }
        ]
       },
@@ -4811,21 +4811,21 @@
          "text": "What is the term for coral turning white?",
          "answer": "bleaching",
          "alt": [],
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “When the water becomes too warm, the partnership breaks down, the algae are expelled and the coral turns white. This is called bleaching.”"
         },
         {
          "n": 25,
          "text": "What may cover a dead coral skeleton?",
          "answer": "seaweed",
          "alt": [],
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “If the heat lasts for weeks, however, the coral may die, and its skeleton may be covered by seaweed.”"
         },
         {
          "n": 26,
          "text": "What destroys the structure of a reef when used in fishing?",
          "answer": "explosives",
          "alt": [],
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “Fishing with explosives destroys the structure of the reef, and some starfish species multiply when water quality falls, feeding on live coral in large numbers.”"
         }
        ]
       }
@@ -4879,7 +4879,7 @@
          "n": 28,
          "text": "Some small towns have attracted young families.",
          "answer": "YES",
-         "exp": "Paragraph B."
+         "exp": "Paragraph B: “Those with attractive scenery, good schools and reliable broadband have drawn young families who left cities in search of space.”"
         },
         {
          "n": 29,
@@ -4891,7 +4891,7 @@
          "n": 30,
          "text": "Towns near large cities often gain the most from remote work.",
          "answer": "YES",
-         "exp": "Paragraph D."
+         "exp": "Paragraph D: “The towns that gain the most are therefore often those a short train ride from a large centre, rather than those in truly remote regions.”"
         },
         {
          "n": 31,
@@ -4903,13 +4903,13 @@
          "n": 32,
          "text": "The costs of working from home fall most heavily on young people at the start of their careers.",
          "answer": "YES",
-         "exp": "Paragraph E."
+         "exp": "Paragraph E: “I would argue that these costs fall most heavily on young people at the beginning of their careers.”"
         },
         {
          "n": 33,
          "text": "Remote work has removed the attractions of cities.",
          "answer": "NO",
-         "exp": "Paragraph G."
+         "exp": "Paragraph G: “It has given some people more freedom, and some small towns new life, but it has not removed the attractions of cities, which offer jobs, culture and opportunities to meet others.”"
         }
        ]
       },
@@ -4922,13 +4922,13 @@
          "n": 34,
          "text": "What attracted young families to some small towns?",
          "opts": {
-          "A": "Scenery, good schools and reliable broadband.",
-          "B": "Nightlife.",
-          "C": "Large factories.",
+          "A": "Nightlife.",
+          "B": "Large factories.",
+          "C": "Scenery, good schools and reliable broadband.",
           "D": "Cheap flights."
          },
-         "answer": "A",
-         "exp": "Paragraph B."
+         "answer": "C",
+         "exp": "Paragraph B: “Those with attractive scenery, good schools and reliable broadband have drawn young families who left cities in search of space.”"
         },
         {
          "n": 35,
@@ -4940,19 +4940,19 @@
           "D": "The trains are too frequent."
          },
          "answer": "A",
-         "exp": "Paragraph C."
+         "exp": "Paragraph C: “Long-standing residents sometimes complain that they have been priced out, and that newcomers shop online or in the city rather than locally.”"
         },
         {
          "n": 36,
          "text": "What does the writer say about successful local policies?",
          "opts": {
           "A": "They exclude newcomers.",
-          "B": "They attract newcomers without excluding existing residents.",
-          "C": "They ban remote work.",
+          "B": "They ban remote work.",
+          "C": "They attract newcomers without excluding existing residents.",
           "D": "They close shared offices."
          },
-         "answer": "B",
-         "exp": "Paragraph F."
+         "answer": "C",
+         "exp": "Paragraph F: “In my view, the most successful policies will be those that attract newcomers without excluding existing residents.”"
         }
        ]
       },
@@ -4966,25 +4966,25 @@
          "n": 37,
          "answer": "offices",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some are investing in shared offices where residents can work alongside others, upgrading broadband and building affordable homes.”"
         },
         {
          "n": 38,
          "answer": "broadband",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some are investing in shared offices where residents can work alongside others, upgrading broadband and building affordable homes.”"
         },
         {
          "n": 39,
          "answer": "affordable",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “Some are investing in shared offices where residents can work alongside others, upgrading broadband and building affordable homes.”"
         },
         {
          "n": 40,
          "answer": "newcomers",
          "alt": [],
-         "exp": "Paragraph F."
+         "exp": "Paragraph F: “In my view, the most successful policies will be those that attract newcomers without excluding existing residents.”"
         }
        ]
       }
