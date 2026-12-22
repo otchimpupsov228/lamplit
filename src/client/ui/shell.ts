@@ -6,7 +6,7 @@ import { themeButton } from './theme';
 
 /** The frame around every page except the test screen. */
 export function shell(...content: (HTMLElement | null)[]): HTMLElement {
-  return h('div', null, h('header.site-header', null, logo(), h('div.header-tools', null, themeButton(), accountLink())), h('main.page', null, content));
+  return h('div', null, h('header.site-header', null, logo(), h('div.header-tools', null, themeButton(), accountLink())), h('main.page', null, content), h('footer.site-foot.quiet', null, h('span', null, 'No ads and no trackers.'), h('a', { href: '/privacy' }, 'Privacy')));
 }
 
 const accountLink = () =>

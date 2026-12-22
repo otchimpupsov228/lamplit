@@ -169,7 +169,28 @@ select {
   padding: var(--s6) var(--s5) var(--s8);
 }
 
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s4);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 var(--s5) calc(var(--s5) + env(safe-area-inset-bottom));
+  font-size: var(--size-m);
+}
+
+.site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+
 @media (max-width: 640px) {
+  .site-foot {
+    padding-inline: var(--s4);
+  }
   .site-header {
     padding-inline: var(--s4);
   }

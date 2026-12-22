@@ -1,0 +1,44 @@
+.privacy {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(var(--s5), 5vw, var(--s8));
+  font: 400 1.125rem/1.7 var(--serif);
+}
+
+.privacy h1 {
+  font-size: var(--size-2xl);
+}
+
+.privacy-lead {
+  margin-top: var(--s3);
+  font-size: 1.25rem;
+}
+
+.privacy section {
+  margin-top: var(--s6);
+}
+
+.privacy section > * + * {
+  margin-top: var(--s3);
+}
+
+.privacy ul {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.privacy a {
+  color: inherit;
+}
+
+.privacy :focus-visible {
+  outline-color: currentColor;
+}
+
+.privacy-date {
+  margin-top: var(--s6);
+  color: var(--paper-quiet);
+  font-size: 1rem;
+}

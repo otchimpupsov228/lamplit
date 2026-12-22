@@ -6,7 +6,8 @@ const NOT = 'No camera, no microphone, no screenshots.';
 
 function box(label: string, ...text: string[]) {
   const tick = h('input', { type: 'checkbox', 'aria-describedby': 'consent-text' });
-  const node = h('div.consent', null, h('div', { id: 'consent-text' }, text.map((t) => h('p', null, t))), h('label.check', null, tick, h('span', null, label)));
+  const node = h('div.consent', null, h('div', { id: 'consent-text' }, text.map((t) => h('p', null, t))),
+    h('p', null, h('a', { href: '/privacy', target: '_blank' }, 'More about privacy', h('span.sr-only', null, ' (opens in a new tab)'))), h('label.check', null, tick, h('span', null, label)));
   return { node, tick, agreed: () => tick.checked };
 }
 

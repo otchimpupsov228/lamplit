@@ -15,6 +15,10 @@
   color: var(--quiet);
 }
 
+.consent a {
+  color: inherit;
+}
+
 .consent .check {
   margin-top: var(--s2);
   font-weight: 550;

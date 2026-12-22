@@ -31,7 +31,6 @@ export function landingPage(): Page {
       example.node,
     ),
     h('div.features', null, mistakes(), focus(), teachers()),
-    h('footer.landing-foot.quiet', null, 'No ads and no trackers.'),
   );
   return { title: 'Lamplit', node, leave: example.stop };
 }

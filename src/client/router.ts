@@ -26,6 +26,7 @@ const routes: [RegExp, PageLoader][] = [
   [/^\/sign-in$/, async () => (await import('./pages/sign-in')).signInPage()],
   [/^\/account$/, async () => (await import('./pages/account')).accountPage()],
   [/^\/account\/delete$/, async () => (await import('./pages/delete-account')).deleteAccountPage()],
+  [/^\/privacy$/, async () => (await import('./pages/privacy')).privacyPage()],
   [/^\/design$/, async () => (await import('./pages/design')).designPage()],
 ];
 

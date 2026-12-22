@@ -68,11 +68,6 @@
   height: 28px;
 }
 
-.landing-foot {
-  margin-top: var(--s6);
-  font-size: var(--size-m);
-}
-
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
