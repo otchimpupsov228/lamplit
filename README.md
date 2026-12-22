@@ -14,9 +14,9 @@ questions most of the class missed.
 
 Lamplit is not affiliated with any exam provider.
 
-> **Status: Milestone 4 of 6.** Reading, writing, accounts, progress, teacher links
-> and the focus report are built. Still to come: a privacy page, deleting your
-> account, and the online version.
+> **Status: Milestone 5 of 6.** All ten tests, accounts, progress, teacher links, the
+> focus report, the privacy page and deleting your data are built. Still to come: the
+> online version.
 
 ## Run it
 
@@ -37,7 +37,9 @@ database. No keys or accounts are needed.
 2. Copy `.env.example` to `.dev.vars` (Git ignores it).
 3. From Clerk's "API keys" page, paste in the publishable key and the JWKS public
    key. Neither is a secret, but they belong to your own Clerk application.
-4. Restart `npm run dev`.
+4. In Clerk's user settings, allow users to delete their own accounts. The "delete my
+   account" page needs it to remove the sign-in and email address.
+5. Restart `npm run dev`.
 
 Accounts are for people aged 16 or older. Everyone else can take every test as a
 guest, and nothing about them is sent to Clerk.
@@ -86,6 +88,15 @@ src/client                               src/worker                     migratio
 - **Text can never run as code.** All text is added with `textContent`, and a
   strict Content Security Policy blocks inline scripts and other websites, except
   the ones Clerk needs for signing in.
+- **People can delete their data.** Deleting an account removes the tests, essays,
+  scores, focus reports and name here, then the sign-in and email address at Clerk.
+  Clerk asks for a fresh email code first. Guests can delete each test from its
+  result page, and a daily job deletes guest tests older than 90 days. The privacy
+  page at `/privacy` lists what is stored.
+- **It works without a mouse.** There is a skip link, focus moves to the new page's
+  title, and controls have names for screen readers. Every page was checked at 320,
+  375, 768 and 1440 pixels in both themes for text contrast, tap size and sideways
+  scrolling. It respects the "reduce motion" setting.
 - **No trackers.** Even the fonts come from our own site.
 
 Limits: 50 assignments per teacher, 200 students per link, one try per student on
@@ -93,12 +104,14 @@ each link. A guest's one try is only remembered by their browser, so a guest cou
 start again in another one.
 
 The focus report is a hint, not proof of cheating. A phone call or the browser's own
-search counts as leaving, a second phone on the desk is never noticed, and someone
-technical could block the recording in their own browser.
+search counts as leaving. Something open beside the test on a split screen is only
+noticed once the student clicks into it, a second phone on the desk is never noticed,
+and someone technical could block the recording in their own browser.
 
 The tests themselves are in `data/mocks.json`. Because this repository is public,
 the answers can be looked up there. That's fine for practice, but it means a
-score is not proof of anything.
+score is not proof of anything. Tests check that every typed answer is in its passage
+and within the word limit, and that no answer letter is right more often than others.
 
 ## AI use
 
