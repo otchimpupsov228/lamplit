@@ -1,4 +1,4 @@
-import type { Answers, AttemptState, Essay, EssayState, History, LinkInfo, Started, TestResult, TestSummary, User } from '../shared/types';
+import type { Answers, Assignment, AssignmentDetail, AttemptState, Essay, EssayState, History, LinkInfo, NewAssignment, Started, StudentWork, TestResult, TestSummary, User } from '../shared/types';
 import { signInToken } from './clerk';
 
 // The only file that talks to the server.
@@ -59,6 +59,12 @@ export const api = {
 
   link: (token: string) => request<LinkInfo>('GET', `/links/${token}/info`),
   startLink: (token: string, nickname: string) => request<Started>('POST', `/links/${token}/start`, undefined, { nickname }),
+
+  assignments: () => request<Assignment[]>('GET', '/assignments'),
+  createAssignment: (a: NewAssignment) => request<{ id: string }>('POST', '/assignments', undefined, a),
+  dashboard: (id: string) => request<AssignmentDetail>('GET', `/assignments/${id}/dashboard`),
+  studentWork: (id: string, work: string) => request<StudentWork>('GET', `/assignments/${id}/work/${work}`),
+  changeAssignment: (id: string, what: 'open' | 'close' | 'delete') => request<{ ok: true }>('POST', `/assignments/${id}/${what}`),
 
   me: () => request<{ user: User | null }>('GET', '/me'),
   createProfile: (user: User) => request<{ user: User }>('POST', '/me', undefined, user),

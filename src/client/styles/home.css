@@ -32,11 +32,7 @@
   margin-bottom: var(--s1);
 }
 
-.next-test .test-titles {
-  margin: var(--s3) 0 var(--s4);
-}
-
-.next-test .btn {
+.next-test .next-test .btn {
   margin-top: auto;
 }
 

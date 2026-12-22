@@ -28,15 +28,6 @@
   margin-top: 0;
 }
 
-.form-problem {
-  color: var(--bad);
-  font-weight: 500;
-}
-
-.form-problem:empty {
-  display: none;
-}
-
 .account-swap {
   display: flex;
   flex-wrap: wrap;

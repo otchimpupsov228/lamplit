@@ -15,7 +15,8 @@ type PageLoader = (...params: string[]) => Promise<Page>;
 
 // Pages load only when they're opened, which keeps the first visit small.
 const routes: [RegExp, PageLoader][] = [
-  [/^\/$/, async () => (await import('./pages/home')).homePage()],
+  [/^\/$/, async () => (await import('./pages/home')).startPage()],
+  [/^\/tests$/, async () => (await import('./pages/home')).homePage()],
   [/^\/test\/([\w-]+)$/, async (id) => (await import('./pages/test')).testPage(id!)],
   [/^\/result\/([\w-]+)$/, async (id) => (await import('./pages/result')).resultPage(id!)],
   [/^\/writing\/([\w-]+)$/, async (id) => (await import('./pages/writing')).writingPage(id!)],

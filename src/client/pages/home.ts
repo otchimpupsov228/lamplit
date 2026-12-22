@@ -8,6 +8,7 @@ import { go, type Page } from '../router';
 import { store } from '../store';
 import { trendView } from '../ui/charts';
 import { button, messageState, openModal, toast } from '../ui/components';
+import { day } from '../ui/dates';
 import { h } from '../ui/h';
 import { shell } from '../ui/shell';
 import { bars, byWeakness } from '../ui/bars';
@@ -20,6 +21,13 @@ interface Past {
   startedAt: number;
   finished: boolean;
   score: number | null;
+}
+
+/** The address "/" is a different page for each kind of person. */
+export async function startPage(): Promise<Page> {
+  const account = await getAccount();
+  if (account.status === 'ready' && account.user.role === 'teacher') return (await import('./teacher')).teacherPage(account.user);
+  return homePage();
 }
 
 export async function homePage(): Promise<Page> {
@@ -76,8 +84,8 @@ function intro(user: User | null): HTMLElement {
   return h(
     'div.home-intro',
     null,
-    h('h1', null, `Hello, ${user.name}`),
-    user.role === 'teacher' && h('p.quiet', null, 'Links for giving tests to your students are coming soon. Until then, you can try the tests yourself.'),
+    h('h1', null, user.role === 'teacher' ? 'Try the tests yourself' : `Hello, ${user.name}`),
+    user.role === 'teacher' && h('p.quiet', null, 'Your own tests stay out of your assignments.'),
   );
 }
 
@@ -139,7 +147,6 @@ function testCard(test: TestSummary, past: Past[], isNext: boolean): HTMLElement
 }
 
 function historyView(past: Past[]): HTMLElement {
-  const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   return h(
     'section.history',
     null,
@@ -152,7 +159,7 @@ function historyView(past: Past[]): HTMLElement {
           'li',
           null,
           h('a', { href: linkTo(p) }, `Test ${p.testId} ${p.kind}`),
-          h('span.quiet', null, day.format(p.startedAt)),
+          h('span.quiet', null, day(p.startedAt)),
           h('span.numbers', null, p.score === null ? 'Saved' : `${p.score} of 40`),
         ),
       ),

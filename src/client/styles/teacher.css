@@ -1,0 +1,131 @@
+.teacher-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s5);
+}
+
+.assignment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 9rem;
+  align-items: center;
+  gap: var(--s5);
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.assignment h2 {
+  overflow-wrap: anywhere;
+}
+
+.assignment h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration-color: var(--control-line);
+}
+
+.assignment p {
+  font-size: var(--size-m);
+}
+
+.assignment > :last-child {
+  justify-self: end;
+}
+
+.assignment-progress {
+  display: grid;
+  gap: var(--s2);
+}
+
+.closed-label {
+  color: var(--quiet);
+  font-weight: 550;
+}
+
+.assignment.is-closed .seats {
+  opacity: 0.55;
+}
+
+.try-tests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s3);
+  margin-top: var(--s5);
+  font-size: var(--size-m);
+}
+
+.try-tests a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Empty hall ---------- */
+.hall-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--s4);
+  max-width: 520px;
+  margin: 8vh auto 0;
+  text-align: center;
+}
+
+.hall-state .empty-hall {
+  margin-bottom: var(--s4);
+}
+
+.hall-state .try-tests {
+  justify-content: center;
+}
+
+/* ---------- New assignment ---------- */
+.assignment-form {
+  display: grid;
+  gap: var(--s2);
+}
+
+.assignment-form label:not(:first-child) {
+  margin-top: var(--s3);
+}
+
+.assignment-form label {
+  font-weight: 550;
+}
+
+.assignment-form .quiet {
+  font-size: var(--size-m);
+}
+
+.assignment-test {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.assignment-test select {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.assignment-form .test-titles {
+  min-height: 4.4rem;
+  margin: var(--s2) 0 0;
+}
+
+@media (max-width: 860px) {
+  .assignment {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s3);
+  }
+
+  .assignment-progress {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

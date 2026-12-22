@@ -301,6 +301,21 @@ select.field {
   border-color: var(--text);
 }
 
+/* ---------- What went wrong in a form ---------- */
+.form-problem {
+  color: var(--bad);
+  font-weight: 500;
+}
+
+.form-problem:empty {
+  display: none;
+}
+
+/* ---------- The passages in a test ---------- */
+.test-titles {
+  margin: var(--s3) 0 var(--s4);
+}
+
 /* ---------- Checkbox with its label ---------- */
 .check {
   display: flex;
