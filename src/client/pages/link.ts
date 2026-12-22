@@ -5,6 +5,7 @@ import { api, ApiError } from '../api';
 import { go, type Page } from '../router';
 import { store } from '../store';
 import { button, messageState } from '../ui/components';
+import { linkConsent } from '../ui/consent';
 import { h } from '../ui/h';
 import { icon } from '../ui/icons';
 import { shell } from '../ui/shell';
@@ -60,9 +61,9 @@ function notice(info: LinkInfo): HTMLElement {
     'section.paper.link-notice',
     { 'aria-labelledby': 'notice-title' },
     h('h2', { id: 'notice-title' }, `What ${info.teacher} can see`),
-    list('check', ['The name you use here', 'When you started, and how long you took', ...work]),
+    list('check', ['The name you use here', 'When you started, and how long you took', ...work, 'How often you left the test screen, and for how long']),
     h('h3', null, 'What they can’t see'),
-    list('cross', ['Your email address', 'Tests you take without this link']),
+    list('cross', ['Your email address', 'What you opened when you left', 'Tests you take without this link']),
     h('p', null, 'They see your name as soon as you start, and your work once you hand it in or the time runs out.'),
   );
 }
@@ -91,6 +92,7 @@ function action(token: string, info: LinkInfo, account: Account, earlier: LinkIn
   const isGuest = account.status === 'guest';
   const name = h('input.field', { type: 'text', id: 'nickname', maxlength: 30, autocomplete: 'off', 'aria-describedby': 'nickname-help' });
   const trouble = h('p.form-problem', { role: 'alert' });
+  const consent = linkConsent(info.teacher);
   const start = h('button.btn.btn-primary.btn-big', { type: 'submit' }, 'Start the test');
   const onsubmit = async (e: SubmitEvent) => {
     e.preventDefault();
@@ -100,9 +102,14 @@ function action(token: string, info: LinkInfo, account: Account, earlier: LinkIn
       name.focus();
       return;
     }
+    if (!consent.agreed()) {
+      trouble.textContent = 'Tick the box to agree first.';
+      consent.tick.focus();
+      return;
+    }
     start.disabled = true;
     try {
-      const { id, key, kind } = await api.startLink(token, name.value);
+      const { id, key, kind } = await api.startLink(token, name.value, true);
       if (isGuest) store.addAttempt({ id, key, kind, testId: info.testId, startedAt: Date.now(), done: false, link: token });
       go(workPath(kind, id));
     } catch (error) {
@@ -121,6 +128,7 @@ function action(token: string, info: LinkInfo, account: Account, earlier: LinkIn
           h('p.quiet', { id: 'nickname-help' }, `Pick one ${info.teacher} will recognise. They’ll see it as “Guest: your nickname”.`),
         ]
       : h('p', null, 'You’re signed in as ', h('strong', null, account.user.name), `, so ${info.teacher} will see that name.`),
+    consent.node,
     trouble,
     start,
     isGuest && h('p.link-sign-in', null, h('span.quiet', null, 'Want to keep the result in your account?'), button('Sign in instead', { kind: 'secondary', onclick: signIn })),
@@ -128,6 +136,7 @@ function action(token: string, info: LinkInfo, account: Account, earlier: LinkIn
 }
 
 const PROBLEMS: Record<string, string> = {
+  consent_needed: 'Tick the box to agree first.',
   no_such_link: 'This link doesn’t work any more. Ask your teacher for a new one.',
   link_full: 'This link is full. Tell your teacher, so they can make another one.',
   too_many_tries: 'Too many tries. Wait a minute, then try again.',

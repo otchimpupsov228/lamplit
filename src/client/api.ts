@@ -44,21 +44,21 @@ async function request<T>(method: string, path: string, key?: string, body?: unk
 
 export const api = {
   tests: () => request<TestSummary[]>('GET', '/tests'),
-  start: (testId: number) => request<AttemptKey>('POST', '/attempts', undefined, { testId }),
+  start: (testId: number, focus: boolean) => request<AttemptKey>('POST', '/attempts', undefined, { testId, focus }),
   state: (a: AttemptKey) => request<AttemptState>('GET', `/attempts/${a.id}/state`, a.key),
   save: (a: AttemptKey, progress: Progress, keepalive: boolean) =>
     request<{ savedAt: number }>('PUT', `/attempts/${a.id}/answers`, a.key, progress, keepalive),
   submit: (a: AttemptKey, progress: Progress) => request<{ ok: true }>('POST', `/attempts/${a.id}/submit`, a.key, progress),
   result: (a: AttemptKey) => request<TestResult>('GET', `/attempts/${a.id}/result`, a.key),
 
-  startEssay: (testId: number) => request<AttemptKey>('POST', '/essays', undefined, { testId }),
+  startEssay: (testId: number, focus: boolean) => request<AttemptKey>('POST', '/essays', undefined, { testId, focus }),
   essay: (e: AttemptKey) => request<EssayState>('GET', `/essays/${e.id}/state`, e.key),
   saveEssay: (e: AttemptKey, text: Essay, keepalive: boolean) =>
     request<{ savedAt: number }>('PUT', `/essays/${e.id}/text`, e.key, text, keepalive),
   submitEssay: (e: AttemptKey, text: Essay) => request<{ ok: true }>('POST', `/essays/${e.id}/submit`, e.key, text),
 
   link: (token: string) => request<LinkInfo>('GET', `/links/${token}/info`),
-  startLink: (token: string, nickname: string) => request<Started>('POST', `/links/${token}/start`, undefined, { nickname }),
+  startLink: (token: string, nickname: string, focus: boolean) => request<Started>('POST', `/links/${token}/start`, undefined, { nickname, focus }),
 
   assignments: () => request<Assignment[]>('GET', '/assignments'),
   createAssignment: (a: NewAssignment) => request<{ id: string }>('POST', '/assignments', undefined, a),

@@ -1,0 +1,17 @@
+/* ---------- Asking first ---------- */
+.consent {
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  font-size: var(--size-m);
+}
+
+.consent p + p {
+  margin-top: var(--s2);
+  color: var(--quiet);
+}
+
+.consent .check {
+  margin-top: var(--s2);
+  font-weight: 550;
+}

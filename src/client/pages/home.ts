@@ -8,6 +8,7 @@ import { go, type Page } from '../router';
 import { store } from '../store';
 import { trendView } from '../ui/charts';
 import { button, messageState, openModal, toast } from '../ui/components';
+import { ownConsent } from '../ui/consent';
 import { day } from '../ui/dates';
 import { h } from '../ui/h';
 import { shell } from '../ui/shell';
@@ -200,18 +201,20 @@ function guestTestsNote(): HTMLElement | null {
 
 // ---------- Starting ----------
 function confirmStart(kind: Kind, test: TestSummary): void {
+  const consent = ownConsent();
   openModal(
     `Start Test ${test.id} ${kind}?`,
     [
       h('p', null, 'The 60 minutes start straight away and can’t be paused, even if you close the page.'),
       h('p.quiet', null, 'Your work saves by itself, so you can come back to it until the time is up.'),
+      consent.node,
     ],
     (close) => {
       const start = button('Start now', {
         onclick: async () => {
           (start as HTMLButtonElement).disabled = true;
           try {
-            const key = await (kind === 'reading' ? api.start(test.id) : api.startEssay(test.id));
+            const key = await (kind === 'reading' ? api.start(test.id, consent.agreed()) : api.startEssay(test.id, consent.agreed()));
             // With an account, the server knows whose test this is; a guest needs the key.
             if ((await getAccount()).status !== 'ready') store.addAttempt({ ...key, kind, testId: test.id, startedAt: Date.now(), done: false });
             close();
