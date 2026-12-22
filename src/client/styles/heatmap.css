@@ -1,0 +1,141 @@
+.heat-passage {
+  margin-top: var(--s4);
+}
+
+.heat-passage h3 {
+  margin-bottom: var(--s2);
+  color: var(--quiet);
+  font-size: var(--size-m);
+}
+
+.heat-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 3px;
+}
+
+.heat-cell {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.heat-cell strong {
+  font-size: var(--size-m);
+  font-weight: 600;
+}
+
+.heat-cell span {
+  font-size: 0.75rem;
+}
+
+.heat-cell[aria-pressed='true'] {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  /* Above its neighbours, so the outline isn't cut off. */
+  position: relative;
+}
+
+.heat-cell:focus-visible {
+  position: relative;
+  outline: 3px solid var(--accent-text);
+}
+
+.heat-0 {
+  background: var(--heat-0);
+}
+.heat-1 {
+  background: var(--heat-1);
+}
+.heat-2 {
+  background: var(--heat-2);
+}
+.heat-3 {
+  background: var(--heat-3);
+  color: var(--heat-ink-3);
+}
+.heat-4 {
+  background: var(--heat-4);
+  color: var(--heat-ink-4);
+}
+
+.heat-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin-top: var(--s4);
+  color: var(--quiet);
+  font-size: var(--size-s);
+}
+
+.heat-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heat-key span {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* ---------- The chosen question ---------- */
+.question-detail {
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.question-detail .question-text {
+  margin: var(--s1) 0 var(--s4);
+  font: 400 1.1875rem/1.5 var(--serif);
+}
+
+.question-detail dl {
+  display: grid;
+  gap: var(--s2);
+}
+
+.question-detail dl div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: var(--s3);
+}
+
+.question-detail dt {
+  color: var(--quiet);
+}
+
+.question-detail dd {
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+
+.question-detail dl div:first-child dd:nth-child(2) {
+  color: var(--good);
+}
+
+.is-wrong-answer dd:nth-child(2) {
+  color: var(--bad);
+}
+
+@media (max-width: 640px) {
+  .question-detail dl div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--s3);
+  }
+
+  .question-detail dt {
+    grid-column: 1 / -1;
+    font-size: var(--size-m);
+  }
+}

@@ -1,0 +1,185 @@
+@import './teacher.css';
+
+.dash-head {
+  display: grid;
+  justify-items: start;
+  gap: var(--s2);
+  margin-bottom: var(--s6);
+}
+
+.dash-head h1 {
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--quiet);
+  font-size: var(--size-m);
+  text-decoration: none;
+}
+
+.dash-seats {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  width: 100%;
+}
+
+.link-field {
+  flex: 0 1 26rem;
+  min-width: 0;
+  color: var(--quiet);
+  font-size: var(--size-m);
+  text-overflow: ellipsis;
+}
+
+/* ---------- Students and questions, side by side ---------- */
+.dash-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s7);
+}
+
+.dash-tabs {
+  display: none;
+}
+
+.students {
+  width: 100%;
+  margin-top: var(--s3);
+  border-collapse: collapse;
+  font-size: var(--size-m);
+  font-variant-numeric: tabular-nums;
+}
+
+.students :is(th, td) {
+  padding: 0 0 0 var(--s4);
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.students :is(th, td):first-child {
+  width: 100%;
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.students thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.students thead .icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transition: transform var(--fast) var(--ease);
+}
+
+/* Numbers are lined up on the right, so there the arrow comes before the name. */
+.students th:not(:first-child) button {
+  flex-direction: row-reverse;
+}
+
+.students [aria-sort] button {
+  color: var(--text);
+}
+
+.students [aria-sort] .icon {
+  opacity: 1;
+}
+
+.students [aria-sort='ascending'] .icon {
+  transform: rotate(180deg);
+}
+
+.students tbody th {
+  font-weight: 500;
+}
+
+.students tbody :is(a, .no-link) {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  text-decoration-color: var(--control-line);
+}
+
+.started-small {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .students tbody tr:hover {
+    background: var(--surface);
+  }
+  .students thead button:hover {
+    color: var(--text);
+  }
+}
+
+@media (max-width: 1000px) {
+  .dash-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+
+  .dash-tabs {
+    display: inline-flex;
+    justify-self: start;
+  }
+
+  .dash-body[data-shown='0'] .dash-questions,
+  .dash-body[data-shown='1'] .dash-students {
+    display: none;
+  }
+}
+
+/* On phones the start time moves under the name. */
+@media (max-width: 640px) {
+  .students :is(th, td):nth-child(4),
+  .students td:nth-child(3):last-child {
+    display: none;
+  }
+
+  .students tbody th {
+    padding-block: var(--s1) var(--s2);
+  }
+
+  .students tbody :is(a, .no-link) {
+    min-height: 32px;
+    padding-top: 6px;
+  }
+
+  .started-small {
+    display: block;
+    font-size: var(--size-s);
+    font-weight: 400;
+  }
+
+  .link-field {
+    flex-basis: 100%;
+  }
+}
