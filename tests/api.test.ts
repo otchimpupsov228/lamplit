@@ -5,6 +5,7 @@ import { GRACE_MS, TEST_MS } from '../src/shared/timer';
 import type { AssignmentDetail, AttemptState, EssayState, History, LinkInfo, StudentWork, TestResult } from '../src/shared/types';
 import { createApp } from '../src/worker/app';
 import { MAX_ASSIGNMENTS } from '../src/worker/assignments';
+import { MAX_ABSENCES } from '../src/worker/focus';
 import { addressGroup } from '../src/worker/limit';
 import { MAX_PER_LINK } from '../src/worker/start';
 import { mocks } from './helpers';
@@ -246,7 +247,7 @@ async function assign(teacher: string, kind = 'reading') {
   const list = (await call('GET', '/assignments', undefined, undefined, teacher)).body as { id: string; token: string }[];
   return { id: id as string, token: list.find((a) => a.id === id)!.token };
 }
-const begin = (token: string, user?: string, nickname?: string) => call('POST', `/links/${token}/start`, undefined, { nickname }, user);
+const begin = (token: string, user?: string, nickname?: string) => call('POST', `/links/${token}/start`, undefined, { nickname, focus: true }, user);
 const dashboard = async (id: string, teacher: string) =>
   (await call('GET', `/assignments/${id}/dashboard`, undefined, undefined, teacher)).body as AssignmentDetail;
 
@@ -276,7 +277,7 @@ describe('teacher links', () => {
     expect(detail.questions[2]).toMatchObject({ n: 3, missed: 1, blank: 1 });
     // Exactly these fields, so an account id, key or email can't slip in later.
     for (const row of detail.students) {
-      expect(Object.keys(row).sort()).toEqual(['finished', 'id', 'name', 'score', 'secondsUsed', 'startedAt', 'words']);
+      expect(Object.keys(row).sort()).toEqual(['finished', 'focus', 'id', 'name', 'score', 'secondsUsed', 'startedAt', 'words']);
     }
     expect(JSON.stringify(detail)).not.toContain(`"${student}"`);
     expect(JSON.stringify(detail)).not.toContain('@');
@@ -433,5 +434,120 @@ describe('when an assignment or an account goes away', () => {
     const { teacher, student, id } = await classroom('reading');
     await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(student).run();
     expect((await dashboard(id, teacher)).students.map((s) => s.name)).toEqual(['Guest: Sam']);
+  });
+});
+
+describe('the focus report', () => {
+  const kinds = [
+    ['reading', 'attempts', progress({})],
+    ['writing', 'essays', { task1: '', task2: '' }],
+  ] as const;
+  const agree = async (table: string, focus: unknown = true) =>
+    (await call('POST', `/${table}`, undefined, { testId: 1, focus })).body as { id: string; key: string };
+  const away = (leftAt: number, returnedAt: number | null) => ({ leftAt: START + leftAt, returnedAt: returnedAt === null ? null : START + returnedAt });
+
+  for (const [kind, table, empty] of kinds) {
+    const send = (w: { id: string; key: string }, ...absences: unknown[]) => call('POST', `/${table}/${w.id}/absences`, w.key, { absences });
+    const report = async (w: { id: string; key: string }) =>
+      kind === 'reading'
+        ? ((await call('GET', `/attempts/${w.id}/result`, w.key)).body as TestResult).focus
+        : ((await call('GET', `/essays/${w.id}/state`, w.key)).body as EssayState).report;
+
+    it(`${kind}: records absences once, however often they are sent`, async () => {
+      const w = await agree(table);
+      clock += 60_000;
+      expect((await send(w, away(10_000, null))).status).toBe(200);
+      expect((await call('GET', `/${table}/${w.id}/state`, w.key)).body.focus).toEqual({ open: [START + 10_000] });
+      await send(w, away(10_000, 15_000), away(30_000, 50_000));
+      await send(w, away(10_000, 15_000), away(30_000, 50_000));
+      // The first return time stays, and a late "still away" message doesn't reopen it.
+      await send(w, away(10_000, 11_000), away(30_000, null));
+      expect((await call('GET', `/${table}/${w.id}/state`, w.key)).body.focus).toEqual({ open: [] });
+      await call('POST', `/${table}/${w.id}/submit`, w.key, empty);
+      expect(await report(w)).toMatchObject({ times: 2, totalSeconds: 25, longestSeconds: 20, testSeconds: 60 });
+      // Handed in: the report can't change any more.
+      expect((await send(w, away(40_000, 41_000))).body).toEqual({ error: 'handed_in' });
+    });
+
+    it(`${kind}: ends an open absence when the time runs out`, async () => {
+      const w = await agree(table);
+      clock += TEST_MS - 60_000;
+      await send(w, away(TEST_MS - 60_000, null));
+      clock = START + 2 * TEST_MS;
+      expect(await report(w)).toMatchObject({ times: 1, totalSeconds: 60 });
+    });
+
+    it(`${kind}: records nothing unless the student agreed`, async () => {
+      for (const focus of [null, false, 'yes', 1]) {
+        const w = await agree(table, focus);
+        expect((await call('GET', `/${table}/${w.id}/state`, w.key)).body.focus).toBeNull();
+        expect(await send(w, away(0, 0))).toMatchObject({ status: 409, body: { error: 'not_recording' } });
+        await call('POST', `/${table}/${w.id}/submit`, w.key, empty);
+        expect(await report(w)).toBeNull();
+      }
+    });
+
+    it(`${kind}: nobody else can add to a report`, async () => {
+      const [w, other] = [await agree(table), await agree(table)];
+      expect((await send({ id: w.id, key: other.key }, away(0, 0))).status).toBe(404);
+      const [owner, stranger] = [await signUp(), await signUp()];
+      const own = (await call('POST', `/${table}`, undefined, { testId: 1, focus: true }, owner)).body as { id: string; key: string };
+      const path = `/${table}/${own.id}/absences`;
+      expect((await call('POST', path, own.key, { absences: [away(0, 0)] }, stranger)).status).toBe(404);
+      expect((await call('POST', path, own.key, { absences: [away(0, 0)] })).status).toBe(404);
+      expect((await call('POST', path, undefined, { absences: [away(0, 0)] }, owner)).status).toBe(200);
+    });
+  }
+
+  it('refuses impossible times and stops at the limit', async () => {
+    const w = await agree('attempts');
+    clock += 60_000;
+    const send = (absences: unknown) => call('POST', `/attempts/${w.id}/absences`, w.key, { absences });
+    const bad = [undefined, [], 'x', [null], [{}], [away(-20_000, 5000)], [away(5000, 4000)], [away(5000, 80_000)], [away(80_000, null)], [away(1.5, null)], [{ leftAt: START }], Array(51).fill(away(1, 2))];
+    for (const absences of bad) expect((await send(absences)).status, JSON.stringify(absences)).toBe(400);
+    for (let i = 0; i < MAX_ABSENCES + 50; i += 50) await send(Array.from({ length: 50 }, (_, j) => away((i + j) * 100, null)));
+    const count = await platform.env.DB.prepare('SELECT COUNT(*) AS n FROM absences WHERE attempt_id = ?').bind(w.id).first<{ n: number }>();
+    expect(count!.n).toBe(MAX_ABSENCES);
+    // An absence that's already stored can still get its return time.
+    await send([away(0, 50)]);
+    const first = await platform.env.DB.prepare('SELECT returned_at FROM absences WHERE attempt_id = ? AND left_at = ?').bind(w.id, START).first();
+    expect(first).toEqual({ returned_at: START + 50 });
+  });
+
+  it('a link cannot be started without agreeing', async () => {
+    const [teacher, student] = [await signUp('teacher'), await signUp()];
+    const { id, token } = await assign(teacher);
+    const path = `/links/${token}/start`;
+    expect((await call('POST', path, undefined, { nickname: 'Sam' })).body).toEqual({ error: 'consent_needed' });
+    expect((await call('POST', path, undefined, { focus: false }, student)).body).toEqual({ error: 'consent_needed' });
+    expect((await dashboard(id, teacher)).students).toEqual([]);
+  });
+
+  it('the teacher sees the report once the student has finished, and "not recorded" as null', async () => {
+    const teacher = await signUp('teacher');
+    const { id, token } = await assign(teacher);
+    const [sam, mei] = [(await begin(token, undefined, 'Sam')).body, (await begin(token, undefined, 'Mei')).body];
+    // As if Mei had started before the focus report existed.
+    await platform.env.DB.prepare('UPDATE attempts SET focus_agreed_at = NULL WHERE id = ?').bind(mei.id).run();
+    clock += 60_000;
+    await call('POST', `/attempts/${sam.id}/absences`, sam.key, { absences: [away(10_000, 15_000)] });
+    const focusOf = async (name: string) => (await dashboard(id, teacher)).students.find((s) => s.name === `Guest: ${name}`)!.focus;
+    expect(await focusOf('Sam')).toBeNull();
+    for (const w of [sam, mei]) await call('POST', `/attempts/${w.id}/submit`, w.key, progress({}));
+    expect(await focusOf('Sam')).toEqual({ times: 1, totalSeconds: 5 });
+    expect(await focusOf('Mei')).toBeNull();
+    const work = (await call('GET', `/assignments/${id}/work/${sam.id}`, undefined, undefined, teacher)).body as StudentWork;
+    expect(work.result!.focus!.away).toEqual([{ start: 10, seconds: 5 }]);
+    // Deleting the assignment keeps the student's own report.
+    await call('POST', `/assignments/${id}/delete`, undefined, undefined, teacher);
+    expect(((await call('GET', `/attempts/${sam.id}/result`, sam.key)).body as TestResult).focus).toMatchObject({ times: 1 });
+  });
+
+  it("deleting a student's account deletes the absences too", async () => {
+    const student = await signUp();
+    const own = (await call('POST', '/attempts', undefined, { testId: 1, focus: true }, student)).body as { id: string };
+    await call('POST', `/attempts/${own.id}/absences`, undefined, { absences: [away(0, 0)] }, student);
+    await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(student).run();
+    expect(await platform.env.DB.prepare('SELECT * FROM absences WHERE attempt_id = ?').bind(own.id).first()).toBeNull();
   });
 });

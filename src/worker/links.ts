@@ -57,12 +57,15 @@ export function linkRoutes({ mocks, now }: Deps) {
     if (c.get('userId') && !user) return c.json({ error: 'no_profile' }, 409);
     if (user?.id === link.teacher_id) return c.json({ error: 'own_link' }, 409);
 
+    const body = (await c.req.json().catch(() => null)) as { focus?: unknown } | null;
     let guestName: string | null = null;
     if (!user) {
-      guestName = readNickname(await c.req.json().catch(() => null));
+      guestName = readNickname(body);
       if (!guestName) return c.json({ error: 'bad_nickname' }, 400);
     }
-    const work = { testId: link.test_id, userId: user?.id ?? null, assignmentId: link.id, guestName };
+    // The teacher gets a focus report, so the student has to agree to it first.
+    if (body?.focus !== true) return c.json({ error: 'consent_needed' }, 400);
+    const work = { testId: link.test_id, userId: user?.id ?? null, assignmentId: link.id, guestName, focus: true };
     const started = await startWork(c.env.DB, TABLES[link.kind], work, now());
     if (started) return c.json({ ...started, kind: link.kind } satisfies Started, 201);
     const before = await earlier(c.env.DB, link, user?.id);

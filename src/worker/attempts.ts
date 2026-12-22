@@ -2,8 +2,9 @@ import { Hono } from 'hono';
 import { toPublicTest } from '../shared/content';
 import { markTest } from '../shared/marking';
 import { acceptsAnswers, secondsUsed } from '../shared/timer';
-import type { Answers, AttemptState, Mock } from '../shared/types';
+import type { Answers, AttemptState, Mock, TestResult } from '../shared/types';
 import { findOwned, type AppEnv, type Deps, type OwnedRow } from './context';
+import { focusState, reportFor, saveAbsences } from './focus';
 import { startWork } from './start';
 import { readProgress } from './validate';
 
@@ -30,10 +31,10 @@ export function attemptRoutes({ mocks, now }: Deps) {
   const app = new Hono<AppEnv & { Variables: { attempt: AttemptRow; mock: Mock } }>();
 
   app.post('/', async (c) => {
-    const body = (await c.req.json().catch(() => null)) as { testId?: unknown } | null;
+    const body = (await c.req.json().catch(() => null)) as { testId?: unknown; focus?: unknown } | null;
     const mock = mocks.find((m) => m.id === body?.testId);
     if (!mock) return c.json({ error: 'no_such_test' }, 400);
-    const work = { testId: mock.id, userId: c.get('user')?.id ?? null };
+    const work = { testId: mock.id, userId: c.get('user')?.id ?? null, focus: body?.focus === true };
     return c.json(await startWork(c.env.DB, 'attempts', work, now()), 201);
   });
 
@@ -48,7 +49,7 @@ export function attemptRoutes({ mocks, now }: Deps) {
 
   const isFinished = (a: AttemptRow) => a.submitted_at !== null || !acceptsAnswers(a.deadline, now());
 
-  app.get('/:id/state', (c) => {
+  app.get('/:id/state', async (c) => {
     const a = c.get('attempt');
     const state: AttemptState = {
       id: a.id,
@@ -59,6 +60,7 @@ export function attemptRoutes({ mocks, now }: Deps) {
       deadline: a.deadline,
       serverNow: now(),
       finished: isFinished(a),
+      focus: await focusState(c.env.DB, 'attempts', a),
     };
     return c.json(state);
   });
@@ -80,6 +82,11 @@ export function attemptRoutes({ mocks, now }: Deps) {
     return saved ? c.json({ savedAt: now() }) : c.json({ error: 'time_up' }, 409);
   });
 
+  app.post('/:id/absences', async (c) => {
+    const problem = await saveAbsences(c.env.DB, 'attempts', c.get('attempt'), await c.req.json().catch(() => null), now());
+    return problem ? c.json({ error: problem }, problem === 'bad_absences' ? 400 : 409) : c.json({ ok: true });
+  });
+
   app.post('/:id/submit', async (c) => {
     const a = c.get('attempt');
     const progress = readProgress(await c.req.json().catch(() => null), c.get('mock'));
@@ -99,7 +106,8 @@ export function attemptRoutes({ mocks, now }: Deps) {
     const answers = JSON.parse(a.answers) as Answers;
     const flags = JSON.parse(a.flags) as number[];
     const { finishedAt } = await finishAttempt(c.env.DB, a, mock, now(), answers, flags);
-    return c.json(markTest(mock, answers, flags, secondsUsed(a.started_at, finishedAt)));
+    const focus = await reportFor(c.env.DB, 'attempts', { ...a, submitted_at: finishedAt });
+    return c.json({ ...markTest(mock, answers, flags, secondsUsed(a.started_at, finishedAt)), focus } satisfies TestResult);
   });
 
   return app;

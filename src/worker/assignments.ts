@@ -6,6 +6,7 @@ import { countWords } from '../shared/words';
 import type { AttemptRow } from './attempts';
 import { needsTeacher, TABLES, type AppEnv, type Deps, type OwnedRow } from './context';
 import { toEssayState, type EssayRow } from './essays';
+import { reportFor, reportsFor } from './focus';
 import { newKey } from './keys';
 import { readAssignment } from './validate';
 
@@ -120,11 +121,20 @@ export function assignmentRoutes({ mocks, now }: Deps) {
     const detail: AssignmentDetail = { assignment: toAssignment(a), students: [], questions: [] };
     const basics = (row: WorkRow): StudentRow => {
       const finished = isFinished(row);
-      return { id: row.id, name: shownName(row), startedAt: row.started_at, finished, secondsUsed: finished ? timeUsed(row) : null, score: null, words: null };
+      return { id: row.id, name: shownName(row), startedAt: row.started_at, finished, secondsUsed: finished ? timeUsed(row) : null, score: null, words: null, focus: null };
+    };
+    /** Fills in the focus column, for finished work only. */
+    const addFocus = async (rows: WorkRow[]) => {
+      const reports = await reportsFor(c.env.DB, TABLES[a.kind], a.id, rows.filter(isFinished));
+      for (const student of detail.students) {
+        const report = reports.get(student.id);
+        if (report) student.focus = { times: report.times, totalSeconds: report.totalSeconds };
+      }
     };
     if (a.kind === 'writing') {
       const { results } = await work<WorkRow & EssayRow>(c.env.DB, a);
       detail.students = results.map((row) => ({ ...basics(row), words: isFinished(row) ? [countWords(row.task1), countWords(row.task2)] : null }));
+      await addFocus(results);
     } else {
       const { results } = await work<WorkRow & AttemptRow>(c.env.DB, a);
       const finished: Answers[] = [];
@@ -135,6 +145,7 @@ export function assignmentRoutes({ mocks, now }: Deps) {
         return { ...basics(row), score: row.score ?? scoreOf(mock, answers) };
       });
       detail.questions = questionStats(mock, finished);
+      await addFocus(results);
     }
     return c.json(detail);
   });
@@ -147,10 +158,11 @@ export function assignmentRoutes({ mocks, now }: Deps) {
     if (!row) return c.json({ error: 'not_found' }, 404);
     if (!isFinished(row)) return c.json({ error: 'not_finished' }, 409);
     const answer: StudentWork = { name: shownName(row), assignment: a.name, result: null, essay: null };
-    if (a.kind === 'writing') answer.essay = toEssayState(row as WorkRow & EssayRow, mock, now(), true);
+    const focus = await reportFor(c.env.DB, TABLES[a.kind], row);
+    if (a.kind === 'writing') answer.essay = { ...toEssayState(row as WorkRow & EssayRow, mock, now(), true), report: focus };
     else {
       const { answers } = row as WorkRow & AttemptRow;
-      answer.result = markTest(mock, JSON.parse(answers), [], timeUsed(row)); // flags are the student's own notes
+      answer.result = { ...markTest(mock, JSON.parse(answers), [], timeUsed(row)), focus }; // flags are the student's own notes
     }
     return c.json(answer);
   });

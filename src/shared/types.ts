@@ -66,6 +66,7 @@ export interface AttemptState {
   /** The server's clock, so a wrong clock on the student's device doesn't matter. */
   serverNow: number;
   finished: boolean;
+  focus: FocusState | null;
 }
 
 export interface MarkedQuestion {
@@ -90,7 +91,8 @@ export interface Tally {
   total: number;
 }
 
-export interface TestResult {
+/** What marking gives; the focus report is added to it. */
+export interface MarkedTest {
   testId: number;
   score: number;
   total: number;
@@ -98,6 +100,10 @@ export interface TestResult {
   passages: (Tally & { title: string; paras: Passage['paras'] })[];
   types: (Tally & { type: QuestionType })[];
   questions: MarkedQuestion[];
+}
+
+export interface TestResult extends MarkedTest {
+  focus: FocusReport | null;
 }
 
 // ---------- Writing ----------
@@ -122,6 +128,33 @@ export interface EssayState {
   deadline: number;
   serverNow: number;
   finished: boolean;
+  focus: FocusState | null;
+  /** Only once it's finished. */
+  report: FocusReport | null;
+}
+
+// ---------- Focus report ----------
+/** One time the student left the test screen. Milliseconds, on the server's clock. */
+export interface Absence {
+  leftAt: number;
+  /** Null while they're still away. */
+  returnedAt: number | null;
+}
+
+/** During a test. Null instead of this means: the student didn't agree, so don't record. */
+export interface FocusState {
+  /** When the student left, for absences that haven't ended yet. */
+  open: number[];
+}
+
+export interface FocusReport {
+  times: number;
+  totalSeconds: number;
+  longestSeconds: number;
+  /** Each absence, in seconds from the start of the test. */
+  away: { start: number; seconds: number }[];
+  /** How long the test took. */
+  testSeconds: number;
 }
 
 // ---------- Accounts ----------
@@ -176,6 +209,8 @@ export interface StudentRow {
   score: number | null;
   /** Words written in Task 1 and Task 2. */
   words: [number, number] | null;
+  /** Null while they're working, or if nothing was recorded. */
+  focus: Pick<FocusReport, 'times' | 'totalSeconds'> | null;
 }
 
 export interface QuestionStat {

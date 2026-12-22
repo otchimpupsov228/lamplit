@@ -31,6 +31,8 @@ export interface OwnedRow {
   started_at: number;
   deadline: number;
   submitted_at: number | null;
+  /** When the student agreed to the focus report. Null: nothing is recorded. */
+  focus_agreed_at: number | null;
 }
 
 export interface AppEnv {

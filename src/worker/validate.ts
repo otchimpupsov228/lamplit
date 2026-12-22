@@ -1,5 +1,5 @@
 import { allQuestions } from '../shared/content';
-import type { Answers, Essay, Mock, NewAssignment, User } from '../shared/types';
+import type { Absence, Answers, Essay, Mock, NewAssignment, User } from '../shared/types';
 import { MAX_ESSAY_CHARS } from '../shared/words';
 
 // Never trust what a browser sends: anyone can send anything to an API.
@@ -63,4 +63,16 @@ export function readKeys(list: unknown): { id: string; key: string }[] | null {
   if (!Array.isArray(list) || list.length > 50) return null;
   const ok = list.every((x) => typeof x?.id === 'string' && typeof x?.key === 'string' && x.id.length <= 64 && x.key.length <= 64);
   return ok ? list.map(({ id, key }) => ({ id, key })) : null;
+}
+
+/** Times come from the student's browser. Its clock follows ours, but not to the millisecond. */
+const CLOCK_SLACK_MS = 10_000;
+
+/** A list of 1 to 50 absences between the start of the test and now. */
+export function readAbsences(body: unknown, startedAt: number, now: number): Absence[] | null {
+  const list = (body as { absences?: unknown } | null)?.absences;
+  if (!Array.isArray(list) || list.length < 1 || list.length > 50) return null;
+  const isTime = (t: unknown, from: number): t is number => Number.isInteger(t) && (t as number) >= from && (t as number) <= now + CLOCK_SLACK_MS;
+  const ok = list.every((x) => isTime(x?.leftAt, startedAt - CLOCK_SLACK_MS) && (x.returnedAt === null || isTime(x.returnedAt, x.leftAt)));
+  return ok ? list.map(({ leftAt, returnedAt }) => ({ leftAt, returnedAt })) : null;
 }

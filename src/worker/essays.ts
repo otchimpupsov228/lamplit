@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { acceptsAnswers } from '../shared/timer';
 import type { EssayState, Mock } from '../shared/types';
 import { findOwned, type AppEnv, type Deps, type OwnedRow } from './context';
+import { focusState, reportFor, saveAbsences } from './focus';
 import { startWork } from './start';
 import { readEssay } from './validate';
 
@@ -19,6 +20,8 @@ export const toEssayState = (e: EssayRow, { task1, task2 }: Mock, serverNow: num
   deadline: e.deadline,
   serverNow,
   finished,
+  focus: null,
+  report: null,
 });
 
 /** Writing: start, save, hand in. Essays are stored as written and never graded. */
@@ -26,10 +29,10 @@ export function essayRoutes({ mocks, now }: Deps) {
   const app = new Hono<AppEnv & { Variables: { essay: EssayRow; mock: Mock } }>();
 
   app.post('/', async (c) => {
-    const body = (await c.req.json().catch(() => null)) as { testId?: unknown } | null;
+    const body = (await c.req.json().catch(() => null)) as { testId?: unknown; focus?: unknown } | null;
     const mock = mocks.find((m) => m.id === body?.testId);
     if (!mock) return c.json({ error: 'no_such_test' }, 400);
-    const work = { testId: mock.id, userId: c.get('user')?.id ?? null };
+    const work = { testId: mock.id, userId: c.get('user')?.id ?? null, focus: body?.focus === true };
     return c.json(await startWork(c.env.DB, 'essays', work, now()), 201);
   });
 
@@ -44,9 +47,12 @@ export function essayRoutes({ mocks, now }: Deps) {
 
   const isFinished = (e: EssayRow) => e.submitted_at !== null || !acceptsAnswers(e.deadline, now());
 
-  app.get('/:id/state', (c) => {
+  app.get('/:id/state', async (c) => {
     const e = c.get('essay');
-    return c.json(toEssayState(e, c.get('mock'), now(), isFinished(e)));
+    const state = toEssayState(e, c.get('mock'), now(), isFinished(e));
+    if (state.finished) state.report = await reportFor(c.env.DB, 'essays', e);
+    else state.focus = await focusState(c.env.DB, 'essays', e);
+    return c.json(state);
   });
 
   /** One statement saves the text and, when handing in, also closes the essay. */
@@ -65,6 +71,11 @@ export function essayRoutes({ mocks, now }: Deps) {
     const outcome = await save(c.env.DB, c.get('essay'), await c.req.json().catch(() => null), null);
     if (outcome === 'saved') return c.json({ savedAt: now() });
     return c.json({ error: outcome }, outcome === 'bad_essay' ? 400 : 409);
+  });
+
+  app.post('/:id/absences', async (c) => {
+    const problem = await saveAbsences(c.env.DB, 'essays', c.get('essay'), await c.req.json().catch(() => null), now());
+    return problem ? c.json({ error: problem }, problem === 'bad_absences' ? 400 : 409) : c.json({ ok: true });
   });
 
   app.post('/:id/submit', async (c) => {

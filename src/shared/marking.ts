@@ -1,5 +1,5 @@
 import { allQuestions, SUMMARY_GAP } from './content';
-import type { Answers, Group, MarkedQuestion, Mock, Question, QuestionStat, QuestionType, Tally, TestResult } from './types';
+import type { Answers, Group, MarkedQuestion, Mock, Question, QuestionStat, QuestionType, Tally, MarkedTest } from './types';
 
 // Pure functions that check answers and work out the score.
 
@@ -52,7 +52,7 @@ const tally = (questions: MarkedQuestion[]): Tally => ({
 });
 
 /** Marks a whole test. */
-export function markTest(mock: Mock, answers: Answers, flags: number[], secondsUsed: number): TestResult {
+export function markTest(mock: Mock, answers: Answers, flags: number[], secondsUsed: number): MarkedTest {
   const questions: MarkedQuestion[] = allQuestions(mock).map(({ q, group, passage }) => {
     const yours = (answers[q.n] ?? '').trim();
     return {
