@@ -1,0 +1,21 @@
+{
+  // Cloudflare settings. The Worker answers /api/*; everything else is the website.
+  "name": "lamplit",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    // Unknown paths (like /test/abc) open the app, which has its own router.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lamplit",
+      // Placeholder: local development doesn't need a real id. It's replaced
+      // when the online database is created (an id is not a secret).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
