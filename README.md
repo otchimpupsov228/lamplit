@@ -14,8 +14,9 @@ questions most of the class missed.
 
 Lamplit is not affiliated with any exam provider.
 
-> **Status: Milestone 3 of 6.** Reading, writing, accounts, progress and teacher
-> links are built. Still to come: the focus report and the online version.
+> **Status: Milestone 4 of 6.** Reading, writing, accounts, progress, teacher links
+> and the focus report are built. Still to come: a privacy page, deleting your
+> account, and the online version.
 
 ## Run it
 
@@ -74,6 +75,11 @@ src/client                               src/worker                     migratio
 - **Teachers see names, never email addresses.** The link page lists exactly what
   the teacher can see before the student starts. If the teacher deletes the
   assignment, the students keep their work.
+- **The focus report asks first.** A teacher's test only starts after the student
+  agrees to it; alone, it's optional and off. It stores when the student left the
+  test screen and came back, never what they opened. There is no camera, microphone
+  or screenshot. Hiding the page and losing the window focus at the same time count
+  as one absence, and anything under a second is ignored.
 - **No passwords.** [Clerk](https://clerk.com) emails a sign-in code. The Worker
   checks the signature on Clerk's token for every request that needs an account.
   The database stores a Clerk ID, a name and a role, but no email address.
@@ -85,6 +91,10 @@ src/client                               src/worker                     migratio
 Limits: 50 assignments per teacher, 200 students per link, one try per student on
 each link. A guest's one try is only remembered by their browser, so a guest could
 start again in another one.
+
+The focus report is a hint, not proof of cheating. A phone call or the browser's own
+search counts as leaving, a second phone on the desk is never noticed, and someone
+technical could block the recording in their own browser.
 
 The tests themselves are in `data/mocks.json`. Because this repository is public,
 the answers can be looked up there. That's fine for practice, but it means a
