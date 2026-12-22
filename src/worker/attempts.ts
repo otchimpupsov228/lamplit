@@ -4,6 +4,7 @@ import { markTest } from '../shared/marking';
 import { acceptsAnswers, secondsUsed } from '../shared/timer';
 import type { Answers, AttemptState, Mock, TestResult } from '../shared/types';
 import { findOwned, type AppEnv, type Deps, type OwnedRow } from './context';
+import { deleteGuestWork } from './delete';
 import { focusState, reportFor, saveAbsences } from './focus';
 import { startWork } from './start';
 import { readProgress } from './validate';
@@ -108,6 +109,11 @@ export function attemptRoutes({ mocks, now }: Deps) {
     const { finishedAt } = await finishAttempt(c.env.DB, a, mock, now(), answers, flags);
     const focus = await reportFor(c.env.DB, 'attempts', { ...a, submitted_at: finishedAt });
     return c.json({ ...markTest(mock, answers, flags, secondsUsed(a.started_at, finishedAt)), focus } satisfies TestResult);
+  });
+
+  app.post('/:id/delete', async (c) => {
+    const deleted = await deleteGuestWork(c.env.DB, 'attempts', c.get('attempt'));
+    return deleted ? c.json({ ok: true }) : c.json({ error: 'in_account' }, 409);
   });
 
   return app;

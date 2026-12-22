@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { acceptsAnswers } from '../shared/timer';
 import type { EssayState, Mock } from '../shared/types';
 import { findOwned, type AppEnv, type Deps, type OwnedRow } from './context';
+import { deleteGuestWork } from './delete';
 import { focusState, reportFor, saveAbsences } from './focus';
 import { startWork } from './start';
 import { readEssay } from './validate';
@@ -84,6 +85,11 @@ export function essayRoutes({ mocks, now }: Deps) {
     if (outcome === 'bad_essay') return c.json({ error: outcome }, 400);
     // Too late? The text saved in time stays, and the essay is over either way.
     return c.json({ ok: true });
+  });
+
+  app.post('/:id/delete', async (c) => {
+    const deleted = await deleteGuestWork(c.env.DB, 'essays', c.get('essay'));
+    return deleted ? c.json({ ok: true }) : c.json({ error: 'in_account' }, 409);
   });
 
   return app;

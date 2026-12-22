@@ -1,11 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getPlatformProxy } from 'wrangler';
+import { guestCutoff } from '../src/shared/keep';
 import { GRACE_MS, TEST_MS } from '../src/shared/timer';
 import type { AssignmentDetail, AttemptState, EssayState, History, LinkInfo, StudentWork, TestResult } from '../src/shared/types';
 import { createApp } from '../src/worker/app';
 import { MAX_ASSIGNMENTS } from '../src/worker/assignments';
 import { MAX_ABSENCES } from '../src/worker/focus';
+import { deleteOldGuestWork } from '../src/worker/delete';
 import { addressGroup } from '../src/worker/limit';
 import { MAX_PER_LINK } from '../src/worker/start';
 import { mocks } from './helpers';
@@ -415,7 +417,7 @@ describe('when an assignment or an account goes away', () => {
     for (const what of ['account', 'assignment'] as const) {
       it(`deleting a teacher's ${what} leaves the ${kind} work with the students`, async () => {
         const { teacher, student, id, token, guest, own } = await classroom(kind);
-        if (what === 'account') await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(teacher).run();
+        if (what === 'account') expect((await call('POST', '/me/delete', undefined, undefined, teacher)).status).toBe(200);
         else expect((await call('POST', `/assignments/${id}/delete`, undefined, undefined, teacher)).status).toBe(200);
 
         expect(await platform.env.DB.prepare('SELECT * FROM assignments WHERE id = ?').bind(id).first()).toBeNull();
@@ -432,7 +434,7 @@ describe('when an assignment or an account goes away', () => {
 
   it("deleting a student's account removes their work from the teacher's dashboard", async () => {
     const { teacher, student, id } = await classroom('reading');
-    await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(student).run();
+    await call('POST', '/me/delete', undefined, undefined, student);
     expect((await dashboard(id, teacher)).students.map((s) => s.name)).toEqual(['Guest: Sam']);
   });
 });
@@ -547,7 +549,73 @@ describe('the focus report', () => {
     const student = await signUp();
     const own = (await call('POST', '/attempts', undefined, { testId: 1, focus: true }, student)).body as { id: string };
     await call('POST', `/attempts/${own.id}/absences`, undefined, { absences: [away(0, 0)] }, student);
-    await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(student).run();
+    await call('POST', '/me/delete', undefined, undefined, student);
     expect(await platform.env.DB.prepare('SELECT * FROM absences WHERE attempt_id = ?').bind(own.id).first()).toBeNull();
   });
+});
+
+describe('deleting data', () => {
+  const count = async (table: string, where: string, value: string | number) =>
+    (await platform.env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${where}`).bind(value).first<{ n: number }>())!.n;
+  const away = { absences: [{ leftAt: START, returnedAt: START }] };
+
+  it('an account goes with everything in it, and nobody else loses anything', async () => {
+    const [mine, other] = [await signUp(), await signUp()];
+    for (const user of [mine, other]) {
+      for (const table of ['attempts', 'essays']) {
+        const { id } = (await call('POST', `/${table}`, undefined, { testId: 1, focus: true }, user)).body;
+        await call('POST', `/${table}/${id}/absences`, undefined, away, user);
+      }
+    }
+    const absences = async (user: string) =>
+      (await count('absences', 'attempt_id IN (SELECT id FROM attempts WHERE user_id = ?)', user)) + (await count('absences', 'essay_id IN (SELECT id FROM essays WHERE user_id = ?)', user));
+    const all = (await platform.env.DB.prepare('SELECT COUNT(*) AS n FROM absences').first<{ n: number }>())!.n;
+    expect(await absences(mine)).toBe(2);
+
+    expect((await call('POST', '/me/delete', undefined, undefined, mine)).status).toBe(200);
+    expect([await count('users', 'id = ?', mine), await count('attempts', 'user_id = ?', mine), await count('essays', 'user_id = ?', mine)]).toEqual([0, 0, 0]);
+    expect((await platform.env.DB.prepare('SELECT COUNT(*) AS n FROM absences').first<{ n: number }>())!.n).toBe(all - 2);
+    expect([await count('users', 'id = ?', other), await count('attempts', 'user_id = ?', other), await absences(other)]).toEqual([1, 1, 2]);
+    // Asking again does no harm.
+    expect((await call('POST', '/me/delete', undefined, undefined, mine)).status).toBe(200);
+  });
+
+  it('needs a sign-in', async () => {
+    expect((await call('POST', '/me/delete')).status).toBe(401);
+  });
+
+  for (const table of ['attempts', 'essays'] as const) {
+    it(`${table}: a guest can delete their own, only with the key`, async () => {
+      const begin = async () => (await call('POST', `/${table}`, undefined, { testId: 1, focus: true })).body as { id: string; key: string };
+      const [a, b] = [await begin(), await begin()];
+      await call('POST', `/${table}/${a.id}/absences`, a.key, away);
+      expect((await call('POST', `/${table}/${a.id}/delete`)).status).toBe(404);
+      expect((await call('POST', `/${table}/${a.id}/delete`, b.key)).status).toBe(404);
+      expect((await call('POST', `/${table}/${a.id}/delete`, a.key)).status).toBe(200);
+      expect((await call('GET', `/${table}/${a.id}/state`, a.key)).status).toBe(404);
+      expect(await count('absences', table === 'attempts' ? 'attempt_id = ?' : 'essay_id = ?', a.id)).toBe(0);
+      expect((await call('GET', `/${table}/${b.id}/state`, b.key)).status).toBe(200);
+    });
+
+    it(`${table}: a student with an account cannot delete one test to try a link again`, async () => {
+      const [teacher, student] = [await signUp('teacher'), await signUp()];
+      const { token } = await assign(teacher, table === 'attempts' ? 'reading' : 'writing');
+      const { id } = (await begin(token, student)).body;
+      expect((await call('POST', `/${table}/${id}/delete`, undefined, undefined, student)).status).toBe(409);
+      expect((await call('POST', `/${table}/${id}/delete`, undefined, undefined, teacher)).status).toBe(404);
+      expect((await call('GET', `/${table}/${id}/state`, undefined, undefined, student)).status).toBe(200);
+    });
+
+    it(`${table}: only guest work older than 90 days is deleted automatically`, async () => {
+      const student = await signUp();
+      const make = async (startedAt: number, user?: string) => {
+        clock = startedAt;
+        return (await call('POST', `/${table}`, undefined, { testId: 1 }, user)).body.id as string;
+      };
+      const cutoff = guestCutoff(START);
+      const [old, recent, account] = [await make(cutoff - 1), await make(cutoff), await make(cutoff - 1, student)];
+      await deleteOldGuestWork(platform.env.DB, START);
+      expect([await count(table, 'id = ?', old), await count(table, 'id = ?', recent), await count(table, 'id = ?', account)]).toEqual([0, 1, 1]);
+    });
+  }
 });

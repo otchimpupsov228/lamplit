@@ -4,6 +4,7 @@ import { acceptsAnswers } from '../shared/timer';
 import type { History, QuestionType, Tally, User } from '../shared/types';
 import { finishAttempt, type AttemptRow } from './attempts';
 import { needsAccount, type AppEnv, type Deps, type OwnedRow } from './context';
+import { deleteAccount } from './delete';
 import { hashKey } from './keys';
 import { readKeys, readUser } from './validate';
 
@@ -32,6 +33,15 @@ export function meRoutes({ mocks, now }: Deps) {
       .bind(userId, user.name, user.role, now())
       .run();
     return meta.changes > 0 ? c.json({ user }, 201) : c.json({ error: 'already_exists' }, 409);
+  });
+
+  // Works without a profile too, so trying again after a lost connection is fine.
+  // The sign-in itself, with the email address, is deleted by the browser at Clerk.
+  app.post('/delete', async (c) => {
+    const userId = c.get('userId');
+    if (!userId) return c.json({ error: 'sign_in_first' }, 401);
+    await deleteAccount(c.env.DB, userId);
+    return c.json({ ok: true });
   });
 
   // Moves tests taken as a guest on this device into the account. Each one needs
