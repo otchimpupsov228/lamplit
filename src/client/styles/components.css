@@ -258,7 +258,7 @@
 }
 
 .modal p + p,
-.modal p + div {
+.modal p + div:not(.modal-actions) {
   margin-top: var(--s2);
 }
 
