@@ -1,11 +1,9 @@
 import type { Mark } from '../shared/highlights';
-import type { Essay } from '../shared/types';
+import type { Essay, Kind } from '../shared/types';
 import type { AttemptKey, Progress } from './api';
 
 // What this browser remembers between visits: the keys to the attempts made
 // here, a backup of answers that haven't reached the server yet, and highlights.
-
-export type Kind = 'reading' | 'writing';
 
 /** A test or essay started here as a guest. (With an account, the server keeps the list.) */
 export interface SavedAttempt extends AttemptKey {

@@ -1,5 +1,5 @@
 import { allQuestions, SUMMARY_GAP } from './content';
-import type { Answers, Group, MarkedQuestion, Mock, Question, QuestionType, Tally, TestResult } from './types';
+import type { Answers, Group, MarkedQuestion, Mock, Question, QuestionStat, QuestionType, Tally, TestResult } from './types';
 
 // Pure functions that check answers and work out the score.
 
@@ -91,4 +91,37 @@ export function weakestType<T extends Tally>(types: T[]): T | null {
   // Same share? Then the one with more mistakes is the bigger problem.
   missed.sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - b.correct - (a.total - a.correct));
   return missed[0] ?? null;
+}
+
+/** Only the score: much less work than markTest, for when there are many tests to go through. */
+export const scoreOf = (mock: Mock, answers: Answers): number =>
+  allQuestions(mock).filter(({ q, group }) => isCorrect(group.type, q, answers[q.n])).length;
+
+/** For each question: how many students missed it, and which wrong answers were the most common. */
+export function questionStats(mock: Mock, students: Answers[]): QuestionStat[] {
+  return allQuestions(mock).map(({ q, group, passage }) => {
+    const wrong = new Map<string, { answer: string; count: number }>();
+    let blank = 0;
+    let missed = 0;
+    for (const answers of students) {
+      const given = (answers[q.n] ?? '').trim();
+      if (isCorrect(group.type, q, given)) continue;
+      missed++;
+      if (given === '') blank++;
+      else {
+        const same = wrong.get(normalise(given)) ?? { answer: withLabel(group, q, given), count: 0 };
+        wrong.set(normalise(given), { ...same, count: same.count + 1 });
+      }
+    }
+    return {
+      n: q.n,
+      passage,
+      type: group.type,
+      text: group.type === 'summary' ? summarySentence(group.summary ?? '', q.n) : (q.text ?? ''),
+      correct: withLabel(group, q, q.answer),
+      missed,
+      blank,
+      wrong: [...wrong.values()].sort((a, b) => b.count - a.count).slice(0, 3),
+    };
+  });
 }

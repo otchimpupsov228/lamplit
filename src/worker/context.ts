@@ -1,5 +1,5 @@
 import type { Context, MiddlewareHandler } from 'hono';
-import type { Mock, Role } from '../shared/types';
+import type { Kind, Mock, Role } from '../shared/types';
 import { hashKey } from './keys';
 
 // Things every group of routes needs: the types, and who may open what.
@@ -9,6 +9,8 @@ export interface Env {
   /** Both are public values, but they differ per copy of the app, so they're settings. */
   CLERK_PUBLISHABLE_KEY?: string;
   CLERK_JWT_KEY?: string;
+  /** Cloudflare's own counter of tries per address. */
+  LINK_LIMIT: RateLimit;
 }
 
 export interface UserRow {
@@ -16,6 +18,9 @@ export interface UserRow {
   name: string;
   role: Role;
 }
+
+/** Where each kind of work is stored. */
+export const TABLES = { reading: 'attempts', writing: 'essays' } as const satisfies Record<Kind, string>;
 
 /** The part that attempts and essays have in common. */
 export interface OwnedRow {
@@ -62,5 +67,12 @@ export async function findOwned<Row extends OwnedRow>(c: Pick<Context<AppEnv>, '
 /** For routes that only make sense with a finished account. */
 export const needsAccount: MiddlewareHandler<AppEnv> = async (c, next) => {
   if (!c.get('user')) return c.json({ error: 'sign_in_first' }, 401);
+  await next();
+};
+
+export const needsTeacher: MiddlewareHandler<AppEnv> = async (c, next) => {
+  const user = c.get('user');
+  if (!user) return c.json({ error: 'sign_in_first' }, 401);
+  if (user.role !== 'teacher') return c.json({ error: 'teachers_only' }, 403);
   await next();
 };

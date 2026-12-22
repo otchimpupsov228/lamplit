@@ -2,10 +2,12 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { toSummary } from '../shared/content';
 import type { Mock } from '../shared/types';
+import { assignmentRoutes } from './assignments';
 import { attemptRoutes } from './attempts';
 import { verifyUser } from './auth';
 import type { AppEnv, UserRow } from './context';
 import { essayRoutes } from './essays';
+import { linkRoutes } from './links';
 import { meRoutes } from './me';
 
 interface Options {
@@ -52,5 +54,7 @@ export function createApp(mocks: Mock[], { now = Date.now, verify = verifyUser }
   app.route('/attempts', attemptRoutes(deps));
   app.route('/essays', essayRoutes(deps));
   app.route('/me', meRoutes(deps));
+  app.route('/assignments', assignmentRoutes(deps));
+  app.route('/links', linkRoutes(deps));
   return app;
 }

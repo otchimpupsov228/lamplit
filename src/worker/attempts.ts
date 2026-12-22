@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { toPublicTest } from '../shared/content';
 import { markTest } from '../shared/marking';
-import { acceptsAnswers, deadlineFor, secondsUsed } from '../shared/timer';
+import { acceptsAnswers, secondsUsed } from '../shared/timer';
 import type { Answers, AttemptState, Mock } from '../shared/types';
 import { findOwned, type AppEnv, type Deps, type OwnedRow } from './context';
-import { hashKey, newKey } from './keys';
+import { startWork } from './start';
 import { readProgress } from './validate';
 
 export interface AttemptRow extends OwnedRow {
@@ -29,18 +29,12 @@ export async function finishAttempt(db: D1Database, a: AttemptRow, mock: Mock, n
 export function attemptRoutes({ mocks, now }: Deps) {
   const app = new Hono<AppEnv & { Variables: { attempt: AttemptRow; mock: Mock } }>();
 
-  // Starting a test: the server notes the time, so the browser can't change it.
   app.post('/', async (c) => {
     const body = (await c.req.json().catch(() => null)) as { testId?: unknown } | null;
     const mock = mocks.find((m) => m.id === body?.testId);
     if (!mock) return c.json({ error: 'no_such_test' }, 400);
-    const id = crypto.randomUUID();
-    const key = newKey();
-    const startedAt = now();
-    await c.env.DB.prepare('INSERT INTO attempts (id, key_hash, user_id, test_id, started_at, deadline) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(id, await hashKey(key), c.get('user')?.id ?? null, mock.id, startedAt, deadlineFor(startedAt))
-      .run();
-    return c.json({ id, key }, 201);
+    const work = { testId: mock.id, userId: c.get('user')?.id ?? null };
+    return c.json(await startWork(c.env.DB, 'attempts', work, now()), 201);
   });
 
   app.use('/:id/*', async (c, next) => {

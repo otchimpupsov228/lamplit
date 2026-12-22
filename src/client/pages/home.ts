@@ -1,11 +1,11 @@
 import '../styles/home.css';
 import { TYPE_LABELS } from '../../shared/content';
 import { TEST_MS } from '../../shared/timer';
-import type { History, TestSummary, User } from '../../shared/types';
+import type { History, Kind, TestSummary, User } from '../../shared/types';
 import { getAccount } from '../account';
 import { api } from '../api';
 import { go, type Page } from '../router';
-import { store, type Kind } from '../store';
+import { store } from '../store';
 import { trendView } from '../ui/charts';
 import { button, messageState, openModal, toast } from '../ui/components';
 import { h } from '../ui/h';

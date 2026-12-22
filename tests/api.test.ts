@@ -2,8 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getPlatformProxy } from 'wrangler';
 import { GRACE_MS, TEST_MS } from '../src/shared/timer';
-import type { AttemptState, EssayState, History, TestResult } from '../src/shared/types';
+import type { AssignmentDetail, AttemptState, EssayState, History, LinkInfo, StudentWork, TestResult } from '../src/shared/types';
 import { createApp } from '../src/worker/app';
+import { MAX_ASSIGNMENTS } from '../src/worker/assignments';
+import { addressGroup } from '../src/worker/limit';
+import { MAX_PER_LINK } from '../src/worker/start';
 import { mocks } from './helpers';
 
 // These run the real API against a real (temporary, in-memory) D1 database.
@@ -19,12 +22,18 @@ beforeAll(async () => {
   platform = await getPlatformProxy<{ DB: D1Database }>({ persist: false });
   for (const file of readdirSync('migrations').sort()) {
     const sql = readFileSync(`migrations/${file}`, 'utf8').replace(/--.*$/gm, '').replace(/\s+/g, ' ');
-    await platform.env.DB.exec(sql.replaceAll(';', ';\n').trim());
+    // One statement at a time. A trigger has semicolons inside, so it's matched whole.
+    for (const statement of sql.match(/\s*CREATE TRIGGER.*?END;|[^;]+;/g)!) await platform.env.DB.prepare(statement).run();
   }
 });
 afterAll(() => platform.dispose());
+// Stands in for Cloudflare's counter: allows `tries` more lookups per address.
+let tries: Record<string, number> = {};
+const LINK_LIMIT = { limit: async ({ key }: { key: string }) => ({ success: (tries[key] = (tries[key] ?? 1000) - 1) >= 0 }) };
+const env = () => ({ DB: platform.env.DB, LINK_LIMIT });
 beforeEach(() => {
   clock = START;
+  tries = {};
 });
 
 async function call(method: string, path: string, key?: string, body?: unknown, user?: string) {
@@ -34,7 +43,7 @@ async function call(method: string, path: string, key?: string, body?: unknown, 
   const res = await app.request(
     `/api${path}`,
     { method, headers, body: body === undefined ? undefined : JSON.stringify(body) },
-    platform.env,
+    env(),
   );
   return { status: res.status, body: (await res.json()) as any };
 }
@@ -139,7 +148,7 @@ describe('accounts', () => {
   it('refuses a bad token everywhere, even where guests are welcome', async () => {
     const headers = { Authorization: 'Bearer made-up' };
     for (const path of ['/api/me', '/api/tests', '/api/me/history']) {
-      expect((await app.request(path, { headers }, platform.env)).status).toBe(401);
+      expect((await app.request(path, { headers }, env())).status).toBe(401);
     }
   });
 
@@ -228,5 +237,201 @@ describe('essays', () => {
     for (const body of [null, {}, { task1: 'a' }, { task1: 1, task2: '' }, { task1: 'a'.repeat(10_001), task2: '' }]) {
       expect((await call('PUT', `/essays/${id}/text`, key, body)).status).toBe(400);
     }
+  });
+});
+
+/** Makes an assignment and returns its id and the random part of its link. */
+async function assign(teacher: string, kind = 'reading') {
+  const { id } = (await call('POST', '/assignments', undefined, { name: ' Class  9B ', kind, testId: 1 }, teacher)).body;
+  const list = (await call('GET', '/assignments', undefined, undefined, teacher)).body as { id: string; token: string }[];
+  return { id: id as string, token: list.find((a) => a.id === id)!.token };
+}
+const begin = (token: string, user?: string, nickname?: string) => call('POST', `/links/${token}/start`, undefined, { nickname }, user);
+const dashboard = async (id: string, teacher: string) =>
+  (await call('GET', `/assignments/${id}/dashboard`, undefined, undefined, teacher)).body as AssignmentDetail;
+
+describe('teacher links', () => {
+  it('lets a guest and a signed-in student take the test, and shows the teacher names and scores', async () => {
+    const teacher = await signUp('teacher');
+    const student = await signUp();
+    const { id, token } = await assign(teacher);
+    expect(token).toMatch(/^[\w-]{43}$/);
+    const info = (await call('GET', `/links/${token}/info`)).body as LinkInfo;
+    expect(info).toEqual({ name: 'Class 9B', teacher: 'Test Person', kind: 'reading', testId: 1, isMine: false, earlier: null });
+
+    const guest = (await begin(token, undefined, ' Sam ')).body;
+    clock += 60_000;
+    await call('POST', `/attempts/${guest.id}/submit`, guest.key, progress({ 1: 'TRUE', 2: 'TRUE' }));
+    const own = (await begin(token, student)).body;
+    expect(own.kind).toBe('reading');
+
+    const detail = await dashboard(id, teacher);
+    expect(detail.assignment).toMatchObject({ started: 2, finished: 1, closed: false });
+    expect(detail.students).toMatchObject([
+      { name: 'Test Person', finished: false, score: null, secondsUsed: null },
+      { name: 'Guest: Sam', finished: true, score: 1, secondsUsed: 60 },
+    ]);
+    expect(detail.questions[0]).toMatchObject({ n: 1, missed: 0, blank: 0, wrong: [] });
+    expect(detail.questions[1]).toMatchObject({ n: 2, missed: 1, blank: 0, wrong: [{ answer: 'TRUE', count: 1 }] });
+    expect(detail.questions[2]).toMatchObject({ n: 3, missed: 1, blank: 1 });
+    // Exactly these fields, so an account id, key or email can't slip in later.
+    for (const row of detail.students) {
+      expect(Object.keys(row).sort()).toEqual(['finished', 'id', 'name', 'score', 'secondsUsed', 'startedAt', 'words']);
+    }
+    expect(JSON.stringify(detail)).not.toContain(`"${student}"`);
+    expect(JSON.stringify(detail)).not.toContain('@');
+  });
+
+  it('shows one student\'s answers or essay to the teacher, once finished', async () => {
+    const teacher = await signUp('teacher');
+    const { id, token } = await assign(teacher, 'writing');
+    const guest = (await begin(token, undefined, 'Sam')).body;
+    const open = () => call('GET', `/assignments/${id}/work/${guest.id}`, undefined, undefined, teacher);
+    expect(await open()).toMatchObject({ status: 409, body: { error: 'not_finished' } });
+    await call('POST', `/essays/${guest.id}/submit`, guest.key, { task1: 'One two', task2: 'Three' });
+    expect((await open()).body as StudentWork).toMatchObject({ name: 'Guest: Sam', result: null, essay: { text: { task1: 'One two' } } });
+    expect((await dashboard(id, teacher)).students[0]!.words).toEqual([2, 1]);
+  });
+
+  it('counts a test nobody handed in as finished once its time is over', async () => {
+    const teacher = await signUp('teacher');
+    const { id, token } = await assign(teacher);
+    const guest = (await begin(token, undefined, 'Sam')).body;
+    await call('PUT', `/attempts/${guest.id}/answers`, guest.key, progress({ 1: 'TRUE' }));
+    clock = START + 2 * TEST_MS;
+    const detail = await dashboard(id, teacher);
+    expect(detail.assignment.finished).toBe(1);
+    expect(detail.students[0]).toMatchObject({ finished: true, score: 1, secondsUsed: 3600 });
+  });
+
+  it('a teacher can only see and change their own assignments', async () => {
+    const [owner, other, student] = [await signUp('teacher'), await signUp('teacher'), await signUp()];
+    const { id, token } = await assign(owner);
+    const guest = (await begin(token, undefined, 'Sam')).body;
+    await call('POST', `/attempts/${guest.id}/submit`, guest.key, progress({}));
+    const otherOwn = await assign(other);
+    const routes = [
+      ['GET', `/assignments/${id}/dashboard`],
+      ['GET', `/assignments/${id}/work/${guest.id}`],
+      ['POST', `/assignments/${id}/close`],
+      ['POST', `/assignments/${id}/open`],
+      ['POST', `/assignments/${id}/delete`],
+    ] as const;
+    for (const [method, path] of routes) {
+      expect((await call(method, path, undefined, undefined, other)).status, path).toBe(404);
+      expect((await call(method, path, undefined, undefined, student)).status, path).toBe(403);
+      expect((await call(method, path)).status, path).toBe(401);
+    }
+    // Another teacher's student can't be opened through an assignment of your own either.
+    expect((await call('GET', `/assignments/${otherOwn.id}/work/${guest.id}`, undefined, undefined, other)).status).toBe(404);
+    expect(((await call('GET', '/assignments', undefined, undefined, other)).body as unknown[]).length).toBe(1);
+    expect((await call('GET', '/assignments', undefined, undefined, student)).status).toBe(403);
+    expect((await dashboard(id, owner)).students).toHaveLength(1);
+  });
+
+  it('gives wrong, closed and deleted links exactly the same answer', async () => {
+    const teacher = await signUp('teacher');
+    const [closed, deleted] = [await assign(teacher), await assign(teacher)];
+    await call('POST', `/assignments/${closed.id}/close`, undefined, undefined, teacher);
+    await call('POST', `/assignments/${deleted.id}/delete`, undefined, undefined, teacher);
+    for (const token of ['made-up', 'A'.repeat(43), closed.token, deleted.token]) {
+      const expected = { status: 404, body: { error: 'no_such_link' } };
+      expect(await call('GET', `/links/${token}/info`)).toEqual(expected);
+      expect(await begin(token, undefined, 'Sam')).toEqual(expected);
+      expect(await begin(token, undefined, '')).toEqual(expected);
+    }
+    await call('POST', `/assignments/${closed.id}/open`, undefined, undefined, teacher);
+    expect((await call('GET', `/links/${closed.token}/info`)).status).toBe(200);
+  });
+
+  it('lets a student who already started finish after the link closes', async () => {
+    const teacher = await signUp('teacher');
+    const { id, token } = await assign(teacher);
+    const guest = (await begin(token, undefined, 'Sam')).body;
+    await call('POST', `/assignments/${id}/close`, undefined, undefined, teacher);
+    expect((await call('POST', `/attempts/${guest.id}/submit`, guest.key, progress({ 1: 'TRUE' }))).status).toBe(200);
+    expect((await dashboard(id, teacher)).students[0]!.score).toBe(1);
+  });
+
+  it('gives an account one try per link, even with two clicks at once', async () => {
+    const [teacher, student] = [await signUp('teacher'), await signUp()];
+    const { id, token } = await assign(teacher);
+    const [a, b] = await Promise.all([begin(token, student), begin(token, student)]);
+    expect(a.body.id).toBe(b.body.id);
+    expect(((await call('GET', `/links/${token}/info`, undefined, undefined, student)).body as LinkInfo).earlier).toEqual({ id: a.body.id, finished: false });
+    expect((await dashboard(id, teacher)).students).toHaveLength(1);
+    expect((await begin(token, teacher)).body).toEqual({ error: 'own_link' });
+    expect((await begin(token, 'no-profile')).body).toEqual({ error: 'no_profile' });
+  });
+
+  it('limits lookups per address, for good links and bad ones alike', async () => {
+    const { token } = await assign(await signUp('teacher'));
+    const from = (ip: string, t = token) => app.request(`/api/links/${t}/info`, { headers: { 'CF-Connecting-IP': ip } }, env());
+    tries['203.0.113.5'] = 2;
+    expect((await from('203.0.113.5', 'wrong')).status).toBe(404);
+    expect((await from('203.0.113.5')).status).toBe(200);
+    expect((await from('203.0.113.5')).status).toBe(429);
+    expect((await from('203.0.113.5', 'wrong')).status).toBe(429);
+    expect((await from('203.0.113.6')).status).toBe(200);
+  });
+
+  it('counts a whole IPv6 block as one address', () => {
+    expect(addressGroup('2001:db8:1:2:aaaa::1')).toBe(addressGroup('2001:db8:1:2:bbbb:0:0:9'));
+    expect(addressGroup('2001:db8::1')).toBe('2001:db8:0:0');
+    expect(addressGroup('2001:db8:1:3::1')).not.toBe(addressGroup('2001:db8:1:2::1'));
+    expect(addressGroup('203.0.113.5')).toBe('203.0.113.5');
+  });
+
+  it('refuses bad input and stops at the limits', async () => {
+    const teacher = await signUp('teacher');
+    const good = { name: 'A', kind: 'reading', testId: 1 };
+    for (const body of [null, {}, { ...good, name: ' ' }, { ...good, name: 'a'.repeat(61) }, { ...good, kind: 'maths' }, { ...good, testId: 99 }]) {
+      expect((await call('POST', '/assignments', undefined, body, teacher)).status).toBe(400);
+    }
+    const { id, token } = await assign(teacher);
+    for (const name of [undefined, '  ', 'a'.repeat(31)]) expect((await begin(token, undefined, name)).status).toBe(400);
+
+    const many = (count: number, sql: string) => platform.env.DB.prepare(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ${count}) ${sql}`);
+    await many(MAX_PER_LINK, "INSERT INTO attempts (id, key_hash, test_id, started_at, deadline, assignment_id, guest_name) SELECT 'full' || i, '', 1, 0, 0, ?, 'x' FROM n").bind(id).run();
+    expect((await begin(token, undefined, 'Sam')).body).toEqual({ error: 'link_full' });
+    await many(MAX_ASSIGNMENTS - 1, "INSERT INTO assignments (id, token, teacher_id, name, kind, test_id, created_at) SELECT 'as' || i, 'to' || i, ?, 'x', 'reading', 1, 0 FROM n").bind(teacher).run();
+    expect((await call('POST', '/assignments', undefined, good, teacher)).body).toEqual({ error: 'too_many_assignments' });
+  });
+});
+
+describe('when an assignment or an account goes away', () => {
+  /** A guest and a student who both finished a test through a teacher's link. */
+  async function classroom(kind: 'reading' | 'writing') {
+    const [teacher, student] = [await signUp('teacher'), await signUp()];
+    const { id, token } = await assign(teacher, kind);
+    const guest = (await begin(token, undefined, 'Sam')).body as { id: string; key: string };
+    const own = (await begin(token, student)).body as { id: string };
+    return { teacher, student, id, token, guest, own };
+  }
+  const table = { reading: 'attempts', writing: 'essays' } as const;
+
+  for (const kind of ['reading', 'writing'] as const) {
+    for (const what of ['account', 'assignment'] as const) {
+      it(`deleting a teacher's ${what} leaves the ${kind} work with the students`, async () => {
+        const { teacher, student, id, token, guest, own } = await classroom(kind);
+        if (what === 'account') await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(teacher).run();
+        else expect((await call('POST', `/assignments/${id}/delete`, undefined, undefined, teacher)).status).toBe(200);
+
+        expect(await platform.env.DB.prepare('SELECT * FROM assignments WHERE id = ?').bind(id).first()).toBeNull();
+        expect((await call('GET', `/links/${token}/info`)).status).toBe(404);
+        // Both students can still open their work...
+        expect((await call('GET', `/${table[kind]}/${guest.id}/state`, guest.key)).status).toBe(200);
+        expect((await call('GET', `/${table[kind]}/${own.id}/state`, undefined, undefined, student)).status).toBe(200);
+        // ...and nothing links it to the teacher any more, nor keeps the nickname.
+        const row = await platform.env.DB.prepare(`SELECT * FROM ${table[kind]} WHERE id = ?`).bind(guest.id).first();
+        expect(row).toMatchObject({ assignment_id: null, guest_name: null });
+      });
+    }
+  }
+
+  it("deleting a student's account removes their work from the teacher's dashboard", async () => {
+    const { teacher, student, id } = await classroom('reading');
+    await platform.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(student).run();
+    expect((await dashboard(id, teacher)).students.map((s) => s.name)).toEqual(['Guest: Sam']);
   });
 });

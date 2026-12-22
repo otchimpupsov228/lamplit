@@ -8,6 +8,10 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
+  // How often one internet address can try teacher links: 300 times a minute.
+  // That's high on purpose, because a whole school often shares one address. The
+  // links have 256 random bits, so even millions of tries a second find nothing.
+  "ratelimits": [{ "name": "LINK_LIMIT", "namespace_id": "1001", "simple": { "limit": 300, "period": 60 } }],
   "d1_databases": [
     {
       "binding": "DB",

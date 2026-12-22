@@ -1,14 +1,25 @@
 import { Hono } from 'hono';
-import { acceptsAnswers, deadlineFor } from '../shared/timer';
+import { acceptsAnswers } from '../shared/timer';
 import type { EssayState, Mock } from '../shared/types';
 import { findOwned, type AppEnv, type Deps, type OwnedRow } from './context';
-import { hashKey, newKey } from './keys';
+import { startWork } from './start';
 import { readEssay } from './validate';
 
-interface EssayRow extends OwnedRow {
+export interface EssayRow extends OwnedRow {
   task1: string;
   task2: string;
 }
+
+export const toEssayState = (e: EssayRow, { task1, task2 }: Mock, serverNow: number, finished: boolean): EssayState => ({
+  id: e.id,
+  testId: e.test_id,
+  task1,
+  task2,
+  text: { task1: e.task1, task2: e.task2 },
+  deadline: e.deadline,
+  serverNow,
+  finished,
+});
 
 /** Writing: start, save, hand in. Essays are stored as written and never graded. */
 export function essayRoutes({ mocks, now }: Deps) {
@@ -18,13 +29,8 @@ export function essayRoutes({ mocks, now }: Deps) {
     const body = (await c.req.json().catch(() => null)) as { testId?: unknown } | null;
     const mock = mocks.find((m) => m.id === body?.testId);
     if (!mock) return c.json({ error: 'no_such_test' }, 400);
-    const id = crypto.randomUUID();
-    const key = newKey();
-    const startedAt = now();
-    await c.env.DB.prepare('INSERT INTO essays (id, key_hash, user_id, test_id, started_at, deadline) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(id, await hashKey(key), c.get('user')?.id ?? null, mock.id, startedAt, deadlineFor(startedAt))
-      .run();
-    return c.json({ id, key }, 201);
+    const work = { testId: mock.id, userId: c.get('user')?.id ?? null };
+    return c.json(await startWork(c.env.DB, 'essays', work, now()), 201);
   });
 
   app.use('/:id/*', async (c, next) => {
@@ -40,18 +46,7 @@ export function essayRoutes({ mocks, now }: Deps) {
 
   app.get('/:id/state', (c) => {
     const e = c.get('essay');
-    const { task1, task2 } = c.get('mock');
-    const state: EssayState = {
-      id: e.id,
-      testId: e.test_id,
-      task1,
-      task2,
-      text: { task1: e.task1, task2: e.task2 },
-      deadline: e.deadline,
-      serverNow: now(),
-      finished: isFinished(e),
-    };
-    return c.json(state);
+    return c.json(toEssayState(e, c.get('mock'), now(), isFinished(e)));
   });
 
   /** One statement saves the text and, when handing in, also closes the essay. */

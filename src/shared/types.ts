@@ -146,3 +146,78 @@ export interface History {
   /** Right answers per question type, over the latest finished tests. */
   types: (Tally & { type: QuestionType })[];
 }
+
+// ---------- Teacher links ----------
+export type Kind = 'reading' | 'writing';
+
+export interface NewAssignment {
+  name: string;
+  kind: Kind;
+  testId: number;
+}
+
+export interface Assignment extends NewAssignment {
+  id: string;
+  /** The random part of the link. */
+  token: string;
+  createdAt: number;
+  closed: boolean;
+  started: number;
+  finished: number;
+}
+
+/** One student in the dashboard. Everything except the name and start is empty until they finish. */
+export interface StudentRow {
+  id: string;
+  name: string;
+  startedAt: number;
+  finished: boolean;
+  secondsUsed: number | null;
+  score: number | null;
+  /** Words written in Task 1 and Task 2. */
+  words: [number, number] | null;
+}
+
+export interface QuestionStat {
+  n: number;
+  passage: number;
+  type: QuestionType;
+  text: string;
+  correct: string;
+  /** Wrong or blank. */
+  missed: number;
+  blank: number;
+  /** The most common wrong answers. */
+  wrong: { answer: string; count: number }[];
+}
+
+export interface AssignmentDetail {
+  assignment: Assignment;
+  students: StudentRow[];
+  /** Over the finished tests only. Empty for writing. */
+  questions: QuestionStat[];
+}
+
+export interface StudentWork {
+  name: string;
+  assignment: string;
+  result: TestResult | null;
+  essay: EssayState | null;
+}
+
+/** What a student sees before starting. */
+export interface LinkInfo {
+  name: string;
+  teacher: string;
+  kind: Kind;
+  testId: number;
+  isMine: boolean;
+  earlier: { id: string; finished: boolean } | null;
+}
+
+/** The key is empty when the test belongs to an account. */
+export interface Started {
+  id: string;
+  key: string;
+  kind: Kind;
+}

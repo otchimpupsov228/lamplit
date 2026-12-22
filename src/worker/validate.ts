@@ -1,5 +1,5 @@
 import { allQuestions } from '../shared/content';
-import type { Answers, Essay, Mock, User } from '../shared/types';
+import type { Answers, Essay, Mock, NewAssignment, User } from '../shared/types';
 import { MAX_ESSAY_CHARS } from '../shared/words';
 
 // Never trust what a browser sends: anyone can send anything to an API.
@@ -34,12 +34,28 @@ export function readEssay(body: unknown): Essay | null {
   return task1.length <= MAX_ESSAY_CHARS && task2.length <= MAX_ESSAY_CHARS ? { task1, task2 } : null;
 }
 
+/** A one-line text without extra spaces, or null if it's empty or too long. */
+function readLine(value: unknown, max: number): string | null {
+  if (typeof value !== 'string') return null;
+  const clean = value.replace(/\s+/g, ' ').trim();
+  return clean.length >= 1 && clean.length <= max ? clean : null;
+}
+
+export const readNickname = (body: unknown) => readLine((body as { nickname?: unknown } | null)?.nickname, 30);
+
+export function readAssignment(body: unknown): NewAssignment | null {
+  if (typeof body !== 'object' || body === null) return null;
+  const { name, kind, testId } = body as Record<string, unknown>;
+  const clean = readLine(name, 60);
+  if (!clean || (kind !== 'reading' && kind !== 'writing') || typeof testId !== 'number') return null;
+  return { name: clean, kind, testId };
+}
+
 export function readUser(body: unknown): User | null {
   if (typeof body !== 'object' || body === null) return null;
   const { name, role } = body as Record<string, unknown>;
-  if (typeof name !== 'string' || (role !== 'student' && role !== 'teacher')) return null;
-  const clean = name.replace(/\s+/g, ' ').trim();
-  return clean.length >= 1 && clean.length <= 40 ? { name: clean, role } : null;
+  const clean = readLine(name, 40);
+  return clean && (role === 'student' || role === 'teacher') ? { name: clean, role } : null;
 }
 
 /** A list of up to 50 { id, key } pairs. */
