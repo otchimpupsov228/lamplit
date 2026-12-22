@@ -1,23 +1,20 @@
 import '../../styles/test.css';
 import type { AttemptState } from '../../../shared/types';
-import { api, ApiError } from '../../api';
+import { api, ApiError, type AttemptKey } from '../../api';
 import { go, type Page } from '../../router';
-import { store, type SavedAttempt } from '../../store';
+import { store } from '../../store';
 import { button, messageState, openModal, progressRing, tabs, toast } from '../../ui/components';
 import { h } from '../../ui/h';
+import { createAutosave } from '../../ui/autosave';
+import { createClock } from '../../ui/clock';
 import { icon, lamp } from '../../ui/icons';
 import { replay } from '../../ui/motion';
 import { themeButton } from '../../ui/theme';
-import { createAutosave } from './autosave';
 import { createHighlighter, passageView } from './passage';
 import { questionsView } from './questions';
 
-const WARNINGS = [10, 5, 1]; // minutes left
-const LOW_TIME_MS = 5 * 60 * 1000;
-
 export async function testPage(id: string): Promise<Page> {
-  const saved = store.attempt(id);
-  if (!saved) return missing();
+  const saved = store.keyFor(id);
   let state: AttemptState;
   try {
     state = await api.state(saved);
@@ -33,11 +30,11 @@ export async function testPage(id: string): Promise<Page> {
 }
 
 function missing(): Page {
-  const text = 'It was started in another browser, or this browser’s data was cleared.';
+  const text = 'It was started in another browser, or it belongs to an account you aren’t signed in to.';
   return { title: 'Test not found', node: messageState('This test isn’t on this device', text, button('Go to the tests', { href: '/' })) };
 }
 
-function testScreen(saved: SavedAttempt, state: AttemptState): Page {
+function testScreen(saved: AttemptKey, state: AttemptState): Page {
   const { test } = state;
   // Answers that never reached the server (a lost connection) are newer than the server's copy.
   const backup = store.backup(saved.id);
@@ -52,19 +49,18 @@ function testScreen(saved: SavedAttempt, state: AttemptState): Page {
   let current = 1;
   let passage = 0;
   let ending = false;
-  let clockOffset = state.serverNow - Date.now(); // the server's clock minus this device's clock
 
   const autosave = createAutosave({
-    attempt: saved,
-    read: progress,
-    onServerTime: (now) => (clockOffset = now - Date.now()),
+    send: (closing) => api.save(saved, progress(), closing),
+    keepCopy: () => store.setBackup(saved.id, progress()),
+    dropCopy: () => store.clearBackup(saved.id),
+    onServerTime: (now) => clock.sync(now),
     onTimeUp: () => void finish(),
   });
   if (backup) autosave.changed();
 
   // ---------- Top bar ----------
-  const clock = h('span.clock-time');
-  const clockBox = h('div.clock', { role: 'timer', 'aria-label': 'Time left' }, icon('clock'), clock);
+  const clock = createClock({ deadline: state.deadline, serverNow: state.serverNow, onTick: drawSaved, onEnd: () => void finish() });
   const ringLabel = h('span.ring-label');
   const ring = progressRing(44, 4, total, ringLabel);
   const savedText = h('span.saved');
@@ -77,7 +73,7 @@ function testScreen(saved: SavedAttempt, state: AttemptState): Page {
     null,
     h('a.logo.wide-only', { href: '/', 'aria-label': 'Lamplit. Leave the test; the timer keeps running' }, lamp()),
     h('h1.wide-only', null, `Test ${test.id}`),
-    clockBox,
+    clock.node,
     ring.node,
     h('span.bar-space'),
     savedText,
@@ -272,25 +268,10 @@ function testScreen(saved: SavedAttempt, state: AttemptState): Page {
     );
   }
 
-  // ---------- Time ----------
-  const timeLeft = () => state.deadline - (Date.now() + clockOffset);
-  let warned = timeLeft();
-
-  function tick(): void {
-    const left = timeLeft();
-    const seconds = Math.max(0, Math.ceil(left / 1000));
-    clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-    clockBox.classList.toggle('is-low', left <= LOW_TIME_MS);
+  function drawSaved(): void {
     savedText.textContent = autosave.status();
     savedText.classList.toggle('has-failed', autosave.hasFailed());
-    // Said once each (also by screen readers), not every second.
-    for (const minutes of WARNINGS) {
-      if (left <= minutes * 60_000 && warned > minutes * 60_000) toast(minutes === 1 ? '1 minute left' : `${minutes} minutes left`);
-    }
-    warned = left;
-    if (left <= 0) void finish();
   }
-  const ticking = setInterval(tick, 500);
 
   // ---------- Submitting ----------
   function confirmSubmit(): void {
@@ -320,7 +301,7 @@ function testScreen(saved: SavedAttempt, state: AttemptState): Page {
       document.querySelector('dialog')?.remove();
       go(`/result/${saved.id}`, true);
     } catch {
-      const timeUp = timeLeft() <= 0;
+      const timeUp = clock.left() <= 0;
       if (timeUp) {
         stop();
         const retry = button('Try again', { onclick: () => ((ending = false), void finish()) });
@@ -333,7 +314,7 @@ function testScreen(saved: SavedAttempt, state: AttemptState): Page {
   }
 
   function stop(): void {
-    clearInterval(ticking);
+    clock.stop();
     autosave.stop();
     document.removeEventListener('keydown', onKey);
   }
@@ -342,7 +323,7 @@ function testScreen(saved: SavedAttempt, state: AttemptState): Page {
   for (const n of passageOf.keys()) drawChip(n);
   drawProgress();
   drawFlagButton();
-  tick();
+  clock.start();
 
   return {
     title: `Test ${test.id}`,

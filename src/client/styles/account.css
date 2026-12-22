@@ -1,0 +1,98 @@
+.account-box {
+  max-width: 420px;
+  margin: 4vh auto 0;
+}
+
+.account-form {
+  display: grid;
+  gap: var(--s3);
+}
+
+.account-form > label,
+.roles legend {
+  margin-top: var(--s2);
+  font-weight: 550;
+}
+
+.account-form .btn-big {
+  margin-top: var(--s2);
+}
+
+.code-field {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+
+.account-form .check {
+  margin-top: 0;
+}
+
+.form-problem {
+  color: var(--bad);
+  font-weight: 500;
+}
+
+.form-problem:empty {
+  display: none;
+}
+
+.account-swap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.roles legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+}
+
+.role {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+  padding: var(--s4);
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-m);
+  cursor: pointer;
+}
+
+.role input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.role .quiet {
+  font-size: var(--size-s);
+}
+
+.role:has(:checked) {
+  border-color: var(--paper-line);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.role:has(:checked) .quiet {
+  color: var(--paper-quiet);
+}
+
+.role:has(:focus-visible) {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}

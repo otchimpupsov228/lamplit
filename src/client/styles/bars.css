@@ -1,0 +1,30 @@
+.bars {
+  display: grid;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px var(--s4);
+  font-size: var(--size-m);
+}
+
+.bars .numbers {
+  color: var(--quiet);
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent-text);
+}

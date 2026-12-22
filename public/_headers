@@ -1,6 +1,8 @@
-# Security headers for the website's own files.
+# Security headers for the website's own files. Our own scripts and styles only.
+# Extra addresses, needed for signing in: Clerk's API (connect-src) and the
+# "are you human" check it uses, from Cloudflare (script-src and frame-src).
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.clerk.accounts.dev; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

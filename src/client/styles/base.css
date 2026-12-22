@@ -158,6 +158,11 @@ select {
   height: 28px;
 }
 
+.header-tools {
+  display: flex;
+  gap: var(--s1);
+}
+
 .page {
   max-width: 1160px;
   margin: 0 auto;

@@ -454,21 +454,6 @@ mark {
   gap: var(--s1);
 }
 
-.check {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  min-height: 44px;
-  margin-top: var(--s4);
-  cursor: pointer;
-}
-
-.check input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-}
-
 .modal p + p,
 .modal p + div {
   margin-top: var(--s2);

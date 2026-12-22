@@ -34,6 +34,14 @@
 
   --lamp: rgb(255 214 140 / 0.13);
   --beam: #f7f2e7; /* the light in the logo */
+  /* Chart colours, in an order that stays clear for colour-blind readers. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.35);
 
   --sans: 'Geist', system-ui, sans-serif;
@@ -81,5 +89,11 @@
   --time: #8a4b00;
   --lamp: rgb(255 226 160 / 0.5);
   --beam: #e0b93f;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
   --shadow: 0 1px 2px rgb(20 27 48 / 0.08), 0 12px 32px rgb(20 27 48 / 0.1);
 }

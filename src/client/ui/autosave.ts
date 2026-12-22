@@ -1,11 +1,13 @@
-import { api, ApiError, type AttemptKey, type Progress } from '../../api';
-import { store } from '../../store';
+import { ApiError } from '../api';
 
 export const AUTOSAVE_MS = 20_000;
 
 interface Options {
-  attempt: AttemptKey;
-  read: () => Progress;
+  /** Sends everything to the server. `closing` is true when the page may be about to close. */
+  send: (closing: boolean) => Promise<{ savedAt: number }>;
+  /** Keeps a copy on this device, and removes it once the server has everything. */
+  keepCopy: () => void;
+  dropCopy: () => void;
   /** The server's clock, sent back with every save. */
   onServerTime: (now: number) => void;
   /** The server refused the answers because the test is over. */
@@ -13,10 +15,10 @@ interface Options {
 }
 
 /**
- * Sends the answers to the server every 20 seconds if something changed, and
+ * Sends the person's work to the server every 20 seconds if something changed, and
  * when the page is hidden. Until they arrive, a copy waits on this device.
  */
-export function createAutosave({ attempt, read, onServerTime, onTimeUp }: Options) {
+export function createAutosave({ send, keepCopy, dropCopy, onServerTime, onTimeUp }: Options) {
   let changes = 0;
   let savedChanges = 0;
   let savedAt: number | null = null;
@@ -28,12 +30,12 @@ export function createAutosave({ attempt, read, onServerTime, onTimeUp }: Option
     saving = true;
     const upTo = changes;
     try {
-      const { savedAt: serverNow } = await api.save(attempt, read(), closing);
+      const { savedAt: serverNow } = await send(closing);
       onServerTime(serverNow);
       savedChanges = upTo;
       savedAt = Date.now();
       failed = false;
-      if (changes === upTo) store.clearBackup(attempt.id);
+      if (changes === upTo) dropCopy();
     } catch (error) {
       failed = true;
       if (error instanceof ApiError && error.code === 'time_up') onTimeUp();
@@ -52,7 +54,7 @@ export function createAutosave({ attempt, read, onServerTime, onTimeUp }: Option
     save,
     changed() {
       changes += 1;
-      store.setBackup(attempt.id, read());
+      keepCopy();
     },
     /** What the indicator in the top bar says. */
     status(): string {

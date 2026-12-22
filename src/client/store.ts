@@ -1,10 +1,15 @@
 import type { Mark } from '../shared/highlights';
+import type { Essay } from '../shared/types';
 import type { AttemptKey, Progress } from './api';
 
 // What this browser remembers between visits: the keys to the attempts made
 // here, a backup of answers that haven't reached the server yet, and highlights.
 
+export type Kind = 'reading' | 'writing';
+
+/** A test or essay started here as a guest. (With an account, the server keeps the list.) */
 export interface SavedAttempt extends AttemptKey {
+  kind?: Kind; // missing in attempts saved before writing existed: those are reading
   testId: number;
   startedAt: number;
   done: boolean;
@@ -34,15 +39,18 @@ const marksKey = (id: string) => `lamplit:marks:${id}`;
 
 export const store = {
   attempts: () => read<SavedAttempt[]>(ATTEMPTS, []),
-  attempt: (id: string) => store.attempts().find((a) => a.id === id),
+  /** The key is empty for tests that belong to an account: there, being signed in is what counts. */
+  keyFor: (id: string): AttemptKey => ({ id, key: store.attempts().find((a) => a.id === id)?.key ?? '' }),
   addAttempt: (a: SavedAttempt) => write(ATTEMPTS, [...store.attempts(), a]),
   finishAttempt(id: string) {
     write(ATTEMPTS, store.attempts().map((a) => (a.id === id ? { ...a, done: true } : a)));
     store.clearBackup(id);
   },
 
-  backup: (id: string) => read<Progress | null>(backupKey(id), null),
-  setBackup: (id: string, progress: Progress) => write(backupKey(id), progress),
+  forgetAttempts: () => localStorage.removeItem(ATTEMPTS),
+
+  backup: <T extends Progress | Essay = Progress>(id: string) => read<T | null>(backupKey(id), null),
+  setBackup: (id: string, work: Progress | Essay) => write(backupKey(id), work),
   clearBackup: (id: string) => localStorage.removeItem(backupKey(id)),
 
   marks: (id: string) => read<Marks>(marksKey(id), {}),

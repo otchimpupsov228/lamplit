@@ -1,0 +1,221 @@
+.chart {
+  position: relative;
+  margin: 0;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+
+.chart figcaption {
+  font-weight: 600;
+}
+
+.chart-unit,
+.chart-legend,
+.chart summary {
+  color: var(--quiet);
+  font-size: var(--size-s);
+}
+
+.chart-unit {
+  margin: var(--s2) 0;
+}
+
+.chart-plot {
+  overflow: hidden;
+}
+
+.chart-plot svg {
+  display: block;
+}
+
+.chart-axis {
+  fill: var(--quiet);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-value {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-inside {
+  fill: #0b1020;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.chart-grid {
+  stroke: var(--line);
+}
+
+.chart-base {
+  stroke: var(--control-line);
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* A ring in the card's colour keeps dots apart where lines cross. */
+.chart-dot,
+.chart-slice {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin-top: var(--s2);
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.chart-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.chart summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chart-table {
+  overflow-x: auto;
+  margin-top: var(--s2);
+}
+
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-m);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.chart-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.chart-table thead th {
+  color: var(--quiet);
+  font-size: var(--size-s);
+  font-weight: 550;
+  vertical-align: bottom;
+}
+
+.chart-table tbody th {
+  font-weight: 500;
+}
+
+.chart-pies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--s5);
+  margin-top: var(--s3);
+}
+
+.chart-pies h4 {
+  margin: 0 0 var(--s2);
+  text-align: center;
+}
+
+.chart-pie {
+  display: block;
+  width: min(100%, 200px);
+  margin: 0 auto var(--s3);
+}
+
+.chart-key {
+  display: grid;
+  gap: var(--s1);
+  font-size: var(--size-m);
+}
+
+.chart-key li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.chart-key strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-steps {
+  display: grid;
+  gap: var(--s5);
+  margin-top: var(--s4);
+}
+
+.chart-steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-m);
+}
+
+/* The arrow down to the next step */
+.chart-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: -17px;
+  left: 24px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--accent-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.chart-steps span {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.chart-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: var(--s1) var(--s2);
+  border-radius: var(--r-s);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--size-s);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}

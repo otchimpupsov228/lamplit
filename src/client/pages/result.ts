@@ -1,10 +1,11 @@
 import '../styles/result.css';
 import { TYPE_LABELS } from '../../shared/content';
 import { weakestType } from '../../shared/marking';
-import type { MarkedQuestion, Tally, TestResult } from '../../shared/types';
+import type { MarkedQuestion, TestResult } from '../../shared/types';
 import { api, ApiError } from '../api';
 import { go, type Page } from '../router';
 import { store } from '../store';
+import { bars, byWeakness } from '../ui/bars';
 import { button, messageState, progressRing, tabs } from '../ui/components';
 import { h } from '../ui/h';
 import { icon } from '../ui/icons';
@@ -12,12 +13,11 @@ import { countUp, lessMotion } from '../ui/motion';
 import { shell } from '../ui/shell';
 
 export async function resultPage(id: string): Promise<Page> {
-  const saved = store.attempt(id);
+  const saved = store.keyFor(id);
   const missing = (): Page => ({
     title: 'Result not found',
-    node: messageState('This result isn’t on this device', 'It belongs to another browser, or this browser’s data was cleared.', button('Go to the tests', { href: '/' })),
+    node: messageState('This result isn’t on this device', 'It was made in another browser, or it belongs to an account you aren’t signed in to.', button('Go to the tests', { href: '/' })),
   });
-  if (!saved) return missing();
   let result: TestResult;
   try {
     result = await api.result(saved);
@@ -104,26 +104,6 @@ function advice(result: TestResult, weakest: TypeTally | null, answered: number)
   if (!weakest) return 'Nothing to fix here. Try another test when you like.';
   if (answered < result.total / 2) return 'A guess never costs you a point, so it’s worth answering everything. The explanations are below.';
   return `${weakest.correct} of ${weakest.total} right. Start with those explanations below.`;
-}
-
-// ---------- Bars ----------
-const byWeakness = (types: TypeTally[]) => [...types].sort((a, b) => a.correct / a.total - b.correct / b.total);
-
-/** Every bar has its numbers next to it, so the chart can also be read as plain text. */
-function bars(rows: (Tally & { label: string })[]): HTMLElement {
-  return h(
-    'ul.bars',
-    null,
-    rows.map(({ label, correct, total }) =>
-      h(
-        'li',
-        null,
-        h('span', null, label),
-        h('span.numbers', null, `${correct} of ${total}`),
-        h('span.bar', { 'aria-hidden': 'true' }, h('span', { style: { width: `${(correct / total) * 100}%` } })),
-      ),
-    ),
-  );
 }
 
 // ---------- Review list, with the lamp ----------

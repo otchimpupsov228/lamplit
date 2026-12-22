@@ -1,0 +1,141 @@
+.writing .test-bar .tabs {
+  display: inline-flex;
+}
+
+/* On wide screens the tabs sit right after the clock. */
+@media (min-width: 861px) {
+  .writing .bar-space {
+    order: 1;
+  }
+  .writing .bar-space ~ :not(.tabs, .bar-break) {
+    order: 2;
+  }
+}
+
+.task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets the chart shrink on narrow screens */
+  gap: var(--s3);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.task-prompt {
+  font: 400 1.1875rem/1.6 var(--serif);
+}
+
+.task .chart {
+  margin-top: var(--s3);
+}
+
+.sheet-pane {
+  display: flex;
+  border-left: 1px solid var(--line);
+}
+
+.sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.sheet:focus-within {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.sheet-input {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: var(--s6) var(--s6) var(--s4);
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--paper-ink);
+  font: 400 1.1875rem/1.7 var(--serif);
+  resize: none;
+}
+
+.sheet-input::placeholder {
+  color: var(--paper-quiet);
+  opacity: 1;
+}
+
+.sheet-count {
+  padding: var(--s3) var(--s6);
+  border-top: 1px solid var(--paper-line);
+  color: var(--paper-quiet);
+  font-size: var(--size-m);
+}
+
+/* ---------- Handed in ---------- */
+.written {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--s6);
+  margin-top: var(--s7);
+}
+
+.written .task {
+  margin: 0;
+}
+
+.written-sheet {
+  padding: var(--s5) var(--s6) var(--s6);
+}
+
+.written-count {
+  color: var(--paper-quiet);
+  font-size: var(--size-s);
+}
+
+.written-text {
+  margin-top: var(--s3);
+  overflow-wrap: anywhere;
+  font: 400 1.125rem/1.7 var(--serif);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 860px) {
+  .writing .test-main {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .writing .pane {
+    overflow: visible;
+  }
+
+  .sheet-pane {
+    border-left: 0;
+  }
+
+  .sheet {
+    min-height: 60dvh;
+  }
+
+  .sheet-input {
+    padding: var(--s4);
+  }
+
+  .sheet-count {
+    position: sticky;
+    bottom: 0;
+    padding: var(--s3) var(--s4);
+    border-radius: 0 0 var(--r-s) var(--r-s);
+    background: var(--paper);
+  }
+
+  .written {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+
+  .written-sheet {
+    padding: var(--s4);
+  }
+}

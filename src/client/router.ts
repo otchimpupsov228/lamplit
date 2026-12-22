@@ -1,3 +1,4 @@
+import { ApiError } from './api';
 import { button, loadingState, messageState } from './ui/components';
 import { lessMotion } from './ui/motion';
 
@@ -17,6 +18,9 @@ const routes: [RegExp, PageLoader][] = [
   [/^\/$/, async () => (await import('./pages/home')).homePage()],
   [/^\/test\/([\w-]+)$/, async (id) => (await import('./pages/test')).testPage(id)],
   [/^\/result\/([\w-]+)$/, async (id) => (await import('./pages/result')).resultPage(id)],
+  [/^\/writing\/([\w-]+)$/, async (id) => (await import('./pages/writing')).writingPage(id)],
+  [/^\/sign-in$/, async () => (await import('./pages/sign-in')).signInPage()],
+  [/^\/account$/, async () => (await import('./pages/account')).accountPage()],
   [/^\/design$/, async () => (await import('./pages/design')).designPage()],
 ];
 
@@ -48,7 +52,7 @@ async function open(path: string): Promise<void> {
     page = match ? await match.load(match.found![1] ?? '') : notFound();
   } catch (error) {
     console.error(error);
-    page = failed(path);
+    page = error instanceof ApiError && error.code.startsWith('sign_in') ? signInAgain() : failed(path);
   }
   clearTimeout(slow);
   if (thisVisit === visit) show(page);
@@ -58,6 +62,11 @@ async function open(path: string): Promise<void> {
 function notFound(): Page {
   const node = messageState('Nothing here', "This page doesn't exist, or the link is incomplete.", button('Go to the tests', { href: '/' }));
   return { title: 'Not found', node };
+}
+
+function signInAgain(): Page {
+  const node = messageState('Please sign in again', 'Your sign-in has ended. Nothing you saved is lost.', button('Sign in', { href: '/sign-in' }));
+  return { title: 'Sign in again', node };
 }
 
 function failed(path: string): Page {

@@ -1,0 +1,41 @@
+import type { User } from '../shared/types';
+import { api } from './api';
+import { loadClerk, rememberSignIn, wasSignedIn } from './clerk';
+
+// Who is using the app right now.
+//   guest:  not signed in
+//   new:    signed in, but hasn't chosen a name and role yet
+//   ready:  has a full account
+
+export type Account = { status: 'guest' } | { status: 'new' } | { status: 'ready'; user: User };
+
+const GUEST: Account = { status: 'guest' };
+let known: Account | null = null;
+
+export async function getAccount(): Promise<Account> {
+  if (!wasSignedIn()) return GUEST;
+  if (known) return known;
+  try {
+    const { user } = await api.me();
+    known = user ? { status: 'ready', user } : { status: 'new' };
+    return known;
+  } catch (error) {
+    if (!wasSignedIn()) return GUEST; // the sign-in had ended
+    throw error;
+  }
+}
+
+export function setSignedIn(): void {
+  rememberSignIn(true);
+  known = null;
+}
+
+export function setUser(user: User): void {
+  known = { status: 'ready', user };
+}
+
+export async function signOut(): Promise<void> {
+  await (await loadClerk())?.signOut();
+  rememberSignIn(false);
+  known = null;
+}

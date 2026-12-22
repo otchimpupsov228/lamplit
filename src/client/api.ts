@@ -1,4 +1,5 @@
-import type { Answers, AttemptState, TestResult, TestSummary } from '../shared/types';
+import type { Answers, AttemptState, Essay, EssayState, History, TestResult, TestSummary, User } from '../shared/types';
+import { signInToken } from './clerk';
 
 // The only file that talks to the server.
 
@@ -22,11 +23,13 @@ export interface Progress {
 async function request<T>(method: string, path: string, key?: string, body?: unknown, keepalive = false): Promise<T> {
   let res: Response;
   try {
+    const token = await signInToken(); // null for guests
     res = await fetch(`/api${path}`, {
       method,
       keepalive, // lets a last save finish even while the page is closing
       headers: {
-        ...(key ? { Authorization: `Bearer ${key}` } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(key ? { 'X-Key': key } : {}),
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -47,4 +50,15 @@ export const api = {
     request<{ savedAt: number }>('PUT', `/attempts/${a.id}/answers`, a.key, progress, keepalive),
   submit: (a: AttemptKey, progress: Progress) => request<{ ok: true }>('POST', `/attempts/${a.id}/submit`, a.key, progress),
   result: (a: AttemptKey) => request<TestResult>('GET', `/attempts/${a.id}/result`, a.key),
+
+  startEssay: (testId: number) => request<AttemptKey>('POST', '/essays', undefined, { testId }),
+  essay: (e: AttemptKey) => request<EssayState>('GET', `/essays/${e.id}/state`, e.key),
+  saveEssay: (e: AttemptKey, text: Essay, keepalive: boolean) =>
+    request<{ savedAt: number }>('PUT', `/essays/${e.id}/text`, e.key, text, keepalive),
+  submitEssay: (e: AttemptKey, text: Essay) => request<{ ok: true }>('POST', `/essays/${e.id}/submit`, e.key, text),
+
+  me: () => request<{ user: User | null }>('GET', '/me'),
+  createProfile: (user: User) => request<{ user: User }>('POST', '/me', undefined, user),
+  history: () => request<History>('GET', '/me/history'),
+  claim: (attempts: AttemptKey[], essays: AttemptKey[]) => request<{ claimed: number }>('POST', '/me/claim', undefined, { attempts, essays }),
 };
